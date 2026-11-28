@@ -7,138 +7,130 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <style>
-:root{--red:#c8102e;--red-ink:#a30d26;--ink:#15171c;--muted:#5a5d65;--cream:#f5f3ef;--line:#e2dfd8;--card:#fff;--gold:#c98a00;--blue:#2f6fba}
+:root{--red:#c8102e;--red-ink:#a30d26;--ink:#15171c;--muted:#5a5d65;--cream:#f5f3ef;--line:#e2dfd8;--gold:#a36f00;--blue:#2f6fba;--purple:#6d4bb8;--green:#1e7a4b}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 Inter,system-ui,Arial,sans-serif}
 a{color:var(--red-ink)}
 button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #2f6fba;outline-offset:2px}
-
-/* Header */
 .top{background:#0d0f14;color:#f8f7f4;border-top:7px solid var(--red)}
-.top-inner{max-width:1240px;margin:auto;padding:26px 24px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.top-inner{max-width:1280px;margin:auto;padding:24px 24px 20px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .eyebrow{font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#ff6b81}
-.top h1{margin:8px 0 6px;font-size:clamp(30px,4.2vw,52px);line-height:1;letter-spacing:-.05em;font-weight:900}
+.top h1{margin:8px 0 6px;font-size:clamp(28px,4vw,50px);line-height:1;letter-spacing:-.05em;font-weight:900}
 .top h1 span{color:var(--red)}
-.top p{margin:0;color:#c9cbd2;max-width:720px;font-size:15px}
+.top p{margin:0;color:#c9cbd2;max-width:760px;font-size:15px}
 .top a{color:#fff;font-weight:700;font-size:14px;text-decoration:none;border:1px solid #3a3f4c;border-radius:30px;padding:9px 16px;white-space:nowrap}
-.top a:hover{border-color:#fff}
-
-/* Tabs */
 .tabs{position:sticky;top:0;z-index:20;background:#0d0f14;border-bottom:1px solid #262a33}
-.tabs-inner{max-width:1240px;margin:auto;padding:0 24px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.tabs-inner{max-width:1280px;margin:auto;padding:0 24px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
 .tab{background:none;border:0;color:#aeb1ba;padding:14px 16px 13px;border-bottom:3px solid transparent;display:flex;align-items:center;gap:10px;white-space:nowrap;font-weight:700;font-size:15px}
-.tab:hover{color:#fff}
-.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--red)}
-.tab .num{font-size:11px;letter-spacing:.14em;color:#ff6b81}
-.tab .time{font-size:12px;font-weight:600;color:#8b8f99}
-.tab .done{display:none;width:18px;height:18px;border-radius:50%;background:#2e9d62;color:#fff;font-size:12px;line-height:18px;text-align:center}
-.tab.is-done .done{display:inline-block}
-
-main{max-width:1240px;margin:auto;padding:26px 24px 60px}
+.tab:hover{color:#fff}.tab[aria-selected="true"]{color:#fff;border-bottom-color:var(--red)}
+.tab .num{font-size:11px;letter-spacing:.14em;color:#ff6b81}.tab .time{font-size:12px;font-weight:600;color:#8b8f99}
+.tab .done{display:none;width:18px;height:18px;border-radius:50%;background:#2e9d62;color:#fff;font-size:12px;line-height:18px;text-align:center}.tab.is-done .done{display:inline-block}
+main{max-width:1280px;margin:auto;padding:26px 24px 60px}
 .panel[hidden]{display:none}
-.panel-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:18px}
+.panel-head{margin-bottom:18px}
 .panel-head h2{margin:4px 0 0;font-size:clamp(28px,3.4vw,42px);letter-spacing:-.045em;line-height:1.05}
-.panel-head p{margin:8px 0 0;color:var(--muted);max-width:760px}
+.panel-head p{margin:8px 0 0;color:var(--muted);max-width:820px}
 .kicker{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--red-ink)}
-
+.step{display:flex;align-items:center;gap:12px;margin:30px 0 12px;flex-wrap:wrap}
+.step b{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;flex-shrink:0}
+.step h3{margin:0;font-size:21px;letter-spacing:-.03em}
+.step span{color:var(--muted);font-size:14px}
 .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:start}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
 .card h3{margin:0 0 12px;font-size:18px;letter-spacing:-.02em}
 .stack{display:flex;flex-direction:column;gap:16px;min-width:0}
-
-/* KPIs */
-.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:20px}
-.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px}
-.kpi b{display:block;font-size:24px;letter-spacing:-.03em;line-height:1.1}
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 14px 11px}
+.kpi b{display:block;font-size:23px;letter-spacing:-.03em;line-height:1.1}
 .kpi span{font-size:12.5px;color:var(--muted);line-height:1.35;display:block;margin-top:4px}
-
-/* Map */
 .map-card{padding:12px}
-.map-wrap{position:relative;border-radius:12px;overflow:hidden;background:#f0ede6}
+.map-wrap{border-radius:12px;overflow:hidden;background:#f0ede6}
 .map-wrap svg{display:block;width:100%;height:auto}
-.map-legend{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:10px 6px 2px;font-size:13px;color:var(--muted)}
-.map-legend i{display:inline-block;vertical-align:-2px;margin-right:6px}
-.dot{width:12px;height:12px;border-radius:50%}
-.q{width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-style:normal;font-size:10px;font-weight:900;text-align:center;line-height:12px}
-.toggle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--ink);margin-left:auto}
-
-/* Forms */
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 6px 2px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;vertical-align:-2px;margin-right:6px}
+.dot{width:12px;height:12px;border-radius:50%}.sq{width:11px;height:11px}
+.q{width:16px;height:16px;border-radius:50%;border:2px solid #c98a00;color:var(--gold);font-style:normal;font-size:10px;font-weight:900;text-align:center;line-height:12px}
+.layers{display:flex;flex-wrap:wrap;gap:6px 14px;margin-left:auto}
+.layers label{display:flex;gap:6px;align-items:center;font-weight:600;color:var(--ink)}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:128px 1fr 74px;gap:10px;align-items:center;font-size:13.5px}
+.bar{height:14px;border-radius:7px;background:#ece9e2;overflow:hidden}.bar i{display:block;height:100%;border-radius:7px}
+.bar-row span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.chart-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 label.field{display:block;font-weight:700;font-size:14px;margin-bottom:14px}
 label.field small{display:block;font-weight:500;color:var(--muted);margin:2px 0 6px}
-textarea,input[type=number],select{width:100%;font:inherit;font-size:15px;border:1px solid #c9c6bf;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
-textarea{min-height:76px;resize:vertical}
-textarea,input,select{font-weight:400}
-textarea::placeholder{color:#8a8d94}
-.sites{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:6px 0 16px}
-.sites label{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;min-height:32px}
-.sites input{width:18px;height:18px;accent-color:var(--red)}
-.range-row{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:14px}
-.range-row output{font-variant-numeric:tabular-nums;color:var(--red-ink)}
-input[type=range]{width:100%;accent-color:var(--red);margin:6px 0 14px}
-.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0 16px}
-.seg button{border:1px solid #c9c6bf;background:#fff;border-radius:9px;padding:8px 0;font-weight:700;font-size:14px;color:var(--ink)}
+textarea,input[type=text],select{width:100%;font:inherit;font-size:15px;font-weight:400;border:1px solid #c9c6bf;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink)}
+textarea{min-height:74px;resize:vertical}textarea::placeholder,input::placeholder{color:#8a8d94}
+.range-row{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:14px;gap:10px}
+.range-row output{font-variant-numeric:tabular-nums;color:var(--red-ink);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--red);margin:6px 0 12px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;margin:6px 0 14px}
+.seg button{border:1px solid #c9c6bf;background:#fff;border-radius:9px;padding:8px 4px;font-weight:700;font-size:14px;color:var(--ink);min-height:40px}
 .seg button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.checks{display:flex;flex-direction:column;gap:8px;margin:6px 0 14px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600}
+.checks input{width:18px;height:18px;accent-color:var(--red);margin-top:2px;flex-shrink:0}
+.checks small{display:block;font-weight:500;color:var(--muted)}
 .btn{border:0;border-radius:10px;padding:12px 18px;font-weight:800;font-size:15px;background:var(--red);color:#fff;min-height:44px}
-.btn:hover{background:var(--red-ink)}
+.btn:hover{background:var(--red-ink)}.btn:disabled{opacity:.7;cursor:wait}
 .btn.dark{background:var(--ink)}.btn.dark:hover{background:#000}
 .btn.ghost{background:#fff;color:var(--ink);border:1px solid #c9c6bf}.btn.ghost:hover{border-color:var(--ink)}
+.btn.sm{padding:8px 13px;min-height:38px;font-size:13.5px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .fine{font-size:12.5px;color:var(--muted);line-height:1.5}
 .divider{height:1px;background:var(--line);margin:16px 0}
-
-/* Results */
-.result-empty{color:var(--muted);font-size:15px;padding:30px 10px;text-align:center}
-.verdict{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink)}
-.network-name{font-size:26px;font-weight:900;letter-spacing:-.04em;margin:4px 0 12px;line-height:1.1}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:1px solid #c9c6bf;background:#fff;border-radius:30px;padding:8px 14px;font-size:13.5px;font-weight:600;color:var(--ink);text-align:left}
+.chip[aria-pressed="true"]{border-color:var(--red);background:#fdecee}
+.prompt{background:#0d0f14;color:#e9eaee;border-radius:12px;padding:14px;font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;margin:12px 0 10px}
+.inverse{background:#0d0f14;color:#f8f7f4;border-radius:16px;padding:20px}
+.inverse h3{color:#fff;margin:0 0 8px;font-size:18px}.inverse p{color:#c9cbd2;font-size:14.5px;margin:0 0 10px}
+.inverse ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
+.discuss{background:#fff6e0;border:1px solid #f0d58f;border-radius:14px;padding:16px 18px;margin-top:22px}
+.discuss b{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7a5200}
+.discuss ol{margin:8px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.model-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.model-card b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);margin-bottom:4px}
+.model-card p{margin:0;font-size:14px;color:var(--ink)}
+.result-empty{color:var(--muted);font-size:15px;padding:26px 10px;text-align:center}
+.verdict{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red-ink)}
+.network-name{font-size:24px;font-weight:900;letter-spacing:-.04em;margin:4px 0 12px;line-height:1.15}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .stat{background:var(--cream);border-radius:10px;padding:10px 12px}
 .stat span{font-size:12px;color:var(--muted);display:block}
-.stat b{font-size:20px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat b{font-size:19px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.breakdown{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:12px 0 6px}
+.breakdown i{display:block;height:100%}
+.bk-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted)}
+.bk-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
 .callout{margin-top:12px;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.45;background:#fff6e0;border:1px solid #f0d58f}
-.callout.bad{background:#fdecee;border-color:#f3b9c2}
+.callout.bad{background:#fdecee;border-color:#f3b9c2}.callout.good{background:#e8f5ee;border-color:#b7dcc7}
 .util{margin-top:12px;display:flex;flex-direction:column;gap:7px}
-.util-row{display:grid;grid-template-columns:110px 1fr 60px;gap:8px;align-items:center;font-size:13px}
-.bar{height:10px;border-radius:6px;background:#ece9e2;overflow:hidden}
-.bar i{display:block;height:100%}
+.util-row{display:grid;grid-template-columns:120px 1fr 64px;gap:8px;align-items:center;font-size:13px}
+.util-row .bar{height:10px}
 .util-row span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
-
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .table-wrap{overflow-x:auto}
-.pos{color:#1e7a4b;font-weight:700}.neg{color:var(--red-ink);font-weight:700}
-
-/* AI */
-.prompt{background:#0d0f14;color:#e9eaee;border-radius:12px;padding:16px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;margin:12px 0 0}
-.mode-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.mode{border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px;text-align:left;color:var(--ink)}
-.mode b{display:block;font-size:16px}.mode span{font-size:13px;color:var(--muted)}
-.mode[aria-pressed="true"]{border-color:var(--red)}
-.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
-
-/* Story */
-.openings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.opening{border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:4px}
-.opening b{font-size:12px;letter-spacing:.16em;color:var(--red-ink)}
-.opening span{font-size:15px;font-weight:700}
-.opening small{font-size:12.5px;color:var(--muted)}
-.opening[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 3px #c8102e1f}
-.starter{background:var(--cream);border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.5;margin:14px 0 10px}
-.timer{font-size:44px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid #fff6;border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.arcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.arc{border:2px solid var(--line);background:#fff;border-radius:12px;padding:14px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.arc b{font-size:12px;letter-spacing:.16em;color:var(--red-ink)}.arc span{font-size:15px;font-weight:700}.arc small{font-size:12.5px;color:var(--muted)}
+.arc[aria-pressed="true"]{border-color:var(--red);box-shadow:0 0 0 3px #c8102e1f}
+.beats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.beats label{font-size:13px;font-weight:800;letter-spacing:.04em}
+.beats textarea{min-height:64px;margin-top:4px;font-size:14px}
+.timer{font-size:48px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
 .timer.low{color:var(--red)}
-.beyond{margin-top:22px;background:#0d0f14;color:#f8f7f4;border-radius:18px;padding:26px}
-.beyond h3{font-size:26px;letter-spacing:-.03em;margin:6px 0 8px}
-.beyond p{color:#c9cbd2;margin:0 0 14px;max-width:760px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips span{background:#ffffff14;border:1px solid #ffffff22;border-radius:30px;padding:7px 14px;font-size:14px;font-weight:600}
-.next{display:flex;justify-content:flex-end;margin-top:20px}
-
-@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.openings{grid-template-columns:1fr}}
-@media(max-width:560px){.mode-cards,.sites{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}main{padding:18px 16px 50px}.top-inner,.tabs-inner{padding-left:16px;padding-right:16px}.tab .time{display:none}}
-@media print{.tabs,.top a,.btn{display:none}.panel[hidden]{display:block}}
+.next{display:flex;justify-content:flex-end;margin-top:22px}
+@media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.models,.grid3,.arcs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.beats{grid-template-columns:minmax(0,1fr)}main{padding:18px 16px 50px}.top-inner,.tabs-inner{padding-left:16px;padding-right:16px}.tab .time{display:none}.bar-row{grid-template-columns:96px 1fr 60px}.seg button{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -147,537 +139,549 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     <div>
       <div class="eyebrow">University of Hartford · Student lab</div>
       <h1>Making <span>Million-Dollar Decisions.</span></h1>
-      <p>A Midwest retailer ships all 45 stores from one Chicago DC. Its newest stores are on the coasts, 700 to 2,000 miles away. Should it spend $30M on a second DC, and where?</p>
+      <p>A national retailer with Midwest roots runs all 45 stores from one Chicago DC, while its newest stores open on both coasts. How many distribution centers should it run, and where?</p>
     </div>
     <a href="index.html">← Presentation</a>
   </div>
 </header>
 
-<nav class="tabs" aria-label="Lab activities">
+<nav class="tabs" aria-label="Lab parts">
   <div class="tabs-inner" role="tablist">
-    <button class="tab" role="tab" id="tab-frame" aria-controls="frame" aria-selected="true" data-tab="frame"><span class="num">01</span>Frame<span class="time">30 min</span><span class="done" aria-label="done">✓</span></button>
-    <button class="tab" role="tab" id="tab-optimize" aria-controls="optimize" aria-selected="false" tabindex="-1" data-tab="optimize"><span class="num">02</span>Optimize<span class="time">30 min</span><span class="done" aria-label="done">✓</span></button>
-    <button class="tab" role="tab" id="tab-challenge" aria-controls="challenge" aria-selected="false" tabindex="-1" data-tab="challenge"><span class="num">03</span>Challenge with AI<span class="time">30 min</span><span class="done" aria-label="done">✓</span></button>
-    <button class="tab" role="tab" id="tab-story" aria-controls="story" aria-selected="false" tabindex="-1" data-tab="story"><span class="num">04</span>Tell the story<span class="time">30 min</span><span class="done" aria-label="done">✓</span></button>
+    <button class="tab" role="tab" id="tab-clarity" aria-controls="clarity" aria-selected="true" data-tab="clarity"><span class="num">PART 1</span>Clarity<span class="time">30 min</span><span class="done" aria-label="done">✓</span></button>
+    <button class="tab" role="tab" id="tab-solve" aria-controls="solve" aria-selected="false" tabindex="-1" data-tab="solve"><span class="num">PART 2</span>Data, optimization &amp; AI<span class="time">60 min</span><span class="done" aria-label="done">✓</span></button>
+    <button class="tab" role="tab" id="tab-story" aria-controls="story" aria-selected="false" tabindex="-1" data-tab="story"><span class="num">PART 3</span>Storytelling<span class="time">30 min</span><span class="done" aria-label="done">✓</span></button>
   </div>
 </nav>
 
 <main>
-<!-- ============ 01 FRAME ============ -->
-<section class="panel" id="frame" role="tabpanel" aria-labelledby="tab-frame">
+<!-- ================= PART 1 ================= -->
+<section class="panel" id="clarity" role="tabpanel" aria-labelledby="tab-clarity">
   <div class="panel-head">
-    <div>
-      <div class="kicker">01 · Clarity before math</div>
-      <h2>Frame the decision.</h2>
-      <p>Before anyone runs a model, get crisp on what you're deciding, who decides, and how you'll know you got it right. Explore the network, then write it down.</p>
-    </div>
-    <button class="btn ghost" id="csvBtn" type="button">Download store data (CSV)</button>
+    <div class="kicker">Part 1 · Clarity of the problem</div>
+    <h2>Understand the problem before you solve it.</h2>
+    <p>This is a facility location problem: where should product sit so it reaches stores at the lowest total cost? Study the dashboards, interrogate the data with an AI copilot, and go deep on the trade-offs before anyone touches an optimizer.</p>
   </div>
 
   <div class="kpis" id="kpis"></div>
 
   <div class="grid">
     <div class="card map-card">
-      <div class="map-wrap"><svg id="frameMap" viewBox="0 0 1200 720" role="img" aria-label="Map of the retailer's 45 stores, the Chicago distribution center, and 8 candidate sites"></svg></div>
-      <div class="map-legend">
-        <span><i class="dot" style="background:#c8102e;border:2px solid #fff;box-shadow:0 0 0 1px #c8102e"></i>Chicago DC</span>
-        <span><i class="dot" style="background:#2f6fba"></i>Store, sized by demand</span>
-        <span><i class="q">?</i>Candidate DC site</span>
-        <label class="toggle"><input type="checkbox" id="showFlows" checked> Show today's shipments</label>
+      <div class="map-wrap"><svg id="map1" viewBox="0 0 1200 720" role="img" aria-label="Map of stores, suppliers, and the Chicago distribution center"></svg></div>
+      <div class="legend">
+        <span><i class="dot" style="background:#c8102e;box-shadow:0 0 0 2px #fff,0 0 0 3px #c8102e"></i>Chicago DC</span>
+        <span><i class="dot" style="background:#2f6fba"></i>Store, sized by volume</span>
+        <span><i class="sq" style="background:#6d4bb8"></i>Supplier, sized by volume</span>
+        <span class="layers"><label><input type="checkbox" id="lyrOut" checked> Store shipments</label><label><input type="checkbox" id="lyrIn"> Supplier shipments</label></span>
       </div>
     </div>
-    <div class="card">
-      <h3>Your problem statement</h3>
-      <label class="field">The decision<small>We need to decide whether… and where…</small><textarea data-note="decision" placeholder="We need to decide whether to open a second DC, and where, so that…"></textarea></label>
-      <label class="field">Who owns it?<small>Whose name is on the $30M request?</small><textarea data-note="owner" style="min-height:48px" placeholder="e.g. VP of Supply Chain, with CFO sign-off"></textarea></label>
-      <label class="field">How will we know it was a good decision?<small>Pick one or two measures you'd defend to the CFO.</small><textarea data-note="metric" placeholder="Total annual cost, delivery distance to coastal stores, payback period…"></textarea></label>
-      <label class="field">Most important constraint<textarea data-note="constraint" style="min-height:56px" placeholder="Chicago capacity, $30M budget, service to new stores…"></textarea></label>
-      <p class="fine">Your notes save in this browser automatically.</p>
+    <div class="stack">
+      <div class="card"><h3>Where the volume is</h3><div class="bars" id="chartRegion"></div><p class="chart-note">Store deliveries in truckloads per year.</p></div>
+      <div class="card"><h3>How far stores are from Chicago</h3><div class="bars" id="chartDist"></div><p class="chart-note">Share of store volume by road miles from the Chicago DC.</p></div>
+      <div class="card"><h3>Where product comes from</h3><div class="bars" id="chartSupply"></div><p class="chart-note">Share of inbound volume by supplier region.</p></div>
     </div>
   </div>
-  <div class="next"><button class="btn dark" type="button" data-goto="optimize">Next: Optimize →</button></div>
+
+  <div class="step"><b>1</b><h3>Interrogate the data with an AI copilot</h3><span>Pick a question or write your own. The prompt carries the full dataset.</span></div>
+  <div class="grid">
+    <div class="card">
+      <div class="chips" id="copilotChips"></div>
+      <label class="field" style="margin-bottom:6px">Your question<input type="text" id="copilotQ" placeholder="Ask anything about this network…"></label>
+      <div class="prompt" id="copilotPrompt" tabindex="0" aria-label="Copilot prompt"></div>
+      <div class="row"><button class="btn" type="button" id="copilotCopy">Copy prompt</button><a class="btn ghost" id="copilotOpen" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Open in Claude ↗</a><button class="btn ghost" type="button" id="csvBtn">Download data (CSV)</button></div>
+      <p class="fine">Paste into any AI assistant. Treat every answer as a hypothesis to check against the dashboards.</p>
+    </div>
+    <div class="inverse">
+      <h3>Think in reverse</h3>
+      <p>Charlie Munger: “Invert, always invert.” Instead of asking where to build, ask what's missing and why.</p>
+      <ol>
+        <li>Where do we have <b>no stores</b>? Is that a gap or a choice?</li>
+        <li>Where do we have <b>suppliers but no stores</b>? What does that tell you?</li>
+        <li>What would make a new DC a <b>$30M mistake</b>?</li>
+        <li>Which store would you <b>never</b> want to serve from Chicago, and why?</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="step"><b>2</b><h3>Frame the decision</h3><span>Write it down. Your notes save in this browser.</span></div>
+  <div class="grid3">
+    <div class="card"><label class="field" style="margin:0">The decision<small>We need to decide… so that…</small><textarea data-note="decision" placeholder="We need to decide how many DCs to run and where, so that…"></textarea></label></div>
+    <div class="card"><label class="field" style="margin:0">The trade-offs<small>What are we giving up to get what?</small><textarea data-note="tradeoffs" placeholder="Lower freight vs. $30M of capital; service to coasts vs. …"></textarea></label></div>
+    <div class="card"><label class="field" style="margin:0">What inversion revealed<small>The gap or risk nobody mentioned.</small><textarea data-note="inverse" placeholder="We have no stores in Texas or the Southeast, yet…"></textarea></label></div>
+  </div>
+  <div class="discuss"><b>Discussion</b><ol><li>What exactly is the decision, and who owns it?</li><li>What's the most important trade-off?</li><li>What did thinking in reverse surface that the dashboards didn't?</li></ol></div>
+  <div class="next"><button class="btn dark" type="button" data-goto="solve">Next: Part 2 →</button></div>
 </section>
 
-<!-- ============ 02 OPTIMIZE ============ -->
-<section class="panel" id="optimize" role="tabpanel" aria-labelledby="tab-optimize" hidden>
+<!-- ================= PART 2 ================= -->
+<section class="panel" id="solve" role="tabpanel" aria-labelledby="tab-solve" hidden>
   <div class="panel-head">
-    <div>
-      <div class="kicker">02 · Operations research</div>
-      <h2>Don't guess the answer.</h2>
-      <p>Set the assumptions, let the solver test every allowed network, and compare it with what your gut said. Then force a site you believe in and see what it costs.</p>
-    </div>
+    <div class="kicker">Part 2 · Data, optimization &amp; AI</div>
+    <h2>All models are wrong. Some are useful.</h2>
+    <p>Your job: pick how many facilities to run and where, then defend it. Generate candidate sites, choose a solver, stress-test the answer with what-ifs, and challenge it with AI.</p>
+  </div>
+  <div class="models">
+    <div class="model-card"><b>Wrong on purpose</b><p>Road miles ≈ 1.17 × straight-line. One freight rate everywhere. No inventory, labor or taxes. Know what your model ignores.</p></div>
+    <div class="model-card"><b>Clustering</b><p>k-means groups stores by location, weighted by volume. Each cluster center becomes a candidate DC city.</p></div>
+    <div class="model-card"><b>MIP vs heuristic</b><p>A MIP proves the best answer. A heuristic finds a good answer fast. At 45 stores both feel instant; at 4,000 stores and 200 sites, the MIP can run for hours.</p></div>
   </div>
 
-  <div class="grid">
+  <div class="grid" style="margin-top:20px">
     <div class="stack">
       <div class="card map-card">
-        <div class="map-wrap"><svg id="optMap" viewBox="0 0 1200 720" role="img" aria-label="Map of the recommended network and which DC serves each store"></svg></div>
-        <div class="map-legend" id="optLegend"></div>
+        <div class="map-wrap"><svg id="map2" viewBox="0 0 1200 720" role="img" aria-label="Map of candidate sites and the solved network"></svg></div>
+        <div class="legend" id="legend2"></div>
       </div>
-      <div class="card" id="resultCard"><div class="result-empty">Run the optimizer to see the best network.</div></div>
+      <div class="card" id="resultCard"><div class="result-empty">Generate candidates, then solve.</div></div>
       <div class="card">
-        <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Scenarios you've run</h3><button class="btn ghost" type="button" id="clearRuns" style="padding:8px 14px;min-height:36px;font-size:13px">Clear</button></div>
-        <div class="table-wrap"><table><thead><tr><th>#</th><th>Network</th><th>Assumptions</th><th>Annual cost</th><th>vs. not building</th><th>Within 800 mi</th></tr></thead><tbody id="runsBody"><tr><td colspan="6" class="fine">No scenarios yet.</td></tr></tbody></table></div>
+        <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 style="margin:0">Scenarios you've run</h3><button class="btn ghost sm" type="button" id="clearRuns">Clear</button></div>
+        <div class="table-wrap"><table><thead><tr><th>#</th><th>Network</th><th>Settings</th><th>Total / yr</th><th>Avg · max mi</th><th>Solve</th></tr></thead><tbody id="runsBody"></tbody></table></div>
       </div>
     </div>
 
     <div class="stack">
       <div class="card">
-        <h3>Assumptions</h3>
-        <div class="range-row"><span>Freight cost</span><output id="cOut"></output></div>
-        <input type="range" id="cost" min="15" max="45" step="1" aria-label="Freight cost in dollars per thousand units per mile">
-        <div class="range-row"><span>Midwest demand growth</span><output id="gmOut"></output></div>
-        <input type="range" id="gMW" min="0" max="20" step="1" aria-label="Midwest demand growth percent">
-        <div class="range-row"><span>Coastal demand growth</span><output id="gcOut"></output></div>
-        <input type="range" id="gCoast" min="0" max="100" step="5" aria-label="Coastal demand growth percent">
-        <div class="range-row"><span>Service target</span><output id="svcOut"></output></div>
-        <div class="fine">Minimum share of demand within 800 miles of its DC (about two days by truck).</div>
-        <div class="seg" id="svcSeg" role="group" aria-label="Service target">
-          <button type="button" data-v="0">Off</button><button type="button" data-v="90">90%</button><button type="button" data-v="95">95%</button><button type="button" data-v="99">99%</button>
-        </div>
-        <div class="range-row"><span>Maximum new DCs</span></div>
-        <div class="seg" id="maxSeg" role="group" aria-label="Maximum new DCs">
-          <button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button>
-        </div>
-        <div class="range-row"><span>Sites the solver may use</span></div>
-        <div class="sites" id="siteBoxes"></div>
-        <div class="row"><button class="btn" type="button" id="solveBtn">Optimize network</button></div>
+        <h3>1 · Candidate sites</h3>
+        <div class="range-row"><span>Clusters (k)</span><output id="kOut"></output></div>
+        <input type="range" id="kRange" min="3" max="14" step="1" aria-label="Number of clusters">
+        <p class="fine" id="candList" style="margin:0"></p>
         <div class="divider"></div>
-        <label class="field" style="margin-bottom:8px">Or force a network you believe in
-          <select id="forceSel"></select>
-        </label>
-        <button class="btn dark" type="button" id="forceBtn">Evaluate this network</button>
+        <h3>2 · Solve</h3>
+        <div class="range-row"><span>Solver</span></div>
+        <div class="seg" id="methodSeg" role="group" aria-label="Solver"><button type="button" data-v="heuristic">Heuristic</button><button type="button" data-v="mip">MIP (exact)</button></div>
+        <div class="range-row"><span>New DCs to open</span></div>
+        <div class="seg" id="countSeg" role="group" aria-label="New DCs to open"><button type="button" data-v="auto">Model decides</button><button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div>
+        <div class="range-row"><span>Freight rate</span><output id="rateOut"></output></div>
+        <input type="range" id="rateRange" min="1.5" max="4.5" step="0.05" aria-label="Freight rate per truckload mile">
+        <p class="fine" style="margin:-6px 0 12px">Is $2.00 a mile a good benchmark today? Look it up before you trust it.</p>
+        <div class="checks">
+          <label><input type="checkbox" id="poolChk"><span>Use supplier pool points<small>Suppliers in each region consolidate at a pool point, which ships full trucks to DCs.</small></span></label>
+        </div>
+        <div class="range-row"><span>What-ifs</span></div>
+        <div class="checks">
+          <label><input type="checkbox" id="wfRate"><span>Transportation rates jump 40%</span></label>
+          <label><input type="checkbox" id="wfCap"><span>Throughput declines 20%<small>Every DC can move 20% less volume.</small></span></label>
+          <label><input type="checkbox" id="wfDemand"><span>Coastal demand doesn't materialize<small>Coastal stores ship 40% less than planned.</small></span></label>
+        </div>
+        <button class="btn" type="button" id="solveBtn" style="width:100%">Solve network</button>
+        <p class="fine" id="solveStatus" aria-live="polite" style="margin:8px 0 0"></p>
       </div>
-      <p class="fine">How the model works: it tries every combination of allowed sites (up to the maximum), then assigns each store's demand to the cheapest DC with spare capacity using an exact min-cost flow. A new DC costs $30M upfront (annualized at $3.06M a year over 20 years at 8%) plus $4M a year to operate, with 400k units of capacity. Chicago holds 2,300k units. Freight is straight-line miles × units × rate. Illustrative synthetic data.</p>
+      <p class="fine">Cost model: store deliveries cost road miles × rate per truckload. Inbound from suppliers runs 0.45 truckloads per outbound load, and direct supplier lanes pay a 1.3× partial-load premium. Pool points add $75 per load handling and $150K a year each, but ship full trucks to DCs. A new DC costs $30M upfront (annualized $3.06M over 20 years at 8%) plus $1.5M a year fixed, and moves 4,800 loads a year. Chicago moves 18,400. Illustrative synthetic data.</p>
     </div>
   </div>
-  <div class="next"><button class="btn dark" type="button" data-goto="challenge">Next: Challenge with AI →</button></div>
-</section>
 
-<!-- ============ 03 CHALLENGE ============ -->
-<section class="panel" id="challenge" role="tabpanel" aria-labelledby="tab-challenge" hidden>
-  <div class="panel-head">
-    <div>
-      <div class="kicker">03 · AI as an analytical partner</div>
-      <h2>Ask. Investigate. Challenge.</h2>
-      <p>The model gave you an answer. Now try to break it. Use AI as a detective to explain the result, then as a skeptic to attack it. Treat every AI claim as a hypothesis you test in the model.</p>
-    </div>
-  </div>
+  <div class="step"><b>3</b><h3>Challenge it with AI</h3><span>Built from your latest result and every scenario you've run.</span></div>
   <div class="grid">
     <div class="card">
-      <h3>1 · Pick a role for the AI</h3>
-      <div class="mode-cards">
-        <button class="mode" type="button" data-mode="detective" aria-pressed="true"><b>Detective</b><span>Explain why the model chose this network and what drives it.</span></button>
-        <button class="mode" type="button" data-mode="skeptic" aria-pressed="false"><b>Skeptic</b><span>Play the CFO. Find the assumptions that would reverse it.</span></button>
-      </div>
-      <div class="row" style="margin-top:14px;justify-content:space-between">
-        <h3 style="margin:0">2 · Copy this into your AI chat</h3>
-        <button class="btn" type="button" id="copyBtn">Copy prompt</button>
-      </div>
-      <div class="prompt" id="promptBox" tabindex="0" aria-label="Generated AI prompt"></div>
-      <p class="fine">Built from your latest result and scenario history. Paste it into any AI assistant. No account or API key is built in.</p>
+      <div class="chips" id="aiModes"><button class="chip" type="button" data-mode="detective" aria-pressed="true">Detective: explain the result</button><button class="chip" type="button" data-mode="skeptic" aria-pressed="false">Skeptic: play the CFO</button></div>
+      <div class="prompt" id="aiPrompt" tabindex="0" aria-label="AI challenge prompt"></div>
+      <div class="row"><button class="btn" type="button" id="aiCopy">Copy prompt</button></div>
     </div>
     <div class="card">
-      <h3>3 · Test what it told you</h3>
-      <ol class="steps">
-        <li>Pick the AI's single most useful challenge.</li>
-        <li>Go back to Optimize and change <b>one</b> assumption to test it.</li>
-        <li>Rerun and record whether the recommendation held.</li>
-      </ol>
-      <div class="divider"></div>
-      <label class="field">The AI's most useful challenge<textarea data-note="challenge" placeholder="It argued the recommendation depends on…"></textarea></label>
-      <label class="field">What changed when you reran the model?<textarea data-note="changed" placeholder="Before: … After: … So the decision is (robust / fragile) because…"></textarea></label>
-      <button class="btn ghost" type="button" data-goto="optimize">← Back to Optimize to rerun</button>
+      <h3>4 · Your recommendation</h3>
+      <label class="field">How many facilities, and where?<textarea data-note="rec" placeholder="Keep Chicago and open one DC in…"></textarea></label>
+      <label class="field" style="margin-bottom:0">Why? What would change your mind?<textarea data-note="why" style="min-height:100px" placeholder="It wins at today's freight rates, but if coastal demand doesn't show up…"></textarea></label>
     </div>
   </div>
-  <div class="next"><button class="btn dark" type="button" data-goto="story">Next: Tell the story →</button></div>
+  <div class="discuss"><b>Discussion</b><ol><li>How many facilities did you pick, where, and why?</li><li>Did the MIP and the heuristic agree? When would you accept “good enough, fast”?</li><li>Which what-if flipped your answer?</li></ol></div>
+  <div class="next"><button class="btn dark" type="button" data-goto="story">Next: Part 3 →</button></div>
 </section>
 
-<!-- ============ 04 STORY ============ -->
+<!-- ================= PART 3 ================= -->
 <section class="panel" id="story" role="tabpanel" aria-labelledby="tab-story" hidden>
   <div class="panel-head">
-    <div>
-      <div class="kicker">04 · Storytelling</div>
-      <h2>Get someone to act.</h2>
-      <p>You have 60 seconds with the executive who owns the $30M. The opening earns attention. Pick one, make it yours, then pitch it.</p>
-    </div>
+    <div class="kicker">Part 3 · Storytelling</div>
+    <h2>Turn your answer into a story someone acts on.</h2>
+    <p>Pick a story shape, build it from your results, then 3 or 4 of you tell it in two minutes.</p>
   </div>
   <div class="grid">
     <div class="card">
-      <h3>1 · Choose your opening</h3>
-      <div class="openings">
-        <button class="opening" type="button" data-open="insight" aria-pressed="true"><b>INSIGHT</b><span>What surprised us?</span><small>Flip an assumption the room holds.</small></button>
-        <button class="opening" type="button" data-open="proof" aria-pressed="false"><b>PROOF</b><span>What does the evidence show?</span><small>Lead with your model's numbers.</small></button>
-        <button class="opening" type="button" data-open="origin" aria-pressed="false"><b>ORIGIN</b><span>Why are we here?</span><small>The moment that started it.</small></button>
+      <h3>1 · Choose your story shape</h3>
+      <div class="arcs">
+        <button class="arc" type="button" data-arc="hero" aria-pressed="true"><b>HERO'S JOURNEY</b><span>The full arc</span><small>The company is the hero. Your model is the mentor.</small></button>
+        <button class="arc" type="button" data-arc="insight" aria-pressed="false"><b>INSIGHT</b><span>What surprised us?</span><small>Flip an assumption the room holds.</small></button>
+        <button class="arc" type="button" data-arc="proof" aria-pressed="false"><b>PROOF</b><span>What does the evidence show?</span><small>Lead with your model's numbers.</small></button>
       </div>
-      <div class="starter" id="starter" aria-live="polite"></div>
-      <button class="btn ghost" type="button" id="useStarter">Use this starter</button>
-      <label class="field" style="margin-top:16px">2 · Your 60-second pitch<small>Hook → evidence → recommendation → the ask.</small><textarea data-note="pitch" id="pitchBox" style="min-height:150px" placeholder="Start with your opening, then…"></textarea></label>
-      <p class="fine">Openings adapted from Mike Adams, <i>Seven Stories Every Salesperson Must Tell</i>.</p>
+      <div class="beats" id="beats"></div>
+      <div class="row" style="margin-top:14px"><button class="btn ghost" type="button" id="fillBeats">Fill in from my results</button></div>
+      <p class="fine">Hooks adapted from Mike Adams, <i>Seven Stories Every Salesperson Must Tell</i>.</p>
     </div>
     <div class="stack">
       <div class="card">
-        <h3>3 · Pitch it</h3>
+        <h3>2 · Tell it in two minutes</h3>
         <div class="row" style="justify-content:space-between">
-          <div class="timer" id="timer" role="timer" aria-live="off">1:00</div>
+          <div class="timer" id="timer" role="timer">2:00</div>
           <div class="row"><button class="btn" type="button" id="timerBtn">Start</button><button class="btn ghost" type="button" id="timerReset">Reset</button></div>
         </div>
         <div class="divider"></div>
         <b style="font-size:14px">Listeners, ask:</b>
-        <ol class="steps" style="margin-top:6px">
-          <li>What exactly is the decision?</li>
-          <li>What made it persuasive?</li>
-          <li>What evidence is missing?</li>
-        </ol>
+        <ol style="margin:6px 0 0;padding-left:20px;font-size:14.5px"><li>What exactly is the decision?</li><li>What made it persuasive?</li><li>What evidence is missing?</li></ol>
       </div>
       <div class="card">
         <h3>Take your work with you</h3>
-        <p class="fine" style="margin-top:0">Downloads your problem statement, every scenario you ran, the AI challenge, and your pitch.</p>
+        <p class="fine" style="margin-top:0">Downloads your framing, every scenario you ran, your recommendation and your story.</p>
         <button class="btn dark" type="button" id="notesBtn">Download my workshop notes</button>
       </div>
     </div>
   </div>
-  <div class="beyond">
-    <div class="eyebrow">Take it beyond the warehouse</div>
-    <h3>One method. Thousands of decisions.</h3>
-    <p>Today you decided whether to put $30 million into a distribution center. The same moves work for routing trucks, scheduling teams, allocating scarce resources, even planning an entire ski season.</p>
-    <div class="chips"><span>Frame it</span><span>Optimize it</span><span>Challenge it</span><span>Tell the story</span></div>
-  </div>
+  <div class="discuss"><b>Discussion</b><ol><li>Which story would make an executive act, and why?</li><li>Where did a number do more work than an adjective?</li></ol></div>
 </section>
 </main>
 
 <script>
 (function(){
 'use strict';
-// ---------- Data (illustrative, synthetic) ----------
-// [name, lat, lon, annual demand in thousand units, region]
-const STORES=[
-['Chicago',41.88,-87.63,110,'mw'],['Naperville',41.75,-88.15,55,'mw'],['Rockford',42.27,-89.09,40,'mw'],['Peoria',40.69,-89.59,40,'mw'],['Springfield IL',39.78,-89.65,35,'mw'],
-['Milwaukee',43.04,-87.91,75,'mw'],['Madison',43.07,-89.4,50,'mw'],['Green Bay',44.51,-88.01,35,'mw'],['Duluth',46.79,-92.1,25,'mw'],['Minneapolis',44.98,-93.27,95,'mw'],['Rochester MN',44.02,-92.47,30,'mw'],
-['Fargo',46.88,-96.79,30,'mw'],['Sioux Falls',43.54,-96.73,30,'mw'],['Des Moines',41.59,-93.62,55,'mw'],['Cedar Rapids',41.98,-91.67,35,'mw'],['Omaha',41.26,-95.93,55,'mw'],['Lincoln',40.81,-96.7,35,'mw'],
-['Kansas City',39.1,-94.58,75,'mw'],['Wichita',37.69,-97.34,40,'mw'],['St Louis',38.63,-90.2,85,'mw'],['Springfield MO',37.21,-93.29,35,'mw'],['Indianapolis',39.77,-86.16,80,'mw'],['Fort Wayne',41.08,-85.14,40,'mw'],
-['Evansville',37.97,-87.57,30,'mw'],['Detroit',42.33,-83.05,95,'mw'],['Grand Rapids',42.96,-85.67,50,'mw'],['Lansing',42.73,-84.56,35,'mw'],['Toledo',41.65,-83.54,40,'mw'],['Columbus',39.96,-83,75,'mw'],
-['Cleveland',41.5,-81.69,70,'mw'],['Cincinnati',39.1,-84.51,65,'mw'],['Dayton',39.76,-84.19,40,'mw'],['Louisville',38.25,-85.76,55,'mw'],
-['Seattle',47.61,-122.33,40,'west'],['Portland',45.52,-122.68,30,'west'],['San Francisco',37.77,-122.42,40,'west'],['Sacramento',38.58,-121.49,25,'west'],['Los Angeles',34.05,-118.24,45,'west'],['San Diego',32.72,-117.16,25,'west'],
-['Boston',42.36,-71.06,35,'east'],['New York',40.71,-74.01,45,'east'],['Philadelphia',39.95,-75.17,35,'east'],['Baltimore',39.29,-76.61,25,'east'],['Washington DC',38.9,-77.04,35,'east'],['Charlotte',35.23,-80.84,25,'east']];
-const CHICAGO={name:'Chicago',lat:41.88,lon:-87.63,cap:2300};
-const SITES=[['Reno',39.53,-119.81],['Salt Lake City',40.76,-111.89],['Phoenix',33.45,-112.07],['Denver',39.74,-104.99],['Dallas',32.78,-96.8],['Atlanta',33.75,-84.39],['Allentown',40.6,-75.47],['Richmond',37.54,-77.44]].map(s=>({name:s[0],lat:s[1],lon:s[2],cap:400}));
-const NEW_DC={upfront:30e6,opex:4e6,capital:3.06e6}; // capital = $30M over 20 yrs at 8%
-const FAR=800;
-// Map coordinates (Albers USA, viewBox 1200x720), precomputed to match assets/us-base.svg
-const XY={"Chicago":[770.3,265.2],"Naperville":[760.8,269.4],"Rockford":[741.9,257.4],"Peoria":[735.3,298.9],"Springfield IL":[735.7,322.5],"Milwaukee":[762.5,235.8],"Madison":[734.7,237.2],"Green Bay":[757.4,198.2],"Duluth":[680.4,144.4],"Minneapolis":[661.1,191.5],"Rochester MN":[676.6,215.8],"Fargo":[597.7,143.4],"Sioux Falls":[598.1,229.3],"Des Moines":[657,279.2],"Cedar Rapids":[693.7,267.8],"Omaha":[612.9,288.3],"Lincoln":[598.1,299.9],"Kansas City":[639.6,344.1],"Wichita":[584.6,380.6],"St Louis":[726.8,352.9],"Springfield MO":[666.5,392.5],"Indianapolis":[803.7,316.9],"Fort Wayne":[819.7,281],"Evansville":[780.4,366.1],"Detroit":[855.1,244],"Grand Rapids":[804.3,233.8],"Lansing":[825.6,237.4],"Toledo":[848.3,262.7],"Columbus":[864.4,304.6],"Cleveland":[883.7,261.5],"Cincinnati":[837.9,330.6],"Dayton":[842.1,312.8],"Louisville":[815.8,355.3],"Seattle":[158.4,61.7],"Portland":[137.7,111.4],"San Francisco":[87.2,305.4],"Sacramento":[110.8,290.2],"Los Angeles":[146.2,420.5],"San Diego":[160.8,459.2],"Boston":[1076.5,198.5],"New York":[1032.3,253.6],"Philadelphia":[1014.8,277.9],"Baltimore":[990.8,300.5],"Washington DC":[984.5,312.1],"Charlotte":[925.6,419.5],"site:Reno":[149.2,274.9],"site:Salt Lake City":[306.5,275.7],"site:Phoenix":[271.2,461.8],"site:Denver":[435.9,319.4],"site:Dallas":[594.4,507.9],"site:Atlanta":[857.2,467.9],"site:Allentown":[1005.5,262.7],"site:Richmond":[983.6,348.3],"Chicago DC":[770.3,265.2]};
-const DC_COLORS=['#c8102e','#2f6fba','#d4860b','#6d4bb8'];
+// ---------------- Data (illustrative, synthetic) ----------------
+const RAW={"stores":[["Chicago",41.88,-87.63,110],["Naperville",41.75,-88.15,55],["Rockford",42.27,-89.09,40],["Peoria",40.69,-89.59,40],["Springfield IL",39.78,-89.65,35],["Milwaukee",43.04,-87.91,75],["Madison",43.07,-89.4,50],["Green Bay",44.51,-88.01,35],["Duluth",46.79,-92.1,25],["Minneapolis",44.98,-93.27,95],["Rochester MN",44.02,-92.47,30],["Fargo",46.88,-96.79,30],["Sioux Falls",43.54,-96.73,30],["Des Moines",41.59,-93.62,55],["Cedar Rapids",41.98,-91.67,35],["Omaha",41.26,-95.93,55],["Lincoln",40.81,-96.7,35],["Kansas City",39.1,-94.58,75],["Wichita",37.69,-97.34,40],["St Louis",38.63,-90.2,85],["Springfield MO",37.21,-93.29,35],["Indianapolis",39.77,-86.16,80],["Fort Wayne",41.08,-85.14,40],["Evansville",37.97,-87.57,30],["Detroit",42.33,-83.05,95],["Grand Rapids",42.96,-85.67,50],["Lansing",42.73,-84.56,35],["Toledo",41.65,-83.54,40],["Columbus",39.96,-83,75],["Cleveland",41.5,-81.69,70],["Cincinnati",39.1,-84.51,65],["Dayton",39.76,-84.19,40],["Louisville",38.25,-85.76,55],["Seattle",47.61,-122.33,40],["Portland",45.52,-122.68,30],["San Francisco",37.77,-122.42,40],["Sacramento",38.58,-121.49,25],["Los Angeles",34.05,-118.24,45],["San Diego",32.72,-117.16,25],["Boston",42.36,-71.06,35],["New York",40.71,-74.01,45],["Philadelphia",39.95,-75.17,35],["Baltimore",39.29,-76.61,25],["Washington DC",38.9,-77.04,35],["Charlotte",35.23,-80.84,25]],"suppliers":[["Port of Los Angeles",33.74,-118.27,22,"West ports"],["Port of Oakland",37.8,-122.32,6,"West ports"],["Port of Tacoma",47.27,-122.41,7,"West ports"],["Port of Savannah",32.08,-81.09,12,"Southeast"],["Dalton GA mills",34.77,-84.97,5,"Southeast"],["Hickory NC furniture",35.73,-81.34,6,"Southeast"],["Port of Houston",29.73,-95.27,8,"Gulf"],["Dallas manufacturer",32.9,-96.9,4,"Gulf"],["Port of NY/NJ",40.68,-74.15,10,"Northeast"],["Lehigh Valley maker",40.62,-75.4,3,"Northeast"],["Grand Rapids maker",42.96,-85.67,6,"Great Lakes"],["Columbus OH maker",39.96,-83.0,5,"Great Lakes"],["Elk Grove IL maker",42.0,-87.97,6,"Great Lakes"]],"pools":{"West ports":["Ontario CA",34.06,-117.65],"Southeast":["Atlanta",33.75,-84.39],"Gulf":["Houston",29.76,-95.37],"Northeast":["Newark",40.73,-74.17],"Great Lakes":["Toledo",41.65,-83.54]},"cities":[["Chicago",41.88,-87.63],["Reno",39.53,-119.81],["Sacramento",38.58,-121.49],["Stockton",37.96,-121.29],["Ontario CA",34.06,-117.65],["Phoenix",33.45,-112.07],["Las Vegas",36.17,-115.14],["Salt Lake City",40.76,-111.89],["Boise",43.62,-116.2],["Portland",45.52,-122.68],["Tacoma",47.25,-122.44],["Denver",39.74,-104.99],["Albuquerque",35.08,-106.65],["Dallas",32.78,-96.8],["Houston",29.76,-95.37],["Oklahoma City",35.47,-97.52],["Kansas City",39.1,-94.58],["Omaha",41.26,-95.93],["Des Moines",41.59,-93.62],["Minneapolis",44.98,-93.27],["Madison",43.07,-89.4],["St Louis",38.63,-90.2],["Memphis",35.15,-90.05],["Indianapolis",39.77,-86.16],["Louisville",38.25,-85.76],["Columbus",39.96,-83],["Toledo",41.65,-83.54],["Detroit",42.33,-83.05],["Cleveland",41.5,-81.69],["Pittsburgh",40.44,-80],["Harrisburg",40.27,-76.88],["Allentown",40.6,-75.47],["Newark",40.73,-74.17],["Hartford",41.76,-72.68],["Richmond",37.54,-77.44],["Charlotte",35.23,-80.84],["Atlanta",33.75,-84.39],["Nashville",36.16,-86.78],["Jacksonville",30.33,-81.66],["Fargo",46.88,-96.79]],"xy":{"stores":[[770.3,265.2],[760.8,269.4],[741.9,257.4],[735.3,298.9],[735.7,322.5],[762.5,235.8],[734.7,237.2],[757.4,198.2],[680.4,144.4],[661.1,191.5],[676.6,215.8],[597.7,143.4],[598.1,229.3],[657,279.2],[693.7,267.8],[612.9,288.3],[598.1,299.9],[639.6,344.1],[584.6,380.6],[726.8,352.9],[666.5,392.5],[803.7,316.9],[819.7,281],[780.4,366.1],[855.1,244],[804.3,233.8],[825.6,237.4],[848.3,262.7],[864.4,304.6],[883.7,261.5],[837.9,330.6],[842.1,312.8],[815.8,355.3],[158.4,61.7],[137.7,111.4],[87.2,305.4],[110.8,290.2],[146.2,420.5],[160.8,459.2],[1076.5,198.5],[1032.3,253.6],[1014.8,277.9],[990.8,300.5],[984.5,312.1],[925.6,419.5]],"suppliers":[[143.7,428.1],[89.4,305.2],[154.7,69.6],[933.2,500.8],[841.9,443.2],[913.3,408.3],[627.9,586.6],[592.3,504.8],[1029.9,255],[1006.7,261.9],[804.3,233.8],[864.4,304.6],[763.6,262.7]],"cities":[[770.3,265.2],[149.2,274.9],[110.8,290.2],[110.4,306.7],[158.3,423.1],[271.2,461.8],[221.1,380.8],[306.5,275.7],[240.5,187.7],[137.7,111.4],[154,70],[435.9,319.4],[390.1,436.1],[594.4,507.9],[625.6,585.8],[580.1,438.1],[639.6,344.1],[612.9,288.3],[657,279.2],[661.1,191.5],[734.7,237.2],[726.8,352.9],[735.4,442.8],[803.7,316.9],[815.8,355.3],[864.4,304.6],[848.3,262.7],[855.1,244],[883.7,261.5],[920.2,283.5],[980.5,276.7],[1005.5,262.7],[1029.2,253.8],[1050.7,221.2],[983.6,348.3],[925.6,419.5],[857.2,467.9],[800.7,411.3],[927.8,547.3],[597.7,143.4]],"pools":{"West ports":[158.3,423.1],"Southeast":[857.2,467.9],"Gulf":[625.6,585.8],"Northeast":[1029.2,253.8],"Great Lakes":[848.3,262.7]}}};
+const TL_PER_K=8;                 // store volume: thousand units -> truckloads/yr
+const CIRCUITY=1.17;              // road miles per straight-line mile
+const LTL=1.3, INB=0.45, POOL_HANDLING=75, POOL_FIXED=150e3;
+const DC_FIXED=3.06e6+1.5e6, CHI_CAP=18400, NEW_CAP=4800;
+const COAST_FROM=33;              // stores at index >= 33 are coastal
+const DC_COLORS=['#c8102e','#2f6fba','#d4860b','#1e7a4b','#6d4bb8'];
+const STORES=RAW.stores.map((s,i)=>({name:s[0],lat:s[1],lon:s[2],tl:s[3]*TL_PER_K,coast:i>=COAST_FROM,region:i<COAST_FROM?'Midwest':(i<39?'West Coast':'East Coast'),xy:RAW.xy.stores[i]}));
+const SUPPLIERS=RAW.suppliers.map((s,i)=>({name:s[0],lat:s[1],lon:s[2],share:s[3],region:s[4],xy:RAW.xy.suppliers[i]}));
+const SHARE_TOTAL=SUPPLIERS.reduce((a,s)=>a+s.share,0);
+const POOLS=Object.fromEntries(Object.entries(RAW.pools).map(([k,p])=>[k,{name:p[0],lat:p[1],lon:p[2],xy:RAW.xy.pools[k]}]));
+const CITIES=RAW.cities.map((c,i)=>({name:c[0],lat:c[1],lon:c[2],xy:RAW.xy.cities[i]}));
+const CHICAGO=CITIES[0];
 
-// ---------- Helpers ----------
-const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
-const rad=Math.PI/180;
-function miles(a,b){const dl=(a.lat-b.lat)*rad,dn=(a.lon-b.lon)*rad;const q=Math.sin(dl/2)**2+Math.cos(a.lat*rad)*Math.cos(b.lat*rad)*Math.sin(dn/2)**2;return 3959*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))}
-const STORE_OBJ=STORES.map(s=>({name:s[0],lat:s[1],lon:s[2],demand:s[3],region:s[4]}));
-const ALL_DCS=[CHICAGO,...SITES];
-const DIST=ALL_DCS.map(d=>STORE_OBJ.map(s=>miles(d,s)));
-const money=n=>(n<0?'−':'')+'$'+(Math.abs(n)/1e6).toFixed(2)+'M';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const R=Math.PI/180;
+function miles(a,b){const dl=(a.lat-b.lat)*R,dn=(a.lon-b.lon)*R;const q=Math.sin(dl/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin(dn/2)**2;return 3959*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))*CIRCUITY}
+const money=n=>'$'+(n/1e6).toFixed(2)+'M';
 const pct=n=>Math.round(n*100)+'%';
-const label=names=>names.length===1?'Chicago only (no new DC)':names.join(' + ');
-const fmtK=n=>Math.round(n).toLocaleString('en-US')+'k';
+const num=n=>Math.round(n).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtMs=ms=>ms<1000?ms+' ms':(ms/1000).toFixed(1)+' s';
 
-// ---------- Saved state ----------
-const KEY='mmd-lab-v2';
-const DEFAULT={tab:'frame',c:25,gMW:0,gCoast:0,svc:0,maxDC:1,allowed:SITES.map(()=>true),runs:[],notes:{},mode:'detective',open:'insight'};
-let S;try{S=Object.assign({},DEFAULT,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEFAULT)}
-if(!Array.isArray(S.allowed)||S.allowed.length!==SITES.length)S.allowed=DEFAULT.allowed.slice();
-if(!Array.isArray(S.runs))S.runs=[];
+// ---------------- State ----------------
+const KEY='mmd-lab-v3';
+const DEF={tab:'clarity',k:8,method:'heuristic',count:'auto',rate:2,pool:false,wfRate:false,wfCap:false,wfDemand:false,runs:[],notes:{},q:0,customQ:'',mode:'detective',arc:'hero',beats:{}};
+let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEF)}
+if(!Array.isArray(S.runs))S.runs=[];if(!S.notes||typeof S.notes!=='object')S.notes={};if(!S.beats||typeof S.beats!=='object')S.beats={};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-// ---------- Solver: exact min-cost flow (successive shortest paths, Bellman-Ford) ----------
-function assign(dcIdx,demand,ratePerKMile){
-  const nD=dcIdx.length,nS=STORE_OBJ.length,N=nD+nS+2,SRC=N-2,SNK=N-1;
-  const G=Array.from({length:N},()=>[]);
-  const add=(u,v,cap,cost)=>{G[u].push({v,cap,cost,r:G[v].length});G[v].push({v:u,cap:0,cost:-cost,r:G[u].length-1})};
-  dcIdx.forEach((k,i)=>add(SRC,i,ALL_DCS[k].cap,0));
-  dcIdx.forEach((k,i)=>STORE_OBJ.forEach((s,j)=>add(i,nD+j,1e9,DIST[k][j])));
-  demand.forEach((d,j)=>add(nD+j,SNK,d,0));
-  const total=demand.reduce((a,b)=>a+b,0);let sent=0;
-  while(sent<total-1e-6){
-    const D=new Array(N).fill(Infinity),inq=new Array(N).fill(false),pv=new Array(N).fill(null);D[SRC]=0;const q=[SRC];inq[SRC]=true;
-    while(q.length){const u=q.shift();inq[u]=false;G[u].forEach((e,i)=>{if(e.cap>1e-9&&D[u]+e.cost<D[e.v]-1e-9){D[e.v]=D[u]+e.cost;pv[e.v]=[u,i];if(!inq[e.v]){inq[e.v]=true;q.push(e.v)}}})}
-    if(!isFinite(D[SNK]))return null;
-    let f=total-sent;for(let v=SNK;v!==SRC;){const [u,i]=pv[v];f=Math.min(f,G[u][i].cap);v=u}
-    for(let v=SNK;v!==SRC;){const [u,i]=pv[v],e=G[u][i];e.cap-=f;G[v][e.r].cap+=f;v=u}
-    sent+=f;
+// ---------------- Candidate generation: weighted k-means, snapped to real cities ----------------
+function kmeans(k){
+  const X=STORES.map(s=>[s.lat,s.lon]),w=STORES.map(s=>s.tl);
+  const d2=(a,b)=>(a[0]-b[0])**2+((a[1]-b[1])*0.76)**2;
+  let wi=0;w.forEach((v,i)=>{if(v>w[wi])wi=i});
+  let C=[X[wi].slice()];
+  while(C.length<k){let best=-1,bi=0;X.forEach((x,i)=>{const v=Math.min(...C.map(c=>d2(x,c)))*w[i];if(v>best){best=v;bi=i}});C.push(X[bi].slice())}
+  let lab=[];
+  for(let it=0;it<50;it++){
+    lab=X.map(x=>{let m=Infinity,j=0;C.forEach((c,ci)=>{const v=d2(x,c);if(v<m){m=v;j=ci}});return j});
+    C=C.map((c,ci)=>{let sw=0,a=0,b=0;X.forEach((x,i)=>{if(lab[i]===ci){sw+=w[i];a+=w[i]*x[0];b+=w[i]*x[1]}});return sw?[a/sw,b/sw]:c});
   }
-  const flows=dcIdx.map(()=>new Array(nS).fill(0)),loads=new Array(nD).fill(0);let unitMiles=0,near=0;
-  for(let i=0;i<nD;i++)for(const e of G[i]){if(e.v>=nD&&e.v<nD+nS){const j=e.v-nD,f=G[e.v][e.r].cap;if(f>1e-9){flows[i][j]=f;loads[i]+=f;unitMiles+=f*DIST[dcIdx[i]][j];if(DIST[dcIdx[i]][j]<=FAR)near+=f}}}
-  return {flows,loads,unitMiles,transport:unitMiles*ratePerKMile,avgMiles:unitMiles/total,within:near/total,total};
+  const snapped=[];
+  C.forEach(c=>{let best=null,bm=Infinity;CITIES.slice(1).forEach(city=>{const m=miles(city,{lat:c[0],lon:c[1]});if(m<bm){bm=m;best=city}});if(!snapped.includes(best))snapped.push(best)});
+  return {cands:snapped,labels:lab};
 }
-function demandNow(){return STORE_OBJ.map(s=>s.demand*(1+(s.region==='mw'?S.gMW:S.gCoast)/100))}
-function evaluate(siteIdx){
-  const dcIdx=[0,...siteIdx.map(i=>i+1)];
-  const r=assign(dcIdx,demandNow(),S.c);
-  if(!r)return null;
-  const n=siteIdx.length,fixed=n*(NEW_DC.opex+NEW_DC.capital);
-  return Object.assign(r,{siteIdx,dcIdx,n,fixed,annual:r.transport+fixed,names:dcIdx.map(k=>ALL_DCS[k].name)});
-}
-function combos(arr,max){let out=[[]];for(const x of arr){out=out.concat(out.filter(c=>c.length<max).map(c=>[...c,x]))}return out}
+let CAND=kmeans(S.k);
 
-// ---------- Maps ----------
-function arc(a,b,bend){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return `M${a[0]} ${a[1]}Q${(mx-dy*bend).toFixed(1)} ${(my+dx*bend).toFixed(1)} ${b[0]} ${b[1]}`}
-const storeR=d=>(5+d/14).toFixed(1);
-function baseLayer(){return '<image href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>'}
-function storeDots(){return STORE_OBJ.map(s=>{const p=XY[s.name];return `<circle cx="${p[0]}" cy="${p[1]}" r="${storeR(s.demand)}" fill="#2f6fba" fill-opacity=".9" stroke="#fff" stroke-width="1.5"><title>${s.name}: ${s.demand}k units/yr</title></circle>`}).join('')}
-function siteMarks(skip){return SITES.map((s,i)=>{if(skip&&skip.includes(i))return '';const p=XY['site:'+s.name];return `<g><title>Candidate site: ${s.name}</title><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#fff" stroke="#c98a00" stroke-width="2.5"/><text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-family="Inter,Arial" font-size="18" font-weight="900" fill="#a36f00">?</text></g>`}).join('')}
-function dcMark(name,color,label){const p=XY[name==='Chicago'?'Chicago DC':'site:'+name];return `<g><title>${label}</title><circle cx="${p[0]}" cy="${p[1]}" r="15" fill="${color}" stroke="#fff" stroke-width="3.5"/><circle cx="${p[0]}" cy="${p[1]}" r="20" fill="none" stroke="${color}" stroke-opacity=".35" stroke-width="3"/></g>`}
-function drawFrame(){
-  const chi=XY['Chicago DC'];let flows='';
-  if($('#showFlows').checked)flows=STORE_OBJ.map(s=>{const p=XY[s.name];if(Math.hypot(p[0]-chi[0],p[1]-chi[1])<6)return '';return `<path d="${arc(chi,p,.16)}" fill="none" stroke="#c8102e" stroke-opacity=".55" stroke-width="${(0.8+s.demand/45).toFixed(2)}"/>`}).join('');
-  $('#frameMap').innerHTML=baseLayer()+flows+siteMarks()+storeDots()+dcMark('Chicago','#c8102e','Chicago DC: 2,300k units capacity');
+// ---------------- Cost model ----------------
+function scenario(){
+  const rate=S.rate*(S.wfRate?1.4:1),capF=S.wfCap?0.8:1;
+  return {rate,capF,dem:STORES.map(s=>s.tl*(s.coast&&S.wfDemand?0.6:1))};
 }
-function drawOpt(r){
-  let lines='',marks='';
-  if(r){
-    r.dcIdx.forEach((k,i)=>{const from=XY[k===0?'Chicago DC':'site:'+ALL_DCS[k].name];STORE_OBJ.forEach((s,j)=>{const f=r.flows[i][j];if(f>1e-6){const p=XY[s.name];lines+=`<path d="${arc(from,p,.12)}" fill="none" stroke="${DC_COLORS[i]}" stroke-opacity=".6" stroke-width="${(0.8+f/45).toFixed(2)}"/>`}})});
-    r.dcIdx.forEach((k,i)=>{marks+=dcMark(ALL_DCS[k].name,DC_COLORS[i],ALL_DCS[k].name+' DC')});
-  }else marks=dcMark('Chicago','#c8102e','Chicago DC');
-  $('#optMap').innerHTML=baseLayer()+lines+siteMarks(r?r.siteIdx:[])+storeDots()+marks;
-  $('#optLegend').innerHTML=r?r.dcIdx.map((k,i)=>`<span><i class="dot" style="background:${DC_COLORS[i]}"></i>${ALL_DCS[k].name}${k===0?' (existing)':' (new)'}</span>`).join('')+'<span><i class="q">?</i>Unused candidate</span>':'<span><i class="dot" style="background:#c8102e"></i>Chicago DC</span><span><i class="q">?</i>Candidate site</span>';
+function inboundPerTL(site,rate){
+  let c=0;
+  SUPPLIERS.forEach(s=>{const sh=s.share/SHARE_TOTAL;
+    if(S.pool){const p=POOLS[s.region];c+=sh*(miles(s,p)*rate*LTL+miles(p,site)*rate+POOL_HANDLING)}
+    else c+=sh*miles(s,site)*rate*LTL});
+  return c*INB;
+}
+function buildProblem(){
+  const sc=scenario(),sites=[CHICAGO,...CAND.cands];
+  const cin=sites.map(s=>inboundPerTL(s,sc.rate));
+  const dist=sites.map(s=>STORES.map(t=>miles(s,t)));
+  const cost=sites.map((s,i)=>STORES.map((t,j)=>sc.dem[j]*(dist[i][j]*sc.rate+cin[i])));
+  const cap=sites.map((s,i)=>(i===0?CHI_CAP:NEW_CAP)*sc.capF);
+  return {sites,cin,dist,cost,cap,dem:sc.dem,rate:sc.rate,fixed:DC_FIXED,poolFixed:S.pool?Object.keys(POOLS).length*POOL_FIXED:0};
+}
+// Greedy capacity-aware assignment (regret order), used by the heuristic
+function assignGreedy(P,open){
+  const left=open.map(i=>P.cap[i]),assign=new Array(STORES.length).fill(-1);let total=0;
+  const regret=j=>{const c=open.map(i=>P.cost[i][j]).sort((x,y)=>x-y);return c.length>1?c[1]-c[0]:P.dem[j]};
+  const order=STORES.map((_,j)=>j).sort((a,b)=>regret(b)-regret(a));
+  for(const j of order){
+    let best=-1,bc=Infinity;open.forEach((i,k)=>{if(left[k]>=P.dem[j]-1e-6&&P.cost[i][j]<bc){bc=P.cost[i][j];best=k}});
+    if(best<0)return null;left[best]-=P.dem[j];assign[j]=open[best];total+=bc;
+  }
+  return {assign,variable:total};
+}
+function evalOpen(P,open){const a=assignGreedy(P,open);if(!a)return null;return {open,assign:a.assign,total:a.variable+(open.length-1)*P.fixed+P.poolFixed}}
+function heuristic(P,count){
+  const n=P.sites.length,target=count==='auto'?null:+count;
+  let cur=evalOpen(P,[0]);
+  // Greedy add: open the site that cuts cost most, until nothing helps (or the target count is reached)
+  while(true){
+    if(target!==null&&cur&&cur.open.length-1>=target)break;
+    const openNow=cur?cur.open:[0];let best=null;
+    for(let i=1;i<n;i++){if(openNow.includes(i))continue;const r=evalOpen(P,[...openNow,i]);if(r&&(!best||r.total<best.total))best=r}
+    if(!best)break;
+    if(target===null&&cur&&best.total>=cur.total)break;
+    cur=best;
+  }
+  if(target!==null&&cur&&cur.open.length-1!==target)return null;
+  // Swap: try replacing each new site with each unused candidate
+  let improved=true;
+  while(improved&&cur&&cur.open.length>1){improved=false;
+    for(const out of cur.open.slice(1))for(let i=1;i<n;i++){if(cur.open.includes(i))continue;const r=evalOpen(P,cur.open.map(x=>x===out?i:x));if(r&&r.total<cur.total-1){cur=r;improved=true;break}}}
+  return cur;
+}
+// Exact MIP with GLPK (loaded on demand, solves in a web worker)
+let glpkP=null;
+function loadGLPK(){if(!glpkP)glpkP=import('https://cdn.jsdelivr.net/npm/glpk.js@4.0.2/+esm').then(m=>(m.default||m.GLPK)()).catch(e=>{glpkP=null;throw e});return glpkP}
+async function mip(P,count){
+  const glpk=await loadGLPK(),n=P.sites.length,m=STORES.length;
+  const vars=[],cons=[],bins=[];
+  for(let i=1;i<n;i++){vars.push({name:'y'+i,coef:P.fixed});bins.push('y'+i)}
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){vars.push({name:`x${i}_${j}`,coef:P.cost[i][j]});bins.push(`x${i}_${j}`)}
+  for(let j=0;j<m;j++)cons.push({name:'a'+j,vars:Array.from({length:n},(_,i)=>({name:`x${i}_${j}`,coef:1})),bnds:{type:glpk.GLP_FX,lb:1,ub:1}});
+  for(let i=0;i<n;i++){const v=STORES.map((_,j)=>({name:`x${i}_${j}`,coef:P.dem[j]}));if(i>0)v.push({name:'y'+i,coef:-P.cap[i]});cons.push({name:'c'+i,vars:v,bnds:{type:glpk.GLP_UP,lb:0,ub:i===0?P.cap[0]:0}})}
+  if(count!=='auto')cons.push({name:'count',vars:Array.from({length:n-1},(_,k)=>({name:'y'+(k+1),coef:1})),bnds:{type:glpk.GLP_FX,lb:+count,ub:+count}});
+  const res=await glpk.solve({name:'dc',objective:{direction:glpk.GLP_MIN,name:'cost',vars},subjectTo:cons,binaries:bins},{msglev:glpk.GLP_MSG_OFF,presol:true,tmlim:90});
+  const r=res.result;
+  if(!r||![glpk.GLP_OPT,glpk.GLP_FEAS].includes(r.status))return null;
+  const open=[0];for(let i=1;i<n;i++)if(r.vars['y'+i]>0.5)open.push(i);
+  const assign=STORES.map((_,j)=>{let b=0,bv=-1;for(let i=0;i<n;i++){const v=r.vars[`x${i}_${j}`];if(v>bv){bv=v;b=i}}return b});
+  return {open,assign,optimal:r.status===glpk.GLP_OPT};
+}
+function summarize(P,sol){
+  const used=sol.open,load=used.map(()=>0);let outb=0,inb=0,wm=0,dsum=0,mn=Infinity,mx=0;
+  STORES.forEach((t,j)=>{const i=sol.assign[j],k=used.indexOf(i);load[k]+=P.dem[j];const d=P.dist[i][j];outb+=P.dem[j]*d*P.rate;inb+=P.dem[j]*P.cin[i];wm+=P.dem[j]*d;dsum+=P.dem[j];mn=Math.min(mn,d);mx=Math.max(mx,d)});
+  const fixed=(used.length-1)*P.fixed;
+  return {names:used.map(i=>P.sites[i].name),open:used,assign:sol.assign,total:outb+inb+fixed+P.poolFixed,outb,inb,fixed,pool:P.poolFixed,avg:wm/dsum,min:mn,max:mx,load,cap:used.map(i=>P.cap[i])};
+}
+const label=names=>names.length===1?'Chicago only (no new DC)':names.join(' + ');
+function settingsText(a){const w=[a.wfRate&&'rates +40%',a.wfCap&&'throughput −20%',a.wfDemand&&'coastal demand −40%'].filter(Boolean);return `${a.method==='mip'?'MIP':'Heuristic'} · k=${a.k} · ${a.count==='auto'?'model decides':a.count+' new'} · $${a.rate.toFixed(2)}/mi${a.pool?' · pool points':''}${w.length?' · '+w.join(', '):''}`}
+
+// ---------------- Maps ----------------
+function arcPath(a,b,bend){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return `M${a[0]} ${a[1]}Q${(mx-dy*bend).toFixed(1)} ${(my+dx*bend).toFixed(1)} ${b[0]} ${b[1]}`}
+const base='<image href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>';
+const storeR=t=>(4.5+t/120).toFixed(1);
+function storesSVG(colors){return STORES.map((s,j)=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="${colors?colors[j]:'#2f6fba'}" fill-opacity=".9" stroke="#fff" stroke-width="1.5"><title>${esc(s.name)}: ${num(s.tl)} loads/yr</title></circle>`).join('')}
+function suppliersSVG(){return SUPPLIERS.map(s=>{const z=7+s.share*0.5;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#6d4bb8" stroke="#fff" stroke-width="1.5"><title>${esc(s.name)} · ${s.region}</title></rect>`}).join('')}
+function dcSVG(city,color,title){return `<g><title>${esc(title)}</title><circle cx="${city.xy[0]}" cy="${city.xy[1]}" r="20" fill="none" stroke="${color}" stroke-opacity=".35" stroke-width="3"/><circle cx="${city.xy[0]}" cy="${city.xy[1]}" r="14" fill="${color}" stroke="#fff" stroke-width="3.5"/></g>`}
+function candSVG(city){return `<g><title>Candidate: ${esc(city.name)}</title><circle cx="${city.xy[0]}" cy="${city.xy[1]}" r="13" fill="#fff" stroke="#c98a00" stroke-width="2.5"/><text x="${city.xy[0]}" y="${city.xy[1]+6}" text-anchor="middle" font-family="Inter,Arial" font-size="18" font-weight="900" fill="#a36f00">?</text></g>`}
+function drawMap1(){
+  let flows='';
+  if($('#lyrIn').checked)flows+=SUPPLIERS.map(s=>`<path d="${arcPath(s.xy,CHICAGO.xy,-.1)}" fill="none" stroke="#6d4bb8" stroke-opacity=".55" stroke-dasharray="5 4" stroke-width="${(1+s.share/6).toFixed(1)}"/>`).join('');
+  if($('#lyrOut').checked)flows+=STORES.map(s=>s.name==='Chicago'?'':`<path d="${arcPath(CHICAGO.xy,s.xy,.15)}" fill="none" stroke="#c8102e" stroke-opacity=".5" stroke-width="${(0.6+s.tl/360).toFixed(2)}"/>`).join('');
+  $('#map1').innerHTML=base+flows+suppliersSVG()+storesSVG()+dcSVG(CHICAGO,'#c8102e','Chicago DC: 18,400 loads/yr capacity');
+}
+const CLUSTER_COLORS=['#2f6fba','#d4860b','#1e7a4b','#6d4bb8','#b0306a','#0f8a8a','#7a6a00','#5b5f97','#a65b2a','#3d7f2f','#8a3fa0','#2a6a8a','#9a4a4a','#4a6a2a'];
+let lastSol=null,lastP=null,lastPool=false;
+function drawMap2(){
+  let g=base;
+  if(lastSol){
+    const s=lastSol;
+    if(lastPool)Object.values(POOLS).forEach(p=>{s.open.forEach(i=>{g+=`<path d="${arcPath(p.xy,lastP.sites[i].xy,-.08)}" fill="none" stroke="#6d4bb8" stroke-opacity=".35" stroke-dasharray="5 4" stroke-width="1.6"/>`})});
+    STORES.forEach((t,j)=>{const i=s.assign[j],k=s.open.indexOf(i);g+=`<path d="${arcPath(lastP.sites[i].xy,t.xy,.12)}" fill="none" stroke="${DC_COLORS[k%5]}" stroke-opacity=".6" stroke-width="${(0.6+lastP.dem[j]/360).toFixed(2)}"/>`});
+    g+=suppliersSVG();
+    if(lastPool)g+=Object.values(POOLS).map(p=>`<g><title>Pool point: ${esc(p.name)}</title><rect x="${p.xy[0]-8}" y="${p.xy[1]-8}" width="16" height="16" transform="rotate(45 ${p.xy[0]} ${p.xy[1]})" fill="#fff" stroke="#6d4bb8" stroke-width="3"/></g>`).join('');
+    g+=lastP.sites.map((c,i)=>i===0||s.open.includes(i)?'':candSVG(c)).join('');
+    g+=storesSVG();
+    s.open.forEach((i,k)=>{g+=dcSVG(lastP.sites[i],DC_COLORS[k%5],lastP.sites[i].name+' DC')});
+    $('#legend2').innerHTML=s.open.map((i,k)=>`<span><i class="dot" style="background:${DC_COLORS[k%5]}"></i>${esc(lastP.sites[i].name)}${i===0?' (existing)':' (new)'}</span>`).join('')+'<span><i class="q">?</i>Unused candidate</span><span><i class="sq" style="background:#6d4bb8"></i>Supplier</span>'+(lastPool?'<span><i class="sq" style="background:#fff;border:2px solid #6d4bb8;transform:rotate(45deg)"></i>Pool point</span>':'');
+  }else{
+    g+=storesSVG(CAND.labels.map(l=>CLUSTER_COLORS[l%CLUSTER_COLORS.length]))+CAND.cands.map(candSVG).join('')+dcSVG(CHICAGO,'#c8102e','Chicago DC');
+    $('#legend2').innerHTML='<span><i class="dot" style="background:#c8102e"></i>Chicago DC</span><span><i class="dot" style="background:linear-gradient(90deg,#2f6fba 50%,#d4860b 50%)"></i>Stores, colored by cluster</span><span><i class="q">?</i>Candidate DC city</span>';
+  }
+  $('#map2').innerHTML=g;
 }
 
-// ---------- Frame KPIs ----------
-function drawKPIs(){
-  const total=STORE_OBJ.reduce((a,s)=>a+s.demand,0),coast=STORE_OBJ.filter(s=>s.region!=='mw').reduce((a,s)=>a+s.demand,0);
-  const far=STORE_OBJ.reduce((a,s,j)=>a+(DIST[0][j]>FAR?s.demand:0),0);
-  const kp=[[STORE_OBJ.length,'stores: 33 Midwest, 12 new on the coasts'],[fmtK(total),'units of demand a year'],[pct(total/CHICAGO.cap),'of Chicago’s 2,300k capacity in use'],[pct(coast/total),'of demand now comes from coastal stores'],[pct(far/total),'of demand is over 800 miles from Chicago']];
-  $('#kpis').innerHTML=kp.map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+// ---------------- Part 1 dashboards ----------------
+function bars(el,rows,color){const mx=Math.max(...rows.map(r=>r[1]));el.innerHTML=rows.map(r=>`<div class="bar-row"><span>${esc(r[0])}</span><div class="bar"><i style="width:${(r[1]/mx*100).toFixed(1)}%;background:${color}"></i></div><span>${r[2]}</span></div>`).join('')}
+function drawPart1(){
+  const total=STORES.reduce((a,s)=>a+s.tl,0);
+  const dC=STORES.map(s=>miles(CHICAGO,s)),avg=STORES.reduce((a,s,j)=>a+s.tl*dC[j],0)/total;
+  const portShare=SUPPLIERS.filter(s=>/^Port/.test(s.name)).reduce((a,s)=>a+s.share,0)/SHARE_TOTAL;
+  $('#kpis').innerHTML=[[STORES.length,'stores: 33 Midwest, 12 newer on the coasts'],[num(total),'store deliveries a year (truckloads)'],[pct(total/CHI_CAP),'of Chicago’s capacity in use'],[Math.round(avg)+' mi','average road miles, Chicago to store'],[SUPPLIERS.length,'suppliers in 5 regions'],[pct(portShare),'of inbound volume lands at ports']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  bars($('#chartRegion'),['Midwest','West Coast','East Coast'].map(r=>{const ss=STORES.filter(s=>s.region===r),v=ss.reduce((a,s)=>a+s.tl,0);return [`${r} (${ss.length})`,v,num(v)]}),'#2f6fba');
+  const bands=[[0,300,'Under 300 mi'],[300,600,'300–600 mi'],[600,1000,'600–1,000 mi'],[1000,1800,'1,000–1,800 mi'],[1800,9e9,'Over 1,800 mi']];
+  bars($('#chartDist'),bands.map(b=>{const v=STORES.reduce((a,s,j)=>a+(dC[j]>=b[0]&&dC[j]<b[1]?s.tl:0),0);return [b[2],v,pct(v/total)]}),'#c8102e');
+  bars($('#chartSupply'),[...new Set(SUPPLIERS.map(s=>s.region))].map(r=>{const v=SUPPLIERS.filter(s=>s.region===r).reduce((a,s)=>a+s.share,0);return [r,v,pct(v/SHARE_TOTAL)]}).sort((a,b)=>b[1]-a[1]),'#6d4bb8');
+}
+function datasetText(){
+  const st=STORES.map(s=>`${s.name},${s.region},${s.lat},${s.lon},${s.tl},${Math.round(miles(CHICAGO,s))}`).join('\n');
+  const sp=SUPPLIERS.map(s=>`${s.name},${s.region},${s.lat},${s.lon},${pct(s.share/SHARE_TOTAL)}`).join('\n');
+  return `STORES (name,region,lat,lon,truckloads_per_year,road_miles_from_Chicago_DC)\n${st}\n\nSUPPLIERS (name,region,lat,lon,share_of_inbound_volume)\n${sp}\n\nNETWORK: one DC in Chicago with capacity 18,400 truckloads/yr. A new DC costs $30M upfront (about $3.06M/yr annualized) plus $1.5M/yr fixed and handles 4,800 truckloads/yr. Freight benchmark in the model: $2.00 per truckload mile.`;
+}
+const COPILOT_QS=['What are the biggest trade-offs in deciding whether to open a second DC?','Where do we have no stores, and why might that be a gap or a deliberate choice?','Where do we have suppliers but no stores? What does that imply for the network?','Which stores are hardest to serve from Chicago, and how much volume do they represent?','What is missing from this data that a real decision would need?','What would make a new $30M DC a mistake?'];
+function copilotPrompt(){
+  const q=(S.customQ||'').trim()||COPILOT_QS[S.q]||COPILOT_QS[0];
+  return `You are a supply chain analyst helping a student team frame a facility location decision for a retailer. Use ONLY the data below. Show your reasoning with numbers from the data, say when something isn't in the data, and end with one question we should investigate next.\n\nQUESTION: ${q}\n\n${datasetText()}`;
+}
+function updateCopilot(){const p=copilotPrompt();$('#copilotPrompt').textContent=p;$('#copilotOpen').href='https://claude.ai/new?q='+encodeURIComponent(p);$$('#copilotChips .chip').forEach(b=>b.setAttribute('aria-pressed',String(!(S.customQ||'').trim()&&+b.dataset.q===S.q)))}
+function renderCopilot(){
+  $('#copilotChips').innerHTML=COPILOT_QS.map((q,i)=>`<button class="chip" type="button" data-q="${i}">${esc(q)}</button>`).join('');
+  $$('#copilotChips .chip').forEach(b=>b.addEventListener('click',()=>{S.q=+b.dataset.q;S.customQ='';$('#copilotQ').value='';save();updateCopilot()}));
+  updateCopilot();
 }
 
-// ---------- Optimize UI ----------
-function assumptionsText(a){return `$${(a.c/1000).toFixed(3)}/unit-mi · MW +${a.gMW}% · coast +${a.gCoast}%${a.svc?` · ${a.svc}% ≤800mi`:''}`}
-function snapshot(){return {c:S.c,gMW:S.gMW,gCoast:S.gCoast,svc:S.svc,maxDC:S.maxDC}}
+// ---------------- Part 2 UI ----------------
 function syncControls(){
-  $('#cost').value=S.c;$('#cOut').textContent=`$${(S.c/1000).toFixed(3)} per unit-mile`;
-  $('#gMW').value=S.gMW;$('#gmOut').textContent=`+${S.gMW}%`;
-  $('#gCoast').value=S.gCoast;$('#gcOut').textContent=`+${S.gCoast}%`;
-  $('#svcOut').textContent=S.svc?`${S.svc}% within 800 mi`:'Off';
-  $$('#svcSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===S.svc)));
-  $$('#maxSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===S.maxDC)));
-  $$('#siteBoxes input').forEach((b,i)=>b.checked=S.allowed[i]);
+  $('#kRange').value=S.k;$('#kOut').textContent=`${S.k} clusters → ${CAND.cands.length} candidate cities`;
+  $('#candList').innerHTML='<b>Candidates:</b> '+CAND.cands.map(c=>esc(c.name)).join(', ');
+  $('#rateRange').value=S.rate;$('#rateOut').textContent=`$${S.rate.toFixed(2)} per mile${S.wfRate?` → $${(S.rate*1.4).toFixed(2)}`:''}`;
+  $$('#methodSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.method)));
+  $$('#countSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(S.count))));
+  $('#poolChk').checked=S.pool;$('#wfRate').checked=S.wfRate;$('#wfCap').checked=S.wfCap;$('#wfDemand').checked=S.wfDemand;
 }
-function buildControls(){
-  $('#siteBoxes').innerHTML=SITES.map((s,i)=>`<label><input type="checkbox" data-site="${i}">${s.name}</label>`).join('');
-  $('#forceSel').innerHTML='<option value="">Don’t build: Chicago only</option>'+SITES.map((s,i)=>`<option value="${i}">Chicago + ${s.name}</option>`).join('')+
-    '<option value="0,6">Chicago + Reno + Allentown</option><option value="1,5">Chicago + Salt Lake City + Atlanta</option><option value="2,7">Chicago + Phoenix + Richmond</option>';
-  $('#cost').addEventListener('input',e=>{S.c=+e.target.value;syncControls();save()});
-  $('#gMW').addEventListener('input',e=>{S.gMW=+e.target.value;syncControls();save()});
-  $('#gCoast').addEventListener('input',e=>{S.gCoast=+e.target.value;syncControls();save()});
-  $$('#svcSeg button').forEach(b=>b.addEventListener('click',()=>{S.svc=+b.dataset.v;syncControls();save()}));
-  $$('#maxSeg button').forEach(b=>b.addEventListener('click',()=>{S.maxDC=+b.dataset.v;syncControls();save()}));
-  $$('#siteBoxes input').forEach(b=>b.addEventListener('change',()=>{S.allowed[+b.dataset.site]=b.checked;save()}));
-  $('#solveBtn').addEventListener('click',runOptimize);
-  $('#forceBtn').addEventListener('click',runForce);
-  $('#clearRuns').addEventListener('click',()=>{S.runs=[];save();renderRuns();renderResult(null);drawOpt(null);refreshAll()});
+function snapshot(){return {k:S.k,method:S.method,count:S.count,rate:S.rate,pool:S.pool,wfRate:S.wfRate,wfCap:S.wfCap,wfDemand:S.wfDemand}}
+let solving=false;
+async function solve(){
+  if(solving)return;solving=true;const btn=$('#solveBtn');btn.disabled=true;
+  btn.innerHTML=`<span class="spinner"></span>${S.method==='mip'?'Solving MIP… proving optimality':'Solving…'}`;$('#solveStatus').textContent='';
+  await new Promise(r=>setTimeout(r,30));
+  const P=buildProblem(),a=snapshot();let sol=null,ms=0,err=null;
+  try{
+    if(S.method==='mip')await loadGLPK();
+    const t0=performance.now();
+    sol=S.method==='mip'?await mip(P,S.count):heuristic(P,S.count);
+    ms=Math.max(1,Math.round(performance.now()-t0));
+  }catch(e){err=e}
+  btn.disabled=false;btn.textContent='Solve network';solving=false;
+  if(err){$('#solveStatus').textContent='The MIP solver could not load (it needs an internet connection). Use the heuristic for now.';return}
+  const run={id:(S.runs.length?S.runs[S.runs.length-1].id:0)+1,a,ms};
+  if(!sol){run.infeasible=true;S.runs.push(run);save();renderRuns();renderResult(run);lastSol=null;drawMap2();refreshAll();return}
+  const sm=summarize(P,sol),baseOpen=assignGreedy(P,[0]);
+  Object.assign(run,{names:sm.names,total:sm.total,outb:sm.outb,inb:sm.inb,fixed:sm.fixed,pool:sm.pool,avg:sm.avg,min:sm.min,max:sm.max,load:sm.load.map(Math.round),cap:sm.cap,optimal:S.method==='mip'?sol.optimal:null,cands:CAND.cands.map(c=>c.name),baseTotal:baseOpen?baseOpen.variable+P.poolFixed:null});
+  S.runs.push(run);if(S.runs.length>40)S.runs.shift();save();
+  lastSol=sm;lastP=P;lastPool=S.pool;drawMap2();renderResult(run);renderRuns();refreshAll();
 }
-function baseline(){return evaluate([])}
-function runOptimize(){
-  const allowed=SITES.map((_,i)=>i).filter(i=>S.allowed[i]);
-  const all=combos(allowed,S.maxDC).map(evaluate).filter(Boolean);
-  const ok=all.filter(r=>!S.svc||r.within*100>=S.svc-1e-9).sort((a,b)=>a.annual-b.annual);
-  if(!ok.length){recordRun(null,'optimized',all.length);return}
-  recordRun(ok[0],'optimized',all.length,ok[1]||null);
-}
-function runForce(){
-  const v=$('#forceSel').value;const idx=v===''?[]:v.split(',').map(Number);
-  recordRun(evaluate(idx),'forced',1,null,idx);
-}
-function recordRun(r,kind,count,runner,forcedIdx){
-  const base=baseline();
-  const run={id:(S.runs.length?S.runs[S.runs.length-1].id:0)+1,kind,count,a:snapshot()};
-  if(r){
-    Object.assign(run,{names:r.names,siteIdx:r.siteIdx,annual:r.annual,transport:r.transport,fixed:r.fixed,avgMiles:r.avgMiles,within:r.within,loads:r.loads.map(x=>Math.round(x)),caps:r.dcIdx.map(k=>ALL_DCS[k].cap)});
-    run.baseAnnual=base?base.annual:null;run.baseTransport=base?base.transport:null;
-    if(runner)run.runner={names:runner.names,annual:runner.annual};
-    if(S.svc&&r.within*100<S.svc-1e-9)run.missesService=true;
-  }else{run.infeasible=true;run.forcedNames=forcedIdx?['Chicago',...forcedIdx.map(i=>SITES[i].name)]:null}
-  S.runs.push(run);if(S.runs.length>30)S.runs.shift();save();
-  renderResult(run,r);renderRuns();drawOpt(r);refreshAll();
-}
-function payback(run){
-  if(!run||!run.siteIdx||!run.siteIdx.length||run.baseTransport==null)return null;
-  const n=run.siteIdx.length,opSavings=run.baseTransport-run.transport-n*NEW_DC.opex;
-  return opSavings>0?(n*NEW_DC.upfront)/opSavings:Infinity;
-}
-function renderResult(run,r){
+function renderResult(run){
   const el=$('#resultCard');
-  if(!run){el.innerHTML='<div class="result-empty">Run the optimizer to see the best network.</div>';return}
-  if(run.infeasible){
-    el.innerHTML=`<div class="verdict">No feasible network</div><div class="network-name">${run.forcedNames?run.forcedNames.join(' + '):'Nothing fits'}</div><div class="callout bad">${run.forcedNames?'This network cannot serve all demand with its capacity.':'No allowed network meets demand and the service target.'} Try allowing more DCs, more sites, lower growth, or a looser service target.</div>`;return}
-  const delta=run.baseAnnual==null?null:run.baseAnnual-run.annual;
-  const pb=payback(run);
-  let verdict=run.kind==='forced'?'Your forced network':'Best network the solver found';
+  if(!run){el.innerHTML='<div class="result-empty">Generate candidates, then solve.</div>';return}
+  if(run.infeasible){el.innerHTML=`<div class="verdict">No feasible network</div><div class="network-name">Not enough capacity</div><div class="callout bad">With these settings the open DCs can't move all the volume. Allow more new DCs, let the model decide, or turn off the throughput what-if.</div>`;return}
+  const parts=[['Store delivery',run.outb,'#c8102e'],['Inbound',run.inb,'#6d4bb8'],['New DC fixed',run.fixed,'#2f6fba'],['Pool points',run.pool,'#d4860b']].filter(p=>p[1]>0);
+  const vsBase=run.baseTotal==null?null:run.baseTotal-run.total;
   let note='';
-  if(run.baseAnnual==null)note=`<div class="callout bad"><b>Chicago alone can’t keep up.</b> At this growth, demand exceeds Chicago’s 2,300k capacity, so not building isn’t an option.</div>`;
-  else if(!run.siteIdx.length)note=`<div class="callout">Serving everything from Chicago is the cheapest option under these assumptions. What would have to change for a new DC to pay off?</div>`;
-  else if(Math.abs(delta)<1e6)note=`<div class="callout"><b>Close call.</b> This beats not building by only ${money(Math.abs(delta))} a year${delta<0?' (it actually costs more)':''}, on a $${run.siteIdx.length*30}M bet. Would you sign? What assumption is it most sensitive to?</div>`;
-  if(run.missesService)note+=`<div class="callout bad">This network misses your ${run.a.svc}% service target.</div>`;
-  const runner=run.runner?`<p class="fine" style="margin:10px 0 0">Runner-up: ${label(run.runner.names)}, ${money(run.runner.annual-run.annual)} a year more.</p>`:'';
-  el.innerHTML=`<div class="verdict">${verdict}</div><div class="network-name">${label(run.names)}</div>
+  if(run.baseTotal==null&&run.names.length>1)note+=`<div class="callout bad"><b>Chicago alone can't keep up.</b> Under these settings, not building isn't an option.</div>`;
+  else if(run.names.length>1&&vsBase!=null)note+=`<div class="callout${Math.abs(vsBase)<1.5e6?'':' good'}">${Math.abs(vsBase)<1.5e6?'<b>Close call.</b> ':''}This network ${vsBase>=0?'beats':'trails'} Chicago-only by ${money(Math.abs(vsBase))} a year on a $${(run.names.length-1)*30}M investment.${Math.abs(vsBase)<1.5e6?' Would you sign?':''}</div>`;
+  note+=compareToOther(run);
+  el.innerHTML=`<div class="verdict">${run.a.method==='mip'?(run.optimal?'MIP · proven optimal':'MIP · best found in time limit'):'Heuristic · fast, not guaranteed best'} · solved in ${fmtMs(run.ms)}</div>
+  <div class="network-name">${esc(label(run.names))}</div>
   <div class="stats">
-    <div class="stat"><span>Total annual cost</span><b>${money(run.annual)}</b></div>
-    <div class="stat"><span>vs. not building</span><b class="${delta==null||!run.siteIdx.length?'':delta>=0?'pos':'neg'}">${delta==null?'n/a':!run.siteIdx.length?'baseline':(delta>=0?'saves ':'costs ')+money(Math.abs(delta))}</b></div>
-    <div class="stat"><span>Avg. miles to stores</span><b>${Math.round(run.avgMiles)} mi</b></div>
-    <div class="stat"><span>Demand within 800 mi</span><b>${pct(run.within)}</b></div>
-    <div class="stat"><span>Freight</span><b>${money(run.transport)}</b></div>
-    <div class="stat"><span>Payback on $30M</span><b>${pb==null?'n/a':isFinite(pb)?pb.toFixed(1)+' yrs':'never'}</b></div>
+    <div class="stat"><span>Total cost / yr</span><b>${money(run.total)}</b></div>
+    <div class="stat"><span>Avg. miles to store</span><b>${Math.round(run.avg)}</b></div>
+    <div class="stat"><span>Min. miles</span><b>${Math.round(run.min)}</b></div>
+    <div class="stat"><span>Max. miles</span><b>${Math.round(run.max)}</b></div>
   </div>
-  <div class="util">${run.names.map((n,i)=>{const u=run.loads[i]/run.caps[i];return `<div class="util-row"><span>${n}</span><div class="bar"><i style="width:${Math.min(100,u*100).toFixed(0)}%;background:${DC_COLORS[i]}"></i></div><span>${pct(u)} full</span></div>`}).join('')}</div>
-  ${note}${runner}`;
+  <div class="breakdown" aria-hidden="true">${parts.map(p=>`<i style="width:${(p[1]/run.total*100).toFixed(1)}%;background:${p[2]}"></i>`).join('')}</div>
+  <div class="bk-legend">${parts.map(p=>`<span><i style="background:${p[2]}"></i>${p[0]} ${money(p[1])}</span>`).join('')}</div>
+  <div class="util">${run.names.map((n,k)=>{const u=run.load[k]/run.cap[k];return `<div class="util-row"><span>${esc(n)}</span><div class="bar"><i style="width:${Math.min(100,u*100).toFixed(0)}%;background:${DC_COLORS[k%5]}"></i></div><span>${pct(u)} full</span></div>`}).join('')}</div>
+  ${note}`;
+}
+function sameSettings(a,b){return ['k','count','rate','pool','wfRate','wfCap','wfDemand'].every(k=>a[k]===b[k])}
+function compareToOther(run){
+  const other=[...S.runs].reverse().find(r=>r.id!==run.id&&!r.infeasible&&r.a.method!==run.a.method&&sameSettings(r.a,run.a));
+  if(!other)return `<div class="callout">Now run the ${run.a.method==='mip'?'heuristic':'MIP'} with the same settings. Compare cost and solve time.</div>`;
+  const h=run.a.method==='heuristic'?run:other,m=run.a.method==='mip'?run:other,gap=h.total-m.total;
+  return `<div class="callout"><b>Heuristic vs MIP:</b> heuristic ${money(h.total)} in ${fmtMs(h.ms)} · MIP ${money(m.total)} in ${fmtMs(m.ms)}. ${Math.abs(gap)<1000?'Same answer, '+(m.ms/Math.max(1,h.ms)>2?Math.round(m.ms/Math.max(1,h.ms))+'× slower to prove it.':'similar time.'):`The heuristic is ${money(Math.abs(gap))} a year ${gap>0?'more expensive':'cheaper'}.`}</div>`;
 }
 function renderRuns(){
   const body=$('#runsBody');
   if(!S.runs.length){body.innerHTML='<tr><td colspan="6" class="fine">No scenarios yet.</td></tr>';return}
-  body.innerHTML=S.runs.slice().reverse().map(r=>{
-    if(r.infeasible)return `<tr><td>${r.id}</td><td>${r.forcedNames?r.forcedNames.join(' + '):'(none)'}<br><span class="fine">${r.kind}</span></td><td class="fine">${assumptionsText(r.a)}</td><td colspan="3" class="neg">Infeasible</td></tr>`;
-    const d=r.baseAnnual==null?null:r.baseAnnual-r.annual;
-    return `<tr><td>${r.id}</td><td>${label(r.names)}<br><span class="fine">${r.kind}</span></td><td class="fine">${assumptionsText(r.a)}</td><td class="num">${money(r.annual)}</td><td class="num ${d==null?'':d>=0?'pos':'neg'}">${d==null?'Chicago full':(d>=0?'+':'−')+money(Math.abs(d)).replace('−','')}</td><td class="num">${pct(r.within)}</td></tr>`}).join('');
+  body.innerHTML=S.runs.slice().reverse().map(r=>r.infeasible?`<tr><td>${r.id}</td><td class="fine">Infeasible</td><td class="fine">${esc(settingsText(r.a))}</td><td colspan="3"></td></tr>`:`<tr><td>${r.id}</td><td>${esc(label(r.names))}</td><td class="fine">${esc(settingsText(r.a))}</td><td class="num">${money(r.total)}</td><td class="num">${Math.round(r.avg)} · ${Math.round(r.max)}</td><td class="num">${fmtMs(r.ms)}</td></tr>`).join('');
 }
 function latestRun(){for(let i=S.runs.length-1;i>=0;i--)if(!S.runs[i].infeasible)return S.runs[i];return null}
-
-// ---------- AI prompts ----------
-function buildPrompt(){
+function aiPrompt(){
   const r=latestRun();
-  if(!r)return 'Run at least one scenario on the Optimize tab first. Your prompt will appear here.';
-  const hist=S.runs.slice(-8).map(x=>x.infeasible?`#${x.id} ${x.kind}: infeasible (${assumptionsText(x.a)})`:`#${x.id} ${x.kind}: ${label(x.names)} | annual ${money(x.annual)} | vs no-build ${x.baseAnnual==null?'n/a (Chicago over capacity)':money(x.baseAnnual-x.annual)} | ${pct(x.within)} within 800 mi | ${assumptionsText(x.a)}`).join('\n');
-  const pb=payback(r);
-  const facts=`SCENARIO (synthetic classroom data)
-- Midwest retailer, 45 stores: 33 Midwest (1,740k units/yr), 6 West Coast (205k), 6 East Coast (200k).
-- One existing DC in Chicago, capacity 2,300k units/yr.
-- Candidate new DCs: Reno, Salt Lake City, Phoenix, Denver, Dallas, Atlanta, Allentown, Richmond. Each: $30M upfront (annualized $3.06M/yr over 20 yrs at 8%), $4M/yr operating, 400k units capacity.
-- Freight = straight-line miles x units x rate. No inbound freight, inventory, labor, or lead-time modeling.
-
-LATEST RESULT (run #${r.id}, ${r.kind})
-- Network: ${label(r.names)}
-- Assumptions: ${assumptionsText(r.a)}
-- Total annual cost ${money(r.annual)} (freight ${money(r.transport)}, new-DC fixed ${money(r.fixed)})
-- Versus not building: ${!r.siteIdx.length?'this IS the not-building baseline':r.baseAnnual==null?'not building is infeasible at this growth':money(r.baseAnnual-r.annual)+' per year (positive = savings)'}
-- Payback on upfront investment: ${pb==null?'n/a':isFinite(pb)?pb.toFixed(1)+' years':'never'}
-- Avg miles to stores ${Math.round(r.avgMiles)}; ${pct(r.within)} of demand within 800 miles
-- DC utilization: ${r.names.map((n,i)=>`${n} ${pct(r.loads[i]/r.caps[i])}`).join(', ')}
-${r.runner?`- Runner-up: ${label(r.runner.names)}, ${money(r.runner.annual-r.annual)} more per year`:''}
-
-SCENARIO HISTORY
-${hist}`;
+  if(!r)return 'Solve at least one scenario above. Your prompt will appear here.';
+  const hist=S.runs.slice(-10).map(x=>x.infeasible?`#${x.id}: infeasible (${settingsText(x.a)})`:`#${x.id}: ${label(x.names)} | ${money(x.total)}/yr | avg ${Math.round(x.avg)} mi, max ${Math.round(x.max)} mi | solved in ${fmtMs(x.ms)} | ${settingsText(x.a)}`).join('\n');
   const task=S.mode==='detective'
-    ?`ROLE: You are a supply chain analyst acting as a detective.
-TASK: Explain why the model chose this network. Name the three biggest drivers of the result. Separate what the numbers above prove from what you are inferring. Point out anything in the scenario history that looks surprising.`
-    :`ROLE: You are a skeptical CFO who must approve a $30M request.
-TASK: Attack this recommendation. Name three assumptions that, if wrong, would reverse it, and say which one you'd test first. Translate that test into a specific change I can make in the model (freight rate, Midwest growth, coastal growth, service target, max DCs, or allowed sites). Point out anything the model leaves out that a real decision would need.`;
-  return `I'm in a supply chain workshop deciding whether a retailer should open a new distribution center. Use ONLY the facts below. If something isn't stated, say it's missing instead of inventing it.
-
-${facts}
-
-${task}
-
-Keep it under 250 words. End with ONE specific scenario for me to rerun.`;
+   ?'ROLE: You are a supply chain analyst acting as a detective.\nTASK: Explain why the model chose this network. Name the three biggest cost drivers, explain any differences between heuristic and MIP runs, and separate what the numbers prove from what you are inferring.'
+   :'ROLE: You are a skeptical CFO who must approve the capital request.\nTASK: Attack this recommendation. Name three assumptions that, if wrong, would reverse it, and say which to test first. Is $2.00 per truckload mile realistic today? Translate each challenge into a specific setting I can change (rate, pool points, what-ifs, number of DCs, clusters).';
+  return `I'm in a supply chain workshop deciding how many distribution centers a retailer should run and where. Use ONLY the facts below; say what's missing instead of inventing it.\n\nMODEL\n- 45 stores (33 Midwest, 12 newer coastal), 13 suppliers in 5 regions, existing Chicago DC (18,400 truckloads/yr).\n- Candidate DCs come from weighted k-means clustering of stores, snapped to real cities.\n- New DC: $30M upfront ($3.06M/yr annualized) + $1.5M/yr fixed, 4,800 truckloads/yr capacity.\n- Store delivery cost = road miles x rate per truckload. Inbound = 0.45 truckloads per outbound load; direct supplier lanes pay 1.3x; pool points add $75/load and $150K/yr each.\n\nLATEST RESULT (#${r.id})\n- Network: ${label(r.names)}\n- Settings: ${settingsText(r.a)}\n- Total ${money(r.total)}/yr: store delivery ${money(r.outb)}, inbound ${money(r.inb)}, new-DC fixed ${money(r.fixed)}, pool points ${money(r.pool)}\n- Chicago-only under the same settings: ${r.baseTotal==null?'infeasible (not enough capacity)':money(r.baseTotal)+'/yr'}\n- Store distance: avg ${Math.round(r.avg)} mi, min ${Math.round(r.min)}, max ${Math.round(r.max)}\n- Candidates: ${r.cands.join(', ')}\n\nSCENARIO HISTORY\n${hist}\n\n${task}\n\nKeep it under 250 words. End with ONE scenario for me to rerun.`;
 }
-function renderPrompt(){
-  $('#promptBox').textContent=buildPrompt();
-  $$('.mode').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)));
-}
+function renderAI(){$('#aiPrompt').textContent=aiPrompt();$$('#aiModes .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)))}
 
-// ---------- Story ----------
-function starterText(){
-  const r=latestRun();
-  if(S.open==='insight')return 'We thought our problem was ___. But when we modeled the network, the data revealed ___.';
-  if(S.open==='origin')return 'Last holiday season, our new coastal stores ran out of stock while inventory sat in Chicago, ___ miles away. That’s why we started rethinking our network.';
-  const count=S.runs.length;
-  if(!r)return 'Our model compared ___ scenarios. Opening ___ saves $___M a year and pays back in ___ years. Here’s the one assumption that would flip it: ___.';
-  if(!r.siteIdx.length)return `Our model compared ${count} scenario${count===1?'':'s'}. Under our assumptions, Chicago can still serve every store at the lowest cost, so we recommend we don’t spend $30M yet. Here’s the signal that would change our mind: ___.`;
-  const d=r.baseAnnual==null?null:r.baseAnnual-r.annual,pb=payback(r);
-  const where=r.names.slice(1).join(' and ');
-  if(d==null)return `Our model compared ${count} scenario${count===1?'':'s'}. At the growth we expect, Chicago runs out of capacity, so we have to build. ${where} is the lowest-cost answer, at ${money(r.annual)} a year. Here’s the one assumption that would change where: ___.`;
-  return `Our model compared ${count} scenario${count===1?'':'s'}. Opening ${where} ${d>=0?'saves':'costs'} ${money(Math.abs(d))} a year${pb!=null&&isFinite(pb)?` and pays back in ${pb.toFixed(1)} years`:''}. Here’s the one assumption that would flip it: ___.`;
+// ---------------- Part 3 ----------------
+const ARCS={
+  hero:[['Ordinary world','How the company works today.'],['Call to adventure','The problem that forced a decision.'],['Crossing the threshold','Committing to model the network.'],['Trials','The what-ifs and challenges you faced.'],['Transformation','What the model and your judgment revealed.'],['Return with the elixir','Your recommendation and the ask.']],
+  insight:[['The assumption','What everyone believed.'],['The surprise','What the data actually showed.'],['The recommendation','What we should do now.'],['The ask','The decision you need today.']],
+  proof:[['The evidence','The number that matters most.'],['The comparison','Versus the alternative.'],['The risk','The one assumption that would flip it.'],['The ask','The decision you need today.']]};
+function starter(arc,i){
+  const r=latestRun(),n=S.runs.filter(x=>!x.infeasible).length,where=r?label(r.names):'___';
+  const build=r&&r.names.length>1,sv=r&&r.baseTotal!=null?r.baseTotal-r.total:null;
+  const T={hero:[`We run 45 stores from one DC in Chicago. It worked when we were a Midwest company.`,`Our newest stores are on the coasts, up to ${r?Math.round(r.max):'___'} miles from the nearest DC, and freight keeps climbing.`,`We stopped guessing and modeled the network: ${n||'___'} scenarios, heuristic and exact.`,`We stress-tested it: higher freight rates, lower throughput, coastal demand that doesn't show up.`,`The answer: ${where}.${sv!=null&&build?` It ${sv>=0?'saves':'costs'} ${money(Math.abs(sv))} a year versus doing nothing.`:''}`,`We recommend ${where}. We need your decision on ___.`],
+    insight:[`We assumed $2 a mile was a fair freight rate.`,`At today's rates, the answer is ${where}.`,`We recommend ${where}, at ${r?money(r.total):'$___M'} a year.`,`Approve ___ by ___.`],
+    proof:[`${where}: ${r?money(r.total):'$___M'} a year in total network cost.`,sv!=null?`That's ${money(Math.abs(sv))} a year ${sv>=0?'less':'more'} than serving everything from Chicago.`:`Versus Chicago-only: ___.`,`If ___ happens, the answer flips to ___.`,`Approve ___ by ___.`]};
+  return T[arc][i];
 }
-function renderStory(){
-  $('#starter').textContent=starterText();
-  $$('.opening').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.open===S.open)));
+function renderBeats(){
+  $$('.arc').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.arc===S.arc)));
+  const key=S.arc;S.beats[key]=S.beats[key]||[];
+  $('#beats').innerHTML=ARCS[key].map((b,i)=>`<label>${i+1} · ${b[0]}<textarea data-beat="${i}" placeholder="${esc(b[1])}">${esc(S.beats[key][i]||'')}</textarea></label>`).join('');
+  $$('#beats textarea').forEach(t=>t.addEventListener('input',()=>{S.beats[key][+t.dataset.beat]=t.value;save();refreshDone()}));
 }
-let tLeft=60,tInt=null;
-function renderTimer(){$('#timer').textContent=`${Math.floor(tLeft/60)}:${String(tLeft%60).padStart(2,'0')}`;$('#timer').classList.toggle('low',tLeft<=10)}
+let tLeft=120,tInt=null;
+function renderTimer(){$('#timer').textContent=`${Math.floor(tLeft/60)}:${String(tLeft%60).padStart(2,'0')}`;$('#timer').classList.toggle('low',tLeft<=15)}
 
-// ---------- Notes ----------
-function bindNotes(){
-  $$('[data-note]').forEach(t=>{const k=t.dataset.note;t.value=S.notes[k]||'';t.addEventListener('input',()=>{S.notes[k]=t.value;save();refreshDone()})});
-}
-function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+// ---------------- Notes / downloads ----------------
+function bindNotes(){$$('[data-note]').forEach(t=>{const k=t.dataset.note;t.value=S.notes[k]||'';t.addEventListener('input',()=>{S.notes[k]=t.value;save();refreshDone()})})}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function notesText(){
   const n=S.notes,r=latestRun();
-  const runs=S.runs.map(x=>x.infeasible?`  #${x.id} ${x.kind}: infeasible | ${assumptionsText(x.a)}`:`  #${x.id} ${x.kind}: ${x.names.join(' + ')} | ${money(x.annual)}/yr | vs no-build ${x.baseAnnual==null?'n/a':money(x.baseAnnual-x.annual)} | ${pct(x.within)} within 800 mi | ${assumptionsText(x.a)}`).join('\n')||'  (none)';
-  return `MAKING MILLION-DOLLAR DECISIONS · WORKSHOP NOTES
-University of Hartford
-
-01 FRAME
-Decision: ${n.decision||''}
-Owner: ${n.owner||''}
-Success measure: ${n.metric||''}
-Key constraint: ${n.constraint||''}
-
-02 OPTIMIZE
-Final recommendation: ${r?r.names.join(' + ')+' ('+money(r.annual)+'/yr)':'(none)'}
-Scenarios:
-${runs}
-
-03 CHALLENGE
-AI's most useful challenge: ${n.challenge||''}
-What changed on rerun: ${n.changed||''}
-
-04 STORY (${S.open})
-${n.pitch||''}
-`;
+  const runs=S.runs.map(x=>x.infeasible?`  #${x.id}: infeasible | ${settingsText(x.a)}`:`  #${x.id}: ${label(x.names)} | ${money(x.total)}/yr | avg ${Math.round(x.avg)} mi, max ${Math.round(x.max)} mi | ${fmtMs(x.ms)} | ${settingsText(x.a)}`).join('\n')||'  (none)';
+  const beats=ARCS[S.arc].map((b,i)=>`${b[0]}: ${(S.beats[S.arc]||[])[i]||''}`).join('\n');
+  return `MAKING MILLION-DOLLAR DECISIONS · WORKSHOP NOTES\nUniversity of Hartford\n\nPART 1 · CLARITY\nDecision: ${n.decision||''}\nTrade-offs: ${n.tradeoffs||''}\nWhat inversion revealed: ${n.inverse||''}\n\nPART 2 · DATA, OPTIMIZATION & AI\nLatest result: ${r?label(r.names)+' ('+money(r.total)+'/yr)':'(none)'}\nScenarios:\n${runs}\nRecommendation: ${n.rec||''}\nWhy: ${n.why||''}\n\nPART 3 · STORY (${S.arc})\n${beats}\n`;
 }
 
-// ---------- Tabs ----------
-const TABS=['frame','optimize','challenge','story'];
+// ---------------- Tabs ----------------
+const TABS=['clarity','solve','story'];
 function show(tab,focus){
-  if(!TABS.includes(tab))tab='frame';
-  S.tab=tab;save();
+  if(!TABS.includes(tab))tab='clarity';S.tab=tab;save();
   $$('.tab').forEach(b=>{const on=b.dataset.tab===tab;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;if(on&&focus)b.focus()});
   $$('.panel').forEach(p=>p.hidden=p.id!==tab);
   if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);
-  if(tab==='challenge')renderPrompt();
-  if(tab==='story')renderStory();
+  if(tab==='solve')renderAI();
 }
-function refreshDone(){
-  const n=S.notes,done={frame:!!(n.decision&&n.decision.trim()),optimize:S.runs.length>0,challenge:!!(n.changed&&n.changed.trim()),story:!!(n.pitch&&n.pitch.trim())};
-  $$('.tab').forEach(b=>b.classList.toggle('is-done',done[b.dataset.tab]));
-}
-function refreshAll(){refreshDone();if(S.tab==='challenge')renderPrompt();if(S.tab==='story')renderStory()}
-
-// ---------- Wire up ----------
 function toPanelTop(){const y=$('.top').offsetHeight;if(window.scrollY>y)window.scrollTo({top:y,behavior:'auto'})}
+function refreshDone(){
+  const n=S.notes,has=v=>!!(v&&String(v).trim());
+  const done={clarity:has(n.decision),solve:S.runs.length>0&&has(n.rec),story:(S.beats[S.arc]||[]).some(has)};
+  $$('.tab').forEach(b=>b.classList.toggle('is-done',!!done[b.dataset.tab]));
+}
+function refreshAll(){refreshDone();renderAI()}
+
+// ---------------- Wire up ----------------
 $$('.tab').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.tab);toPanelTop()}));
-$('.tabs-inner').addEventListener('keydown',e=>{const i=TABS.indexOf(S.tab);if(e.key==='ArrowRight'){e.preventDefault();show(TABS[(i+1)%4],true)}if(e.key==='ArrowLeft'){e.preventDefault();show(TABS[(i+3)%4],true)}});
+$('.tabs-inner').addEventListener('keydown',e=>{const i=TABS.indexOf(S.tab);if(e.key==='ArrowRight'){e.preventDefault();show(TABS[(i+1)%3],true)}if(e.key==='ArrowLeft'){e.preventDefault();show(TABS[(i+2)%3],true)}});
 $$('[data-goto]').forEach(b=>b.addEventListener('click',()=>{show(b.dataset.goto);toPanelTop()}));
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
-$('#showFlows').addEventListener('change',drawFrame);
+$('#lyrOut').addEventListener('change',drawMap1);$('#lyrIn').addEventListener('change',drawMap1);
+$('#copilotQ').addEventListener('input',e=>{S.customQ=e.target.value;save();updateCopilot()});
+function copy(btn,text){const t=btn.textContent;const done=()=>{btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=t,1500)};if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,()=>{btn.textContent='Select the text and copy it';setTimeout(()=>btn.textContent=t,2500)})}
+$('#copilotCopy').addEventListener('click',e=>copy(e.currentTarget,copilotPrompt()));
+$('#aiCopy').addEventListener('click',e=>copy(e.currentTarget,aiPrompt()));
 $('#csvBtn').addEventListener('click',()=>{
-  const rows=['type,name,latitude,longitude,region,annual_demand_k_units,capacity_k_units,miles_from_chicago'];
-  STORE_OBJ.forEach((s,j)=>rows.push(`store,${s.name},${s.lat},${s.lon},${s.region},${s.demand},,${Math.round(DIST[0][j])}`));
-  rows.push(`dc,Chicago,${CHICAGO.lat},${CHICAGO.lon},mw,,${CHICAGO.cap},0`);
-  SITES.forEach(s=>rows.push(`candidate,${s.name},${s.lat},${s.lon},,,${s.cap},${Math.round(miles(CHICAGO,s))}`));
-  download('retailer_network.csv',rows.join('\n'));
+  const rows=['type,name,region,latitude,longitude,truckloads_per_year,inbound_share,road_miles_from_chicago'];
+  STORES.forEach(s=>rows.push(`store,${s.name},${s.region},${s.lat},${s.lon},${s.tl},,${Math.round(miles(CHICAGO,s))}`));
+  SUPPLIERS.forEach(s=>rows.push(`supplier,${s.name},${s.region},${s.lat},${s.lon},,${(s.share/SHARE_TOTAL).toFixed(3)},${Math.round(miles(CHICAGO,s))}`));
+  rows.push(`dc,Chicago,Midwest,${CHICAGO.lat},${CHICAGO.lon},,,0`);
+  download('retailer_network.csv',rows.join('\n'),'text/csv');
 });
-$$('.mode').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.mode;save();renderPrompt()}));
-$('#copyBtn').addEventListener('click',()=>{const t=$('#promptBox').textContent;const ok=()=>{$('#copyBtn').textContent='Copied ✓';setTimeout(()=>$('#copyBtn').textContent='Copy prompt',1600)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,()=>alert('Select the prompt text and copy it manually.'));else alert('Select the prompt text and copy it manually.')});
-$$('.opening').forEach(b=>b.addEventListener('click',()=>{S.open=b.dataset.open;save();renderStory()}));
-$('#useStarter').addEventListener('click',()=>{const p=$('#pitchBox');const s=starterText();p.value=p.value.trim()?p.value+'\n\n'+s:s;S.notes.pitch=p.value;save();refreshDone();p.focus()});
-$('#timerBtn').addEventListener('click',()=>{if(tInt){clearInterval(tInt);tInt=null;$('#timerBtn').textContent='Resume';return}if(tLeft<=0)tLeft=60;$('#timerBtn').textContent='Pause';tInt=setInterval(()=>{tLeft--;renderTimer();if(tLeft<=0){clearInterval(tInt);tInt=null;$('#timerBtn').textContent='Start';$('#timer').textContent='Time!'}},1000)});
-$('#timerReset').addEventListener('click',()=>{clearInterval(tInt);tInt=null;tLeft=60;$('#timerBtn').textContent='Start';renderTimer()});
+$('#kRange').addEventListener('input',e=>{S.k=+e.target.value;CAND=kmeans(S.k);save();syncControls();lastSol=null;drawMap2()});
+$('#rateRange').addEventListener('input',e=>{S.rate=+e.target.value;save();syncControls()});
+$$('#methodSeg button').forEach(b=>b.addEventListener('click',()=>{S.method=b.dataset.v;save();syncControls();if(S.method==='mip')loadGLPK().catch(()=>{})}));
+$$('#countSeg button').forEach(b=>b.addEventListener('click',()=>{S.count=b.dataset.v;save();syncControls()}));
+['poolChk','wfRate','wfCap','wfDemand'].forEach(id=>$('#'+id).addEventListener('change',e=>{S[id==='poolChk'?'pool':id]=e.target.checked;save();syncControls()}));
+$('#solveBtn').addEventListener('click',solve);
+$('#clearRuns').addEventListener('click',()=>{S.runs=[];save();renderRuns();renderResult(null);lastSol=null;drawMap2();refreshAll()});
+$$('#aiModes .chip').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.mode;save();renderAI()}));
+$$('.arc').forEach(b=>b.addEventListener('click',()=>{S.arc=b.dataset.arc;save();renderBeats();refreshDone()}));
+$('#fillBeats').addEventListener('click',()=>{const cur=S.beats[S.arc]||[];S.beats[S.arc]=ARCS[S.arc].map((_,i)=>cur[i]&&cur[i].trim()?cur[i]:starter(S.arc,i));save();renderBeats();refreshDone()});
+$('#timerBtn').addEventListener('click',()=>{if(tInt){clearInterval(tInt);tInt=null;$('#timerBtn').textContent='Resume';return}if(tLeft<=0)tLeft=120;$('#timerBtn').textContent='Pause';tInt=setInterval(()=>{tLeft--;renderTimer();if(tLeft<=0){clearInterval(tInt);tInt=null;$('#timerBtn').textContent='Start';$('#timer').textContent='Time!'}},1000)});
+$('#timerReset').addEventListener('click',()=>{clearInterval(tInt);tInt=null;tLeft=120;$('#timerBtn').textContent='Start';renderTimer()});
 $('#notesBtn').addEventListener('click',()=>download('workshop_notes.txt',notesText()));
 
-buildControls();syncControls();bindNotes();drawKPIs();drawFrame();
-const last=latestRun();
-if(last){const r=evaluateRun(last);renderResult(last,r);drawOpt(r)}else drawOpt(null);
-renderRuns();renderTimer();refreshDone();
+drawPart1();drawMap1();renderCopilot();$('#copilotQ').value=S.customQ||'';
+syncControls();drawMap2();bindNotes();renderRuns();renderResult(null);renderBeats();renderTimer();refreshDone();
 show(location.hash?location.hash.slice(1):S.tab);
-function evaluateRun(run){const keep=snapshot();Object.assign(S,run.a);const r=evaluate(run.siteIdx);Object.assign(S,keep);return r}
 })();
 </script>
 </body>
