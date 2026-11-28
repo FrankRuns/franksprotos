@@ -433,7 +433,8 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,sele
   if(e.key==='End'){e.preventDefault();slides[slides.length-1].scrollIntoView()}
   if(e.key==='f'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}});
 // Room poll tallies
-const KEY='mmd-poll';let counts={};try{counts=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+// Counts start at zero every time the deck loads (never saved)
+let counts={};try{localStorage.removeItem('mmd-poll')}catch(e){}
 const btns=[...document.querySelectorAll('#polls button')];
 // Each question gets a live split bar showing how the room divides
 document.querySelectorAll('#polls .poll').forEach(p=>{const v=document.createElement('div');v.className='split-viz';v.setAttribute('aria-live','polite');v.innerHTML='<div class="split-bar"><i class="l"></i><i class="r"></i></div><div class="split-lbl"><span class="l"></span><span class="n"></span><span class="r"></span></div>';p.appendChild(v)});
@@ -449,8 +450,8 @@ function paint(){
   });
 }
 // Click adds a hand; Shift-click takes one back
-btns.forEach(b=>b.addEventListener('click',e=>{const k=b.dataset.k;counts[k]=Math.max(0,(counts[k]||0)+(e.shiftKey?-1:1));try{localStorage.setItem(KEY,JSON.stringify(counts))}catch(err){}paint()}));
-document.getElementById('pollReset').addEventListener('click',()=>{counts={};try{localStorage.removeItem(KEY)}catch(e){}paint()});
+btns.forEach(b=>b.addEventListener('click',e=>{const k=b.dataset.k;counts[k]=Math.max(0,(counts[k]||0)+(e.shiftKey?-1:1));paint()}));
+document.getElementById('pollReset').addEventListener('click',()=>{counts={};paint()});
 paint();
 // Discovery boards: record what the room learned (saved on this computer)
 const TAGC={'Trade-off':'#c8102e','Think in reverse':'#6d4bb8','Surprise':'#d4860b','Open question':'#2f6fba'};
