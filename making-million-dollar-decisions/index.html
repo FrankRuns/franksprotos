@@ -89,6 +89,15 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .thinker blockquote.big{font-size:clamp(30px,3.4vw,56px);line-height:1.05}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .board-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:center}
+.board-input{position:relative;min-width:0}
+.board-input input{width:100%;padding-right:64px!important}
+.board-mic{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1a;cursor:pointer;display:grid;place-items:center}
+.board-mic[hidden]{display:none}
+.board-mic svg{width:22px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round}
+.board-mic:hover{background:#ffffff33}
+.board-mic[aria-pressed="true"]{background:var(--red);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #c8102e88}50%{box-shadow:0 0 0 12px #c8102e00}}
+.board-status{grid-column:1/-1;order:4;font-size:13px;color:#ff8498;min-height:18px}
 .board-form input{font:inherit;font-size:clamp(16px,1.4vw,22px);padding:14px 16px;border-radius:12px;border:1px solid #ffffff33;background:#ffffff0d;color:#fff;min-width:0}
 .board-form input::placeholder{color:#9a9da8}
 .board-form input:focus{outline:none;border-color:#fff}
@@ -304,7 +313,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div class="board" data-board="part1">
       <form class="board-form">
         <label class="sr" for="part1-text">A discovery</label>
-        <input id="part1-text" type="text" autocomplete="off" placeholder="Type what a team discovered or learned…">
+        <div class="board-input"><input id="part1-text" type="text" autocomplete="off" placeholder="Speak or type what a team discovered…"><button type="button" class="board-mic" aria-label="Record with your voice" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
         <div class="board-tags" role="group" aria-label="Kind of discovery">
           <button type="button" data-tag="Trade-off" aria-pressed="true">Trade-off</button>
           <button type="button" data-tag="Think in reverse" aria-pressed="false">Think in reverse</button>
@@ -312,6 +321,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
           <button type="button" data-tag="Open question" aria-pressed="false">Open question</button>
         </div>
         <button type="submit" class="board-add">+ Record it</button>
+        <div class="board-status" aria-live="polite"></div>
       </form>
       <div class="board-items" aria-live="polite"></div>
       <div class="board-foot"><span class="board-count"></span><button type="button" class="board-clear">Clear all</button></div>
@@ -462,7 +472,7 @@ document.querySelectorAll('.board').forEach(bd=>{
   const store=()=>{try{localStorage.setItem(key,JSON.stringify(items))}catch(e){}};
   const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function render(){
-    list.innerHTML=items.length?items.map((it,i)=>`<div class="note" style="--c:${TAGC[it.tag]||'#c8102e'}"><b>${esc(it.tag)}</b><p>${esc(it.text)}</p><button type="button" data-i="${i}" aria-label="Remove">×</button></div>`).join(''):'<div class="board-empty">Nothing recorded yet. Type a discovery above and hit Enter.</div>';
+    list.innerHTML=items.length?items.map((it,i)=>`<div class="note" style="--c:${TAGC[it.tag]||'#c8102e'}"><b>${esc(it.tag)}</b><p>${esc(it.text)}</p><button type="button" data-i="${i}" aria-label="Remove">×</button></div>`).join(''):'<div class="board-empty">Nothing recorded yet. Click the mic and speak, or type, then hit Enter.</div>';
     list.querySelectorAll('button[data-i]').forEach(b=>b.addEventListener('click',()=>{items.splice(+b.dataset.i,1);store();render()}));
     bd.querySelector('.board-count').textContent=items.length?`${items.length} discover${items.length===1?'y':'ies'} recorded`:'';
     fit();
@@ -470,6 +480,21 @@ document.querySelectorAll('.board').forEach(bd=>{
   tags.forEach(b=>b.addEventListener('click',()=>{tag=b.dataset.tag;tags.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));input.focus()}));
   form.addEventListener('submit',e=>{e.preventDefault();const t=input.value.trim();if(!t)return;items.push({text:t,tag});input.value='';store();render();input.focus()});
   bd.querySelector('.board-clear').addEventListener('click',()=>{if(!items.length)return;items=[];store();render()});
+  // Voice: click the mic, speak, review the words, then press Enter (or Record it)
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=bd.querySelector('.board-mic'),status=bd.querySelector('.board-status');
+  if(SR&&mic){
+    mic.hidden=false;let rec=null,base='';
+    const stop=()=>{if(rec)rec.stop()};
+    mic.addEventListener('click',()=>{
+      if(rec){stop();return}
+      rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=true;base=input.value.trim();
+      rec.onresult=e=>{let t='';for(let i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;t=t.trim();input.value=(base?base+' ':'')+(t?t[0].toUpperCase()+t.slice(1):'')};
+      rec.onerror=e=>{status.textContent=e.error==='not-allowed'?'Microphone blocked. Allow mic access for this site in the browser address bar.':e.error==='no-speech'?'Didn\u2019t catch that. Click the mic and try again.':'Voice input stopped ('+e.error+'). You can still type.'};
+      rec.onend=()=>{rec=null;mic.setAttribute('aria-pressed','false');mic.setAttribute('aria-label','Record with your voice');if(input.value.trim()){status.textContent='Check the words, then press Enter to record.';input.focus()}};
+      try{rec.start();mic.setAttribute('aria-pressed','true');mic.setAttribute('aria-label','Stop listening');status.textContent='Listening\u2026 click the mic again when done.'}catch(err){rec=null;status.textContent='Voice input could not start. You can still type.'}
+    });
+    form.addEventListener('submit',()=>{stop();status.textContent=''});
+  }
   render();
 });
 // $2/mile reveal
