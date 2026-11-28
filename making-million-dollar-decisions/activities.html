@@ -246,6 +246,138 @@ main{padding-top:0}
 
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 #story>.panel-head{padding-top:26px}
+/* ---------- Missions v3 extras ---------- */
+.tour-c{font-size:clamp(17px,1.45vw,21px);line-height:1.5;color:#d8d9de;margin:0 0 20px}
+.tour-c b{color:#fff}.tour-c i{color:#ffd166;font-style:normal}
+.tour-nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tour-nav .go[disabled]{opacity:.4}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:drawline 1.1s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes drawline{to{stroke-dashoffset:0}}
+path.draw[stroke-dasharray="0.012 0.012"]{stroke-dashoffset:0;animation:fadein .9s forwards;opacity:0}
+@keyframes fadein{to{opacity:1}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse2 1.8s ease-out infinite}
+@keyframes pulse2{0%{transform:scale(.6);opacity:.5}100%{transform:scale(1.6);opacity:0}}
+.pulse-soft{animation:soft 2s ease-in-out infinite}
+@keyframes soft{50%{opacity:.55}}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.qchip{border:1px solid #ffffff2e;background:#ffffff0c;color:#e8e9ed;border-radius:12px;padding:9px 12px;font-size:14px;font-weight:650;text-align:left;line-height:1.3}
+.qchip[aria-pressed="true"]{border-color:#ffd166;background:#ffd1661f;color:#fff}
+.ai-box{background:linear-gradient(135deg,#1d1a2e,#16141f);border:1px solid #8b6cff55;border-radius:18px;padding:16px;margin-top:6px}
+.ai-tag{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#c4b3ff;margin-bottom:12px}
+.ai-tag svg{width:18px;height:18px;fill:#c4b3ff}
+.ai-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ai-actions .go{font-size:15px;padding:12px 16px;min-height:46px;text-decoration:none;display:inline-flex;align-items:center}
+.ai-actions [data-ai-open]{background:#8b6cff}.ai-actions [data-ai-open]:hover{background:#9d82ff}
+.ai-prompt{white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 ui-monospace,Menlo,monospace;color:#cfd0d6;background:#0b0c10;border-radius:10px;padding:12px;max-height:220px;overflow:auto;margin:12px 0 0}
+.ai-note{display:block;margin-top:14px;font-size:13px;font-weight:800;letter-spacing:.04em;color:#c9cbd2}
+.ai-note textarea{display:block;width:100%;margin-top:6px;background:#0b0c10;border:1px solid #ffffff26;color:#fff;border-radius:10px;padding:10px 12px;font:inherit;font-size:15px;font-weight:500;resize:vertical}
+.ai-note textarea:focus{outline:none;border-color:#ffd166}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#8b8f99;padding:4px 10px 4px 4px;border-radius:30px;background:#ffffff08}
+.steps i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font-style:normal;font-size:12px;color:#fff}
+.steps span.now{color:#fff;background:#ffffff14}.steps span.now i{background:var(--red)}
+.steps span.done i{background:#36c27a;color:#0b0c10}
+.y{color:#ffd166}
+.live{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:18px;padding:16px 18px;margin-bottom:14px}
+.live-big span{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#aeb1ba}
+.live-big b{display:block;font-size:clamp(38px,4vw,56px);font-weight:900;letter-spacing:-.05em;line-height:1;color:#fff;margin:4px 0;font-variant-numeric:tabular-nums}
+.live-big em{font-style:normal;font-weight:800;font-size:15px;color:#aeb1ba}
+.live-big em.up{color:#36c27a}.live-big em.down{color:#ff6b81}
+.live-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.live-grid div{background:#ffffff08;border-radius:10px;padding:8px 10px}
+.live-grid span{display:block;font-size:11.5px;color:#aeb1ba}.live-grid b{font-size:16px;color:#fff;font-variant-numeric:tabular-nums}
+.warn{color:#ffd166;font-weight:700;font-size:14px;margin:10px 0 0}
+.opt-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg2{display:flex;border:1px solid #ffffff2e;border-radius:12px;overflow:hidden}
+.seg2 button{background:none;border:0;color:#c9cbd2;font-weight:800;padding:11px 14px;font-size:14px;min-height:44px}
+.seg2 button[aria-pressed="true"]{background:#fff;color:#15171c}
+.opt-out{margin-top:10px}
+.opt-card{display:grid;gap:4px;background:#5aa0ff14;border:1px solid #5aa0ff55;border-radius:14px;padding:12px 14px}
+.opt-card b{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#9cc4ff}
+.opt-card span{font-weight:800;color:#fff;font-size:16px}.opt-card small{color:#aeb1ba}
+.opt-card .go{justify-self:start;margin-top:6px;padding:10px 14px;min-height:42px;font-size:14px}
+.kbox{margin-top:14px;color:#c9cbd2;font-size:14px}
+.kbox summary{cursor:pointer;font-weight:800;color:#e8e9ed}
+.kbox p{margin:8px 0}
+.krow{display:flex;align-items:center;gap:12px}.krow input{flex:1;accent-color:#ffd166}.krow output{font-weight:900;color:#ffd166}
+.a-stage .toggle{cursor:pointer}
+.a-stage .toggle:hover circle{stroke-width:5}
+.deck{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:6px 0 18px}
+.card-f{background:linear-gradient(160deg,#262a36,#181b23);border:1px solid #ffffff22;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;min-height:120px}
+.card-f b{font-size:26px;font-weight:900;color:#ffd166;letter-spacing:-.03em}
+.card-f strong{color:#fff;font-size:16px}.card-f span{color:#aeb1ba;font-size:13.5px;line-height:1.35}
+.card-f.big{min-height:0;border-color:#ffd166;box-shadow:0 0 0 3px #ffd16633}
+.card-f.big b{font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.card-f.big strong{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em}
+.commit-q{font-size:clamp(17px,1.4vw,20px);color:#d8d9de;margin:0 0 10px}
+.commit-q b{color:#fff}
+.verdict2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.score-q{background:#ffffff0a;border:1px solid #ffffff1a;border-radius:18px;padding:16px}
+.score-q span{font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#aeb1ba}
+.score-q b{display:block;font-size:clamp(40px,4.4vw,64px);font-weight:900;letter-spacing:-.05em;line-height:1.05;color:#ffd166;font-variant-numeric:tabular-nums}
+.score-q b.sm{font-size:clamp(20px,1.9vw,28px);line-height:1.15;color:#fff;margin:6px 0 2px}
+.score-q b.g,.outcome b.g{color:#36c27a}.score-q b.r,.outcome b.r{color:#ff6b81}
+.score-q small{color:#aeb1ba;font-size:13px}
+.drawn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:12px;margin-top:6px}
+.drawn.flip-in .card-f{animation:flipcard .7s cubic-bezier(.3,1.3,.4,1)}
+@keyframes flipcard{from{transform:perspective(800px) rotateY(90deg)}to{transform:none}}
+.outcome{display:grid;gap:8px}
+.outcome div{background:#ffffff08;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.outcome span{color:#c9cbd2;font-size:14px}.outcome b{font-size:20px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.quad{grid-column:1/-1;text-align:center;font-size:clamp(22px,2.4vw,34px);font-weight:900;letter-spacing:-.03em;padding:14px;border-radius:16px}
+.quad.good{background:#36c27a1f;color:#7ee2aa}.quad.weak{background:#c8102e2b;color:#ff8da0}
+.fine2{color:#8b8f99;font-size:13px;margin-top:10px}
+.shapes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.shape{border:2px solid #ffffff22;background:#ffffff0a;color:#fff;border-radius:18px;padding:20px;text-align:left;transition:transform .15s,border-color .15s}
+.shape:hover{transform:translateY(-4px);border-color:#ffd166}
+.shape b{display:block;font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;margin-bottom:4px}
+.shape span{color:#c9cbd2;font-size:15px}
+.shape ol{margin:12px 0 0;padding-left:20px;color:#aeb1ba;font-size:14px;line-height:1.5}
+.beats2{display:grid;gap:12px}
+.beats2 label span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#ffd166;margin-bottom:6px}
+.beats2 i{width:24px;height:24px;border-radius:50%;background:#ffd166;color:#15171c;display:grid;place-items:center;font-style:normal;letter-spacing:0}
+.beats2 textarea{width:100%;background:#0b0c10;border:1px solid #ffffff26;color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-size:17px;line-height:1.45;resize:vertical}
+.beats2 textarea:focus{outline:none;border-color:#ffd166}
+.stage-pitch{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(20px,3vw,48px);align-items:center}
+.pitch-lines{display:flex;flex-direction:column;gap:clamp(14px,2.4vh,28px)}
+.pitch-lines p{margin:0;font-size:clamp(22px,2.4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.22;color:#fff;display:flex;gap:16px}
+.pitch-lines i{flex-shrink:0;width:40px;height:40px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-style:normal;font-size:18px;margin-top:4px}
+.pitch-side{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.ptimer{position:relative;width:200px;height:200px;margin:0 auto 6px}
+.ptimer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ptimer circle{fill:none;stroke-width:9}.ptimer .track{stroke:#ffffff1a}.ptimer .ring{stroke:#ffd166;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.ptimer.low .ring{stroke:var(--red)}
+.ptimer span{position:absolute;inset:0;display:grid;place-items:center;font-size:48px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.listen{background:#ffffff0a;border-radius:14px;padding:12px 14px;font-size:14px;color:#c9cbd2}
+.listen b{display:block;color:#fff;margin-bottom:2px}
+/* ---------- Live AI copilot ---------- */
+.cp-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;border:0;border-radius:40px;padding:14px 20px 14px 16px;background:#8b6cff;color:#fff;font-weight:900;font-size:16px;box-shadow:0 14px 40px #8b6cff66}
+.cp-fab svg{width:22px;height:22px;fill:#fff}
+.cp-fab:hover{background:#9d82ff}
+.cp{position:fixed;right:20px;bottom:20px;z-index:61;width:min(420px,calc(100vw - 32px));height:min(620px,calc(100dvh - 90px));background:#12131a;border:1px solid #8b6cff66;border-radius:22px;box-shadow:0 30px 80px #000b;display:flex;flex-direction:column;overflow:hidden;color:#f0f0f4}
+.cp[hidden]{display:none}
+.cp-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #ffffff14;background:linear-gradient(135deg,#231d3d,#16141f)}
+.cp-head b{font-size:15px}.cp-head small{display:block;color:#b6a8ec;font-size:12px}
+.cp-head button{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;width:40px;height:40px;border-radius:50%}
+.cp-head button:hover{background:#ffffff14}
+.cp-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.u{align-self:flex-end;background:#8b6cff;color:#fff;border-bottom-right-radius:4px}
+.msg.a{align-self:flex-start;background:#1f2130;border:1px solid #ffffff12;border-bottom-left-radius:4px}
+.msg.sys{align-self:center;background:none;color:#9a9da8;font-size:13px;text-align:center}
+.msg.typing{color:#b6a8ec}
+.cp-sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.cp-sugg button{border:1px solid #8b6cff66;background:#8b6cff14;color:#e3dcff;border-radius:20px;padding:7px 11px;font-size:13px;font-weight:650;text-align:left}
+.cp-form{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff14}
+.cp-form input{flex:1;min-width:0;background:#0b0c10;border:1px solid #ffffff26;border-radius:12px;padding:12px;color:#fff;font:inherit;font-size:15px}
+.cp-form input:focus{outline:none;border-color:#8b6cff}
+.cp-form button{border:0;border-radius:12px;background:#8b6cff;color:#fff;font-weight:900;padding:0 16px;min-height:46px}
+.cp-form button:disabled{opacity:.5}
+@media(max-width:900px){.live-grid,.deck,.verdict2,.shapes{grid-template-columns:repeat(2,minmax(0,1fr))}.drawn,.stage-pitch{grid-template-columns:minmax(0,1fr)}.cp-fab span{display:none}}
+.ai-actions [data-ai-live]{background:#8b6cff}.ai-actions [data-ai-live]:hover{background:#9d82ff}
+.ai-actions .go.ghost[data-ai-open]{background:none}
+.ai-actions [hidden]{display:none}
+
 @media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.models,.grid3,.arcs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.beats{grid-template-columns:minmax(0,1fr)}main{padding:18px 16px 50px}.top-inner,.tabs-inner{padding-left:16px;padding-right:16px}.tab .time{display:none}.bar-row{grid-template-columns:96px 1fr 60px}.seg button{font-size:12.5px}}
 </style>
@@ -255,7 +387,7 @@ main{padding-top:0}
   <div class="tabs-inner" role="tablist">
     <a class="brand" href="index.html" title="Back to the presentation">MILLION-DOLLAR<br><span>DECISIONS</span></a>
     <button class="tab" role="tab" id="tab-clarity" aria-controls="clarity" aria-selected="true" data-tab="clarity"><span class="num">1</span>Know the network<span class="done" aria-label="done">✓</span></button>
-    <button class="tab" role="tab" id="tab-solve" aria-controls="solve" aria-selected="false" tabindex="-1" data-tab="solve"><span class="num">2</span>Place your bets<span class="done" aria-label="done">✓</span></button>
+    <button class="tab" role="tab" id="tab-solve" aria-controls="solve" aria-selected="false" tabindex="-1" data-tab="solve"><span class="num">2</span>Build your network<span class="done" aria-label="done">✓</span></button>
     <button class="tab" role="tab" id="tab-story" aria-controls="story" aria-selected="false" tabindex="-1" data-tab="story"><span class="num">3</span>Make the pitch<span class="done" aria-label="done">✓</span></button>
     <div class="hud-right">
       <div class="streak off" id="streak" title="Correct answers in a row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 8 11 5 12 2z"/></svg><b>0</b><span class="sr">answer streak</span></div>
@@ -405,42 +537,7 @@ main{padding-top:0}
 
 <!-- ================= PART 3 ================= -->
 <section class="panel" id="story" role="tabpanel" aria-labelledby="tab-story" hidden>
-  <div class="panel-head">
-    <div class="kicker">Part 3 · Storytelling</div>
-    <h2>Turn your answer into a story someone acts on.</h2>
-    <p>Pick a story shape, build it from your results, then 3 or 4 of you tell it in two minutes.</p>
-  </div>
-  <div class="grid">
-    <div class="card">
-      <h3>1 · Choose your story shape</h3>
-      <div class="arcs">
-        <button class="arc" type="button" data-arc="hero" aria-pressed="true"><b>HERO'S JOURNEY</b><span>The full arc</span><small>The company is the hero. Your model is the mentor.</small></button>
-        <button class="arc" type="button" data-arc="insight" aria-pressed="false"><b>INSIGHT</b><span>What surprised us?</span><small>Flip an assumption the room holds.</small></button>
-        <button class="arc" type="button" data-arc="proof" aria-pressed="false"><b>PROOF</b><span>What does the evidence show?</span><small>Lead with your model's numbers.</small></button>
-      </div>
-      <div class="beats" id="beats"></div>
-      <div class="row" style="margin-top:14px"><button class="btn ghost" type="button" id="fillBeats">Fill in from my results</button></div>
-      <p class="fine">Hooks adapted from Mike Adams, <i>Seven Stories Every Salesperson Must Tell</i>.</p>
-    </div>
-    <div class="stack">
-      <div class="card">
-        <h3>2 · Tell it in two minutes</h3>
-        <div class="row" style="justify-content:space-between">
-          <div class="timer" id="timer" role="timer">2:00</div>
-          <div class="row"><button class="btn" type="button" id="timerBtn">Start</button><button class="btn ghost" type="button" id="timerReset">Reset</button></div>
-        </div>
-        <div class="divider"></div>
-        <b style="font-size:14px">Listeners, ask:</b>
-        <ol style="margin:6px 0 0;padding-left:20px;font-size:14.5px"><li>What exactly is the decision?</li><li>What made it persuasive?</li><li>What evidence is missing?</li></ol>
-      </div>
-      <div class="card">
-        <h3>Take your work with you</h3>
-        <p class="fine" style="margin-top:0">Downloads your framing, every scenario you ran, your recommendation and your story.</p>
-        <button class="btn dark" type="button" id="notesBtn">Download my workshop notes</button>
-      </div>
-    </div>
-  </div>
-  <div class="discuss"><b>Discussion</b><ol><li>Which story would make an executive act, and why?</li><li>Where did a number do more work than an adjective?</li></ol></div>
+  <div class="game" id="game-story"></div>
 </section>
 </main>
 
@@ -499,7 +596,7 @@ let CAND=kmeans(S.k);
 // ---------------- Cost model ----------------
 function scenario(){
   const rate=S.rate*(S.wfRate?1.4:1),capF=S.wfCap?0.8:1;
-  return {rate,capF,dem:STORES.map(s=>s.tl*(s.coast&&S.wfDemand?0.6:1))};
+  return {rate,capF,dem:STORES.map(s=>s.tl*(s.coast?(S.coastF!=null?S.coastF:(S.wfDemand?0.6:1)):1))};
 }
 function inboundPerTL(site,rate){
   let c=0;
@@ -759,9 +856,8 @@ function show(tab,focus){
 }
 function toPanelTop(){window.scrollTo({top:0,behavior:'auto'})}
 function refreshDone(){
-  const n=S.notes,has=v=>!!(v&&String(v).trim());
-  const lv=id=>S.game&&S.game[id]&&S.game[id].i>=LEVELS[id].rounds.length;
-  const done={clarity:lv('clarity')||has(n.decision),solve:lv('solve')||(S.runs.length>0&&has(n.rec)),story:(S.beats[S.arc]||[]).some(has)};
+  const g=S.game||{};
+  const done={clarity:!!(g.clarity&&g.clarity.res&&g.clarity.res.length>=QUIZ.length),solve:!!(g.solve&&g.solve.points!=null),story:!!(g.story&&g.story.step==='stage')};
   $$('.tab').forEach(b=>b.classList.toggle('is-done',!!done[b.dataset.tab]));
 }
 function refreshAll(){refreshDone();renderAI()}
@@ -791,195 +887,421 @@ $$('#countSeg button').forEach(b=>b.addEventListener('click',()=>{S.count=b.data
 $('#solveBtn').addEventListener('click',solve);
 $('#clearRuns').addEventListener('click',()=>{S.runs=[];save();renderRuns();renderResult(null);lastSol=null;drawMap2();refreshAll()});
 $$('#aiModes .chip').forEach(b=>b.addEventListener('click',()=>{S.mode=b.dataset.mode;save();renderAI()}));
-$$('.arc').forEach(b=>b.addEventListener('click',()=>{S.arc=b.dataset.arc;save();renderBeats();refreshDone()}));
-$('#fillBeats').addEventListener('click',()=>{const cur=S.beats[S.arc]||[];S.beats[S.arc]=ARCS[S.arc].map((_,i)=>cur[i]&&cur[i].trim()?cur[i]:starter(S.arc,i));save();renderBeats();refreshDone()});
-$('#timerBtn').addEventListener('click',()=>{if(tInt){clearInterval(tInt);tInt=null;$('#timerBtn').textContent='Resume';return}if(tLeft<=0)tLeft=120;$('#timerBtn').textContent='Pause';tInt=setInterval(()=>{tLeft--;renderTimer();if(tLeft<=0){clearInterval(tInt);tInt=null;$('#timerBtn').textContent='Start';$('#timer').textContent='Time!'}},1000)});
-$('#timerReset').addEventListener('click',()=>{clearInterval(tInt);tInt=null;tLeft=120;$('#timerBtn').textContent='Start';renderTimer()});
-$('#notesBtn').addEventListener('click',()=>download('workshop_notes.txt',notesText()));
 
 // ======================= GAME LEVELS =======================
-const GBASE={k:8,pool:false,wfRate:false,wfCap:false,wfDemand:false,rate:2};
+const GBASE={k:8,pool:false,wfRate:false,wfCap:false,wfDemand:false,rate:2,coastF:null};
 function problemWith(over){
   const o=Object.assign({},GBASE,over),keep={},keepC=CAND;
   for(const k in o){keep[k]=S[k];S[k]=o[k]}
   CAND=kmeans(o.k);
   try{return buildProblem()}finally{Object.assign(S,keep);CAND=keepC}
 }
-function bestNet(over,count){const P=problemWith(over),sol=heuristic(P,count||'auto');return {P,sol,sum:sol?summarize(P,sol):null}}
-const fmtNames=sum=>!sum?'no feasible network':sum.names.length===1?'Chicago only':sum.names.join(' + ');
+const fmtNames=names=>names.length===1?'Chicago only':names.join(' + ');
 const TOTAL_TL=()=>STORES.reduce((a,s)=>a+s.tl,0);
-const TIME=25;
+const TIME=25, OVERFLOW=700, TODAY=3.05;
 
-// ---- Sound (tiny WebAudio blips; mute in the top bar) ----
+// ---- Sound ----
 let AC=null;
 function tone(seq,type,vol){if(S.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.8})}catch(e){}}
-const sfx={right:()=>tone([[523,.12],[659,.12],[784,.22]]),wrong:()=>tone([[220,.18],[165,.3]],'sawtooth',.07),chip:()=>tone([[880,.05]],'square',.04),start:()=>tone([[392,.1],[523,.1],[659,.1],[1047,.25]])};
+const sfx={right:()=>tone([[523,.12],[659,.12],[784,.22]]),wrong:()=>tone([[220,.18],[165,.3]],'sawtooth',.07),chip:()=>tone([[880,.05]],'square',.04),start:()=>tone([[392,.1],[523,.1],[659,.1],[1047,.25]]),flip:()=>tone([[300,.06],[600,.06],[900,.12]],'square',.05)};
 
-// ---- Map for the arena (dark land) ----
-function arenaMap(mode,P){
-  let g='<image class="land" href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>';
-  if(mode==='suppliers')g+=SUPPLIERS.map(s=>{const z=9+s.share*0.6;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"><title>${esc(s.name)}</title></rect>`}).join('');
-  g+=STORES.map((s,j)=>`<circle ${mode==='stores'?`class="pick" tabindex="0" role="button" aria-label="${esc(s.name)}"`:'pointer-events="none"'} data-pick="${j}" cx="${s.xy[0]}" cy="${s.xy[1]}" r="${(+storeR(s.tl)+(mode==='stores'?3:0)).toFixed(1)}" fill="#5aa0ff" stroke="#0b0c10" stroke-width="2"></circle>`).join('');
-  g+=`<g pointer-events="none"><circle cx="${CHICAGO.xy[0]}" cy="${CHICAGO.xy[1]}" r="24" fill="none" stroke="#ff4d6a" stroke-opacity=".45" stroke-width="3"/><circle cx="${CHICAGO.xy[0]}" cy="${CHICAGO.xy[1]}" r="14" fill="#ff2d55" stroke="#fff" stroke-width="3"/></g>`;
-  if(mode==='cands')g+=P.sites.slice(1).map((c,k)=>`<g class="pick" data-pick="${k+1}" tabindex="0" role="button" aria-label="Build in ${esc(c.name)}"><circle cx="${c.xy[0]}" cy="${c.xy[1]}" r="19" fill="#15171c" stroke="#ffd166" stroke-width="3"/><text x="${c.xy[0]}" y="${c.xy[1]+7}" text-anchor="middle" font-family="Inter,Arial" font-size="21" font-weight="900" fill="#ffd166" pointer-events="none">?</text><text x="${c.xy[0]}" y="${c.xy[1]-27}" text-anchor="middle" font-family="Inter,Arial" font-size="16" font-weight="800" fill="#fff" paint-order="stroke" stroke="#0b0c10" stroke-width="5" pointer-events="none">${esc(c.name)}</text></g>`).join('');
-  return `<svg viewBox="0 0 1200 720" role="img" aria-label="Network map">${g}</svg>`;
-}
-function marker(xy,color,label){return `<g pointer-events="none"><circle cx="${xy[0]}" cy="${xy[1]}" r="26" fill="none" stroke="${color}" stroke-width="6"/><text x="${xy[0]}" y="${xy[1]-36}" text-anchor="middle" font-family="Inter,Arial" font-size="19" font-weight="900" fill="${color}" paint-order="stroke" stroke="#0b0c10" stroke-width="6">${esc(label)}</text></g>`}
+// ---- Shared bits ----
+const LAND='<image class="land" href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>';
+const dcDot=(xy,color,r)=>`<g pointer-events="none"><circle cx="${xy[0]}" cy="${xy[1]}" r="${(r||14)+10}" fill="none" stroke="${color}" stroke-opacity=".45" stroke-width="3"/><circle cx="${xy[0]}" cy="${xy[1]}" r="${r||14}" fill="${color}" stroke="#fff" stroke-width="3"/></g>`;
+const chiDot=()=>dcDot(CHICAGO.xy,'#ff2d55');
+const mlabel=(xy,t,color,dy)=>`<text x="${xy[0]}" y="${xy[1]+(dy||-28)}" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="900" fill="${color||'#fff'}" paint-order="stroke" stroke="#0b0c10" stroke-width="6" pointer-events="none">${esc(t)}</text>`;
+const arc=(a,b,bend,color,w,opts)=>`<path d="${arcPath(a,b,bend)}" pathLength="1" fill="none" stroke="${color}" stroke-width="${w}" stroke-opacity="${(opts&&opts.op)||.7}" ${opts&&opts.dash?'stroke-dasharray="0.012 0.012"':''} class="${opts&&opts.draw?'draw':''}" style="${opts&&opts.delay?`animation-delay:${opts.delay}s`:''}" pointer-events="none"/>`;
+function marker(xy,color,t){return `<g pointer-events="none"><circle cx="${xy[0]}" cy="${xy[1]}" r="26" fill="none" stroke="${color}" stroke-width="6"/>${mlabel(xy,t,color,-36)}</g>`}
+function confetti(host,x,y){const C=['#ffd166','#36c27a','#5aa0ff','#ff6b81','#b18cff','#fff'];for(let k=0;k<34;k++){const d=document.createElement('i');d.className='cf';const a=Math.random()*Math.PI*2,r=120+Math.random()*220;d.style.cssText=`left:${x}px;top:${y}px;background:${C[k%C.length]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-120}px;--r:${Math.random()*720-360}deg`;host.appendChild(d);setTimeout(()=>d.remove(),1200)}}
+function floatText(host,x,y,t,color){const d=document.createElement('div');d.className='float';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';if(color)d.style.color=color;host.appendChild(d);setTimeout(()=>d.remove(),1300)}
+function burstAt(host,node){const hr=host.getBoundingClientRect(),r=node.getBoundingClientRect();confetti(host,r.left-hr.left+r.width/2,r.top-hr.top+r.height/2)}
 function miniBars(rows,color){const mx=Math.max(...rows.map(r=>r[1]));return `<div class="bars">${rows.map(r=>`<div class="bar-row"><span>${esc(r[0])}</span><div class="bar"><i style="width:${(r[1]/mx*100).toFixed(1)}%;background:${color}"></i></div><span>${r[2]}</span></div>`).join('')}</div>`}
+function aiBox(promptFn,label,placeholder,noteKey){
+  return {html:`<div class="ai-box"><div class="ai-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>${label}</div><div class="ai-actions"><button class="go" type="button" data-ai-live>Ask the live copilot</button><a class="go" target="_blank" rel="noopener" data-ai-open>Ask Claude ↗</a><button class="go ghost" type="button" data-ai-copy>Copy prompt</button><button class="go ghost" type="button" data-ai-show aria-expanded="false">See prompt</button></div><pre class="ai-prompt" hidden></pre>${noteKey?`<label class="ai-note">${placeholder}<textarea data-gnote="${noteKey}" rows="2"></textarea></label>`:''}</div>`,
+   bind(root){const p=promptFn();const lv=root.querySelector('[data-ai-live]');if(lv){if(typeof cpLive==='function'&&cpLive()){lv.hidden=false;root.querySelector('[data-ai-open]').classList.add('ghost');lv.onclick=()=>{cpOpen(true);cpSend(promptFn(),'→ '+label)}}else lv.hidden=true}root.querySelector('[data-ai-open]').href='https://claude.ai/new?q='+encodeURIComponent(p);const pre=root.querySelector('.ai-prompt');pre.textContent=p;
+     root.querySelector('[data-ai-copy]').addEventListener('click',e=>{const b=e.currentTarget,t=b.textContent;if(navigator.clipboard)navigator.clipboard.writeText(promptFn()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent=t,1500)})});
+     root.querySelector('[data-ai-show]').addEventListener('click',e=>{pre.hidden=!pre.hidden;e.currentTarget.setAttribute('aria-expanded',String(!pre.hidden));e.currentTarget.textContent=pre.hidden?'See prompt':'Hide prompt'});
+     root.querySelectorAll('[data-gnote]').forEach(t=>{const k=t.dataset.gnote;t.value=S.notes[k]||'';t.addEventListener('input',()=>{S.notes[k]=t.value;save()})})}};
+}
+function gstate(id){S.game=S.game||{};if(!S.game[id]||typeof S.game[id]!=='object'||S.game[id].v!==3)S.game[id]={v:3,started:false};return S.game[id]}
+function totalScore(){let t=0;const g=S.game||{};if(g.clarity&&g.clarity.res)g.clarity.res.forEach(r=>t+=r&&r.net||0);if(g.solve&&g.solve.points)t+=g.solve.points;if(g.story&&g.story.points)t+=g.story.points;return t}
+function streakNow(){const r=((S.game||{}).clarity||{}).res||[];let k=0;for(let i=r.length-1;i>=0&&r[i]&&r[i].ok;i--)k++;return k}
+function paintScore(bump){const sc=$('#score'),sk=$('#streak');sc.querySelector('b').textContent=totalScore().toLocaleString('en-US');const k=streakNow();sk.querySelector('b').textContent=k;sk.classList.toggle('off',k<2);if(bump){[sc,sk].forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')})}}
+function topNow(id){if(S.tab===id&&window.scrollY>0)window.scrollTo({top:0,behavior:'auto'})}
+function brief(el,n,title,story,rules,onStart){
+  el.innerHTML=`<div class="brief"><span class="a-mission">Mission ${n} of 3</span><h3>${title.replace(/(\S+)$/,'<span>$1</span>')}</h3><p class="story">${story}</p><div class="rules">${rules.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div><button class="go" type="button" data-start>Start mission →</button></div>`;
+  el.querySelector('[data-start]').addEventListener('click',()=>{sfx.start();onStart()});
+}
+const stepper=(steps,cur)=>`<div class="steps">${steps.map((s,k)=>`<span class="${k<cur?'done':k===cur?'now':''}"><i>${k<cur?'✓':k+1}</i>${s}</span>`).join('')}</div>`;
 
-// ---- Missions ----
-const LEVELS={
- clarity:{n:1,title:'Know the network',
-  brief:'You just became VP of Supply Chain. The CEO wants to know whether a <b>$30 million</b> distribution center makes sense. Before anyone runs a model, prove you understand the network.',
-  rounds:[
+/* =================== MISSION 1: tour, then quiz =================== */
+const midTL=()=>STORES.filter(s=>!s.coast).reduce((a,s)=>a+s.tl,0);
+const shareOf=f=>SUPPLIERS.filter(f).reduce((a,s)=>a+s.share,0)/SHARE_TOTAL;
+const TOUR=[
+ {t:'Meet the company',c:()=>`A retailer that grew up in the Midwest. One distribution center in <b>Chicago</b> serves all <b>45 stores</b>. It can move ${num(CHI_CAP)} truckloads a year and is already <b>${pct(TOTAL_TL()/CHI_CAP)} full</b>.`,
+  map(){return LAND+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#5aa0ff" opacity=".35"/>`).join('')+`<circle cx="${CHICAGO.xy[0]}" cy="${CHICAGO.xy[1]}" r="40" fill="#ff2d55" opacity=".18" class="pulse"/>`+chiDot()+mlabel(CHICAGO.xy,'Chicago DC','#fff',-34)}},
+ {t:'The Midwest core',c:()=>`<b>33 stores</b> within a day's drive. They take <b>${pct(midTL()/TOTAL_TL())}</b> of all volume. This is the business Chicago was built for.`,
+  map(){return LAND+STORES.map((s,j)=>s.coast?'':arc(CHICAGO.xy,s.xy,.15,'#ff4d6a',0.8+s.tl/300,{draw:1,delay:j*.02})).join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#5aa0ff" opacity="${s.coast?.2:1}" stroke="#0b0c10" stroke-width="1.5"/>`).join('')+chiDot()}},
+ {t:'The new coasts',c:()=>{const far=Math.max(...STORES.map(s=>miles(CHICAGO,s)));return `<b>12 newer stores</b> on both coasts. Only <b>${pct(1-midTL()/TOTAL_TL())}</b> of volume today, but some are <b>${num(far)} miles</b> from Chicago: two to three days on a truck. This is where the company is growing.`},
+  map(){return LAND+STORES.map((s,j)=>s.coast?arc(CHICAGO.xy,s.xy,.15,'#ffd166',1.4+s.tl/120,{draw:1,delay:(j-33)*.08}):'').join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)+(s.coast?2:0)}" fill="${s.coast?'#ffd166':'#5aa0ff'}" opacity="${s.coast?1:.25}" stroke="#0b0c10" stroke-width="1.5"/>`).join('')+chiDot()+mlabel(STORES[35].xy,'San Francisco','#ffd166',-18)+mlabel(STORES[40].xy,'New York','#ffd166',-18)}},
+ {t:'Where product comes from',c:()=>`<b>13 suppliers</b> in 5 regions. <b>${pct(shareOf(s=>/^Port/.test(s.name)))}</b> of what we sell lands at a port, ${pct(shareOf(s=>s.region==='West ports'))} on the West Coast alone. Every box rides to Chicago first, even the ones headed back west.`,
+  map(){return LAND+SUPPLIERS.map((s,k)=>arc(s.xy,CHICAGO.xy,-.1,'#b18cff',1+s.share/5,{draw:1,dash:1,delay:k*.07})).join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#5aa0ff" opacity=".25"/>`).join('')+SUPPLIERS.map(s=>{const z=10+s.share*0.6;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('')+chiDot()+mlabel(SUPPLIERS[0].xy,'Port of LA','#b18cff',-16)}},
+ {t:'Now think in reverse',c:()=>`What's <i>missing</i>? We buy <b>${pct(shareOf(s=>s.region==='Gulf'))}</b> of our product in Texas and sell none of it there. Across the whole South we have one store. Gap or deliberate choice? Charlie Munger: <i>invert, always invert.</i>`,
+  map(){const tx=SUPPLIERS.filter(s=>s.region==='Gulf'||s.region==='Southeast');const cx=tx.reduce((a,s)=>a+s.xy[0],0)/tx.length,cy=tx.reduce((a,s)=>a+s.xy[1],0)/tx.length;return LAND+`<ellipse cx="${cx}" cy="${cy+10}" rx="230" ry="95" fill="#ffd16614" stroke="#ffd166" stroke-width="3" stroke-dasharray="10 8" class="pulse-soft"/>`+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#5aa0ff" opacity=".6"/>`).join('')+SUPPLIERS.map(s=>{const z=10+s.share*0.6;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('')+chiDot()+mlabel([cx,cy-100],'Suppliers. No stores.','#ffd166',0)}},
+ {t:'Ask your AI copilot',ai:true,c:()=>`Before the challenge, put an AI to work. Pick a question below. The prompt carries the full dataset, so the AI answers from <i>this</i> network. Treat what it says as a hypothesis, not gospel.`,
+  map(){return LAND+STORES.map((s,j)=>arc(CHICAGO.xy,s.xy,.15,s.coast?'#ffd166':'#ff4d6a',0.6+s.tl/360,{op:.45})).join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="${s.coast?'#ffd166':'#5aa0ff'}" stroke="#0b0c10" stroke-width="1.5"/>`).join('')+SUPPLIERS.map(s=>{const z=8+s.share*0.5;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('')+chiDot()}}
+];
+const AIQS=['What are the biggest trade-offs in opening a second DC?','Why might we have suppliers in Texas but no stores there?','Which stores are hardest to serve from Chicago, and how much volume is that?','What would make a new $30M DC a mistake?'];
+function quizMap(mode){
+  let g=LAND;
+  if(mode==='suppliers')g+=SUPPLIERS.map(s=>{const z=9+s.share*0.6;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('');
+  g+=STORES.map((s,j)=>`<circle ${mode==='stores'?`class="pick" tabindex="0" role="button" aria-label="${esc(s.name)}"`:'pointer-events="none"'} data-pick="${j}" cx="${s.xy[0]}" cy="${s.xy[1]}" r="${(+storeR(s.tl)+(mode==='stores'?3:0)).toFixed(1)}" fill="#5aa0ff" stroke="#0b0c10" stroke-width="2"></circle>`).join('');
+  return `<svg viewBox="0 0 1200 720" role="img" aria-label="Network map">${g}${chiDot()}</svg>`;
+}
+const QUIZ=[
   {kind:'map',mode:'stores',q:'Which store is hardest to serve from Chicago?',sub:'Tap it on the map. Hardest = farthest by road.',
    check(j){const d=STORES.map(s=>miles(CHICAGO,s)),far=d.indexOf(Math.max(...d)),ok=j===far,close=!ok&&d[j]>=d[far]-150;
      return {ok,pts:ok?100:close?60:0,marks:[[STORES[far].xy,'#36c27a',STORES[far].name]].concat(ok?[]:[[STORES[j].xy,'#ff6b81',STORES[j].name]]),
        msg:ok?`${STORES[far].name} is ${num(d[far])} road miles from Chicago.`:`${STORES[j].name} is ${num(d[j])} miles out. ${STORES[far].name} is farthest, at ${num(d[far])}.`}}},
-  {kind:'slider',q:'How full is the Chicago DC today?',sub:'Slide to your guess.',min:40,max:110,step:1,start:70,unit:'%',
-   check(v){const a=Math.round(TOTAL_TL()/CHI_CAP*100),d=Math.abs(v-a);return {ok:d<=3,pts:Math.max(0,100-d*5),msg:`It's <b>${a}% full</b>: ${num(TOTAL_TL())} of ${num(CHI_CAP)} truckloads a year. Any growth and Chicago runs out of room.`}}},
-  {kind:'choice',q:'Where does most of the volume go?',options:['Midwest','West Coast','East Coast'],
-   check(i){const tot=TOTAL_TL(),v=r=>STORES.filter(s=>s.region===r).reduce((a,s)=>a+s.tl,0),rows=['Midwest','West Coast','East Coast'].map(r=>[r,v(r),pct(v(r)/tot)]);
-     return {ok:i===0,correct:0,pts:i===0?100:0,msg:`The Midwest takes ${pct(rows[0][1]/tot)}. The coasts are just ${pct((rows[1][1]+rows[2][1])/tot)}, but that's where the new stores are.`,extra:miniBars(rows,'#5aa0ff')}}},
-  {kind:'choice',mode:'suppliers',q:'Think in reverse: where do we buy, but never sell?',sub:'Purple squares are suppliers. Blue dots are stores.',options:['Texas and the Gulf','Pacific Northwest','Great Lakes','New England'],
-   check(i){const sh=SUPPLIERS.filter(s=>s.region==='Gulf').reduce((a,s)=>a+s.share,0)/SHARE_TOTAL;
-     return {ok:i===0,correct:0,pts:i===0?100:0,msg:`${pct(sh)} of our product comes from Texas, and we sell none of it there. Gap or choice?`}}},
-  {kind:'slider',q:'What share of store volume ships more than 1,000 miles?',sub:'Slide to your guess.',min:0,max:60,step:1,start:25,unit:'%',
-   check(v){const tot=TOTAL_TL(),a=Math.round(STORES.reduce((x,s)=>x+(miles(CHICAGO,s)>1000?s.tl:0),0)/tot*100),d=Math.abs(v-a);
+  {kind:'slider',q:'How full is the Chicago DC today?',sub:'You saw this on the tour. How sure are you?',min:40,max:110,step:1,start:70,unit:'%',
+   check(v){const a=Math.round(TOTAL_TL()/CHI_CAP*100),d=Math.abs(v-a);return {ok:d<=3,pts:Math.max(0,100-d*5),msg:`It's <b>${a}% full</b>. Any growth and Chicago runs out of room.`}}},
+  {kind:'choice',mode:'suppliers',q:'Where do we buy, but never sell?',sub:'Purple squares are suppliers. Blue dots are stores.',options:['Texas and the Gulf','Pacific Northwest','Great Lakes','New England'],
+   check(i){return {ok:i===0,correct:0,pts:i===0?100:0,msg:`${pct(shareOf(s=>s.region==='Gulf'))} of our product comes from Texas, and we sell none of it there.`}}},
+  {kind:'slider',q:'What share of store volume ships more than 1,000 miles?',min:0,max:60,step:1,start:25,unit:'%',
+   check(v){const a=Math.round(STORES.reduce((x,s)=>x+(miles(CHICAGO,s)>1000?s.tl:0),0)/TOTAL_TL()*100),d=Math.abs(v-a);
      return {ok:d<=3,pts:Math.max(0,100-d*4),msg:`Only <b>${a}%</b>. A small slice, but every one of those loads crosses half the country.`}}},
   {kind:'choice',q:'Which of these makes a new $30M DC a mistake?',options:['Freight rates go up','Midwest stores keep growing','Coastal stores miss their sales plan'],
    check(i){const why=['Higher freight makes a coastal DC <i>more</i> valuable.','Midwest growth fills Chicago faster, which <i>strengthens</i> the case to build.',''];
      return {ok:i===2,correct:2,pts:i===2?100:0,msg:(i===2?'':why[i]+' ')+'The coastal stores are the whole reason to build. If they don’t grow, you’ve built a $30M warehouse for demand that never shows up.'}}}
- ]},
- solve:{n:2,title:'Place your bets',
-  brief:'The board meets Friday. You have the model, the data, and one question: <b>do we build, and where?</b> Every answer below comes straight from the optimizer.',
-  rounds:[
-  {kind:'choice',two:true,q:'At $2.00 a mile, do we build a second DC?',sub:'Bet first. Then the model runs.',options:['Build','Don’t build'],
-   check(i){const r=bestNet({rate:2}),one=bestNet({rate:2},'1'),build=r.sum.names.length>1,ok=(i===0)===build;
-     return {ok,correct:build?0:1,pts:ok?100:0,msg:`Not building: ${money(evalOpen(r.P,[0]).total)} a year. Best new DC (${one.sum.names[1]}): ${money(one.sum.total)}. At $2 a mile, ${build?'it pays off':'the $30M building doesn’t pay for itself'}.`}}},
-  {kind:'choice',two:true,q:'Trucking really costs about $3.05 a mile today. Now?',sub:'DAT national dry van spot rate with fuel, November 2026.',options:['Build','Don’t build'],
-   check(i){const r=bestNet({rate:3.05}),build=r.sum.names.length>1,ok=(i===0)===build,none=evalOpen(r.P,[0]).total;
-     return {ok,correct:build?0:1,pts:ok?100:0,msg:build?`${fmtNames(r.sum)} beats Chicago-only by ${money(none-r.sum.total)} a year. One assumption flipped a $30M answer.`:`Still no. Chicago-only stays cheapest at ${money(none)}.`}}},
-  {kind:'map',mode:'cands',q:'One new DC. Where does it go?',sub:'Tap a city. The question marks come from clustering the stores.',
-   setup(){return problemWith({rate:3.05})},
-   check(i,P){const costs=P.sites.map((_,k)=>k===0?Infinity:(evalOpen(P,[0,k])||{total:Infinity}).total),best=costs.indexOf(Math.min(...costs)),gap=costs[i]-costs[best],ok=i===best;
-     return {ok,pts:ok?100:Math.max(10,Math.round(100-gap/1e6*40)),marks:[[P.sites[best].xy,'#36c27a',P.sites[best].name]].concat(ok?[]:[[P.sites[i].xy,'#ff6b81',P.sites[i].name]]),
-       msg:ok?`${P.sites[best].name} is the cheapest single DC: ${money(costs[best])} a year all in.`:`${P.sites[i].name} costs ${money(gap)} a year more than ${P.sites[best].name}. Over 20 years: ${money(gap*20)}.`}}},
-  {kind:'choice',two:true,q:'Coastal stores sell 40% less than planned. Still build?',sub:'Still at $3.05 a mile.',options:['Still build','Don’t build'],
-   check(i){const r=bestNet({rate:3.05,wfDemand:true}),build=r.sum.names.length>1,ok=(i===0)===build;
-     return {ok,correct:build?0:1,pts:ok?100:0,msg:build?`Still build: ${fmtNames(r.sum)}.`:`Don't build. Without the coastal growth, Chicago alone is cheapest at ${money(r.sum.total)} a year. That's the risk you spotted in Mission 1.`}}},
-  {kind:'choice',q:'Every DC can now move 20% less. What does the model do?',sub:'Labor shortage. $3.05 a mile, full coastal demand.',options:['Chicago alone is fine','One new DC is enough','Two new DCs'],
-   check(i){const r=bestNet({rate:3.05,wfCap:true}),n=r.sum?r.sum.names.length-1:9,c=n===0?0:n===1?1:2,ok=i===c;
-     return {ok,correct:c,pts:ok?100:0,msg:`The model picks <b>${fmtNames(r.sum)}</b>. Chicago overflows, and the second building lands in the middle of the country, not on a coast.`}}},
-  {kind:'choice',async:true,q:'Race: heuristic vs. exact MIP on 14 candidate cities. Who wins?',sub:'Winner = the cheaper network.',options:['The heuristic','The MIP','Tie: same network'],
-   async check(i){const P=problemWith({rate:3.05,k:14});const t0=performance.now(),h=heuristic(P,'auto'),th=Math.max(1,Math.round(performance.now()-t0));
-     let m=null,tm=0;try{await loadGLPK();const t1=performance.now();m=await mip(P,'auto');tm=Math.round(performance.now()-t1)}catch(e){}
-     if(!m)return {ok:null,pts:50,msg:`The heuristic found ${fmtNames(summarize(P,h))} in ${th} ms. The MIP needs internet and couldn't load.`};
-     const hs=summarize(P,h),ms=summarize(P,m),gap=hs.total-ms.total,c=Math.abs(gap)<1000?2:gap>0?1:0,ok=i===c;
-     return {ok,correct:c,pts:ok?100:0,msg:`Heuristic: ${money(hs.total)} in <b>${th} ms</b>. MIP: ${money(ms.total)} in <b>${tm} ms</b>. ${c===2?`Same network, but the MIP took ${Math.max(1,Math.round(tm/th))}× longer to prove it. At 4,000 stores that's seconds vs. hours.`:`The heuristic was ${money(Math.abs(gap))} a year off. Fast isn't free.`}`}}}
- ]}
-};
-const RANKS=[[0.85,'Decision scientist'],[0.6,'Network strategist'],[0.3,'Analyst in training'],[-9,'The house always wins']];
-function gstate(id){S.game=S.game||{};const g=S.game[id];if(!g||!Array.isArray(g.res))S.game[id]={i:0,res:[],started:false};return S.game[id]}
-function totalScore(){let t=0;for(const id in (S.game||{}))(S.game[id].res||[]).forEach(r=>t+=r&&typeof r.net==='number'?r.net:0);return t}
-function streakNow(){const all=[];['clarity','solve'].forEach(id=>((S.game||{})[id]&&S.game[id].res||[]).forEach(r=>r&&all.push(r)));let k=0;for(let i=all.length-1;i>=0&&all[i].ok;i--)k++;return k}
-function paintScore(bump){const sc=$('#score'),sk=$('#streak');sc.querySelector('b').textContent=totalScore().toLocaleString('en-US');const k=streakNow();sk.querySelector('b').textContent=k;sk.classList.toggle('off',k<2);if(bump){[sc,sk].forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')})}}
-function confetti(host,x,y){const C=['#ffd166','#36c27a','#5aa0ff','#ff6b81','#b18cff','#fff'];for(let k=0;k<34;k++){const d=document.createElement('i');d.className='cf';const a=Math.random()*Math.PI*2,r=120+Math.random()*220;d.style.cssText=`left:${x}px;top:${y}px;background:${C[k%C.length]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-120}px;--r:${Math.random()*720-360}deg`;host.appendChild(d);setTimeout(()=>d.remove(),1200)}}
-function floatText(host,x,y,t,color){const d=document.createElement('div');d.className='float';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';if(color)d.style.color=color;host.appendChild(d);setTimeout(()=>d.remove(),1300)}
+];
 let timerInt=null;
-function renderGame(id){
-  clearInterval(timerInt);
-  const L=LEVELS[id],st=gstate(id),el=$('#game-'+id),n=L.rounds.length;
-  el.className='arena';
-  if(S.tab===id&&window.scrollY>0)window.scrollTo({top:0,behavior:'auto'});
-  const prog=`<div class="a-prog" aria-hidden="true">${L.rounds.map((_,k)=>`<i class="${st.res[k]?(st.res[k].ok?'ok':st.res[k].pts>=50||st.res[k].ok===null?'meh':'no'):k===st.i?'now':''}"></i>`).join('')}</div>`;
-  // Briefing
-  if(!st.started){
-    el.innerHTML=`<div class="brief"><span class="a-mission">Mission ${L.n} of 3</span><h3>${L.title.replace(/(\S+)$/,'<span>$1</span>')}</h3><p class="story">${L.brief}</p>
-      <div class="rules"><div><b>1 · Bet</b><span>Pick 1×, 2× or 3× chips. How sure are you?</span></div><div><b>2 · Answer</b><span>Tap the map or an answer. ${n} rounds, ${TIME} seconds each.</span></div><div><b>3 · Collect</b><span>Right × your bet, plus a speed bonus. Wrong costs you.</span></div></div>
-      <button class="go" type="button" data-start>Start mission →</button></div>`;
-    el.querySelector('[data-start]').addEventListener('click',()=>{st.started=true;save();sfx.start();renderGame(id)});
+function renderClarity(){
+  clearInterval(timerInt);const id='clarity',st=gstate(id),el=$('#game-clarity');el.className='arena';topNow(id);
+  if(!st.started)return brief(el,1,'Know the network','You just became VP of Supply Chain. The CEO wants to know whether a <b>$30 million</b> distribution center makes sense. First, learn the network.',[['1 · Tour','Six stops around the map. Read each one.'],['2 · Ask AI','Question the data with an AI copilot.'],['3 · Prove it','A quick challenge. Bet on what you know.']],()=>{st.started=true;st.tour=0;save();renderClarity()});
+  if(st.tour!=null&&st.tour<TOUR.length){
+    const T=TOUR[st.tour],k=st.tour,ai=T.ai?aiBox(()=>copilotPrompt(),'AI copilot','One thing the AI said that you didn’t know:','tourAI'):null;
+    el.innerHTML=`<div class="a-head"><span class="a-mission">Mission 1 · Tour · stop ${k+1} of ${TOUR.length}</span><div class="a-prog">${TOUR.map((_,i)=>`<i class="${i<k?'ok':i===k?'now':''}"></i>`).join('')}</div></div>
+      <div class="a-body"><div class="a-stage">${`<svg viewBox="0 0 1200 720" role="img" aria-label="${esc(T.t)}">${T.map()}</svg>`}</div><div class="a-side"><h3 class="a-q">${T.t}</h3><p class="tour-c">${T.c()}</p>
+      ${T.ai?`<div class="chips2">${AIQS.map((q,i)=>`<button type="button" class="qchip" data-q="${i}" aria-pressed="${(S.q||0)===i&&!S.customQ}">${esc(q)}</button>`).join('')}</div>${ai.html}`:''}
+      <div class="tour-nav">${k>0?'<button class="go ghost" type="button" data-back>← Back</button>':''}<button class="go ${T.ai?'':'alt'}" type="button" data-fwd>${k+1<TOUR.length?'Next stop →':'Start the challenge →'}</button></div></div></div>`;
+    if(ai){ai.bind(el);el.querySelectorAll('.qchip').forEach(b=>b.addEventListener('click',()=>{S.q=+b.dataset.q;S.customQ='';save();el.querySelectorAll('.qchip').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));ai.bind(el)}))}
+    const back=el.querySelector('[data-back]');if(back)back.addEventListener('click',()=>{st.tour--;save();renderClarity()});
+    el.querySelector('[data-fwd]').addEventListener('click',()=>{st.tour++;if(st.tour>=TOUR.length){st.i=0;st.res=[]}save();sfx.chip();renderClarity()});
     return;
   }
-  // Results
+  st.res=st.res||[];st.i=st.i||0;const n=QUIZ.length;
   if(st.i>=n){
-    const got=st.res.reduce((a,r)=>a+(r.net||0),0),max=n*(300+50),rank=RANKS.find(r=>got/max>=r[0])[1];
-    const bigWrong=st.res.filter(r=>r.bet===3&&r.ok===false).length,timidRight=st.res.filter(r=>r.bet===1&&r.ok).length,right=st.res.filter(r=>r.ok).length;
-    const cal=bigWrong>=2?`You bet big and lost <b>${bigWrong} times</b>. That's overconfidence, the most expensive habit in decision-making.`:timidRight>=3?`You were right <b>${timidRight} times</b> but only bet 1×. Underconfidence leaves money on the table.`:`Your bets matched what you knew. That's calibration, and it's rarer than being right.`;
-    el.innerHTML=`<div class="result"><span class="a-mission">Mission ${L.n} complete · ${right} of ${n} right</span><div class="total">${got>0?'+':''}${got.toLocaleString('en-US')}</div><div class="rank">${rank}</div><div class="calib">${cal}</div>
-      <div class="row">${id==='clarity'?'<button class="go" type="button" data-nextm="solve">Mission 2: Place your bets →</button>':'<button class="go" type="button" data-nextm="story">Mission 3: Make the pitch →</button>'}<button class="go alt" type="button" data-open-sb="${id}">${id==='clarity'?'Explore the data':'Open the optimizer'}</button><button class="go ghost" type="button" data-replay>Replay</button></div></div>`;
-    el.querySelector('[data-nextm]').addEventListener('click',e=>{show(e.currentTarget.dataset.nextm);window.scrollTo(0,0)});
-    el.querySelector('[data-open-sb]').addEventListener('click',()=>openSandbox(id,true));
-    el.querySelector('[data-replay]').addEventListener('click',()=>{S.game[id]={i:0,res:[],started:true};save();paintScore();renderGame(id)});
+    const got=st.res.reduce((a,r)=>a+(r.net||0),0),bigWrong=st.res.filter(r=>r.bet===3&&r.ok===false).length,timid=st.res.filter(r=>r.bet===1&&r.ok).length,right=st.res.filter(r=>r.ok).length;
+    const cal=bigWrong>=2?`You bet big and lost <b>${bigWrong} times</b>. That's overconfidence, the most expensive habit in decision-making.`:timid>=3?`You were right <b>${timid} times</b> but only bet 1×. Underconfidence leaves money on the table.`:`Your bets matched what you knew. That's calibration, and it's rarer than being right.`;
+    el.innerHTML=`<div class="result"><span class="a-mission">Mission 1 complete · ${right} of ${n} right</span><div class="total">${got>0?'+':''}${got.toLocaleString('en-US')}</div><div class="rank">${got>=1200?'Decision scientist':got>=700?'Network strategist':got>=200?'Analyst in training':'The house always wins'}</div><div class="calib">${cal}</div>
+      <div class="row"><button class="go" type="button" data-nextm>Mission 2: Build your network →</button><button class="go alt" type="button" data-open-sb>Explore the data</button><button class="go ghost" type="button" data-replay>Replay</button></div></div>`;
+    el.querySelector('[data-nextm]').addEventListener('click',()=>{show('solve');window.scrollTo(0,0)});
+    el.querySelector('[data-open-sb]').addEventListener('click',()=>openSandbox('clarity',true));
+    el.querySelector('[data-replay]').addEventListener('click',()=>{S.game.clarity={v:3,started:true,tour:0};save();paintScore();renderClarity()});
     if(got>0)setTimeout(()=>{const r=el.getBoundingClientRect();confetti(el,r.width/2,r.height/3)},150);
     return;
   }
-  // Round
-  const R=L.rounds[st.i],P=R.setup?R.setup():null;
-  const bet=st.bet||1;
-  const visual=R.kind==='map'?arenaMap(R.mode,P):R.mode==='suppliers'?arenaMap('suppliers'):null;
-  const keys='ABCD';
+  const R=QUIZ[st.i],bet=st.bet||1,keys='ABCD';
+  const visual=R.kind==='map'?quizMap(R.mode):R.mode==='suppliers'?quizMap('suppliers'):null;
   let controls=`<div class="a-bet" role="group" aria-label="Your bet"><span>Your bet</span>${[1,2,3].map(b=>`<button class="chip" type="button" data-bet="${b}" aria-pressed="${b===bet}">${b}×</button>`).join('')}<small>Right pays ${100*bet}+. Wrong costs ${50*bet}.</small></div>`;
-  if(R.kind==='choice')controls+=`<div class="a-opts ${R.two?'two':''}">${R.options.map((o,k)=>`<button class="opt" type="button" data-k="${k}" data-key="${keys[k]}">${esc(o)}</button>`).join('')}</div>`;
+  if(R.kind==='choice')controls+=`<div class="a-opts">${R.options.map((o,k)=>`<button class="opt" type="button" data-k="${k}" data-key="${keys[k]}">${esc(o)}</button>`).join('')}</div>`;
   if(R.kind==='map')controls+=`<div class="a-hint"><i></i>Tap the map to answer</div>`;
   if(R.kind==='slider')controls+=`<div class="a-slider"><output>${R.start}${R.unit}</output><input type="range" min="${R.min}" max="${R.max}" step="${R.step}" value="${R.start}" aria-label="Your guess"><div><button class="go" type="button" data-lock>Lock it in</button></div></div>`;
-  el.innerHTML=`<div class="a-head"><span class="a-mission">Mission ${L.n} · ${L.title} · ${st.i+1}/${n}</span>${prog}<div class="a-timer" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15"/><circle class="ring" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"/></svg><span class="secs">${TIME}s</span></div></div>
+  el.innerHTML=`<div class="a-head"><span class="a-mission">Mission 1 · Challenge · ${st.i+1}/${n}</span><div class="a-prog">${QUIZ.map((_,k)=>{const r=st.res[k];return `<i class="${r?(r.ok?'ok':r.pts>=50?'meh':'no'):k===st.i?'now':''}"></i>`}).join('')}</div><div class="a-timer" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15"/><circle class="ring" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"/></svg><span class="secs">${TIME}s</span></div></div>
     <div class="a-body ${visual?'':'solo'}">${visual?`<div class="a-stage">${visual}</div>`:''}<div class="a-side"><h3 class="a-q">${esc(R.q)}</h3>${R.sub?`<p class="a-sub">${esc(R.sub)}</p>`:''}${controls}<div class="a-out"></div></div></div>`;
-  // Timer
   let left=TIME;const ring=el.querySelector('.ring'),secs=el.querySelector('.secs'),tbox=el.querySelector('.a-timer');
   timerInt=setInterval(()=>{left=Math.max(0,left-1);ring.style.strokeDashoffset=(94.25*(1-left/TIME)).toFixed(2);secs.textContent=left?left+'s':'No bonus';tbox.classList.toggle('low',left<=5);if(!left)clearInterval(timerInt)},1000);
-  // Bet chips
   el.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{st.bet=+c.dataset.bet;save();sfx.chip();el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));el.querySelector('.a-bet small').textContent=`Right pays ${100*st.bet}+. Wrong costs ${50*st.bet}.`}));
   let done=false;
-  async function answer(v,origin){
-    if(done)return;done=true;clearInterval(timerInt);
-    const b=st.bet||1,timeLeft=left;
+  function answer(v){
+    if(done)return;done=true;clearInterval(timerInt);const b=st.bet||1,timeLeft=left;
     el.querySelectorAll('.opt,.chip,[data-lock],input[type=range]').forEach(x=>x.disabled=true);
-    const out=el.querySelector('.a-out');
-    if(R.async)out.innerHTML='<div class="wait"><span class="spinner"></span>Racing both solvers…</div>';
-    const res=await R.check(v,P);
+    const res=R.check(v),out=el.querySelector('.a-out');
     if(R.kind==='choice')el.querySelectorAll('.opt').forEach(x=>{const k=+x.dataset.k;if(k===res.correct)x.classList.add('right');else if(k===v)x.classList.add('wrong');else x.classList.add('dim')});
-    if(res.marks){el.querySelector('.a-stage svg').insertAdjacentHTML('beforeend',res.marks.map(m=>marker(m[0],m[1],m[2])).join(''))}
-    const good=res.ok===true||res.ok===null||res.pts>=50;
-    const speed=good&&res.ok?Math.round(50*timeLeft/TIME):0;
-    const net=res.ok===null?res.pts:Math.round(b*(res.pts*1.5-50))+speed;
-    const cls=res.ok?'ok':good?'meh':'no';
-    const head=res.ok===null?'Here’s what happened':res.ok?['Nailed it.','Sharp.','Exactly right.','Money.','Called it.','Clean.'][st.i%6]:good?'Close.':b===3?'Ouch. Big bet, wrong call.':'Not this time.';
-    out.innerHTML=`<div class="a-fb ${cls}"><div class="badge">${res.ok?'✓':good?'~':'✕'}</div><div><strong>${head}</strong><p>${res.msg}</p>${res.extra||''}</div><div class="net">${net>0?'+':''}${net}<small>${b}× BET${speed?` · +${speed} SPEED`:''}</small></div></div><div class="a-next"><button class="go alt" type="button">${st.i+1<n?'Next round →':'See results →'}</button></div>`;
+    if(res.marks)el.querySelector('.a-stage svg').insertAdjacentHTML('beforeend',res.marks.map(m=>marker(m[0],m[1],m[2])).join(''));
+    const good=res.ok||res.pts>=50,speed=res.ok?Math.round(50*timeLeft/TIME):0,net=res.ok?100*b+speed:good?Math.round(b*res.pts*0.6):-50*b;
+    const cls=res.ok?'ok':good?'meh':'no',head=res.ok?['Nailed it.','Sharp.','Exactly right.','Money.','Called it.'][st.i%5]:good?'Close.':b===3?'Ouch. Big bet, wrong call.':'Not this time.';
+    out.innerHTML=`<div class="a-fb ${cls}"><div class="badge">${res.ok?'✓':good?'~':'✕'}</div><div><strong>${head}</strong><p>${res.msg}</p></div><div class="net">${net>0?'+':''}${net}<small>${b}× BET${speed?` · +${speed} SPEED`:''}</small></div></div><div class="a-next"><button class="go alt" type="button">${st.i+1<n?'Next round →':'See results →'}</button></div>`;
     st.res[st.i]={ok:res.ok,pts:res.pts,bet:b,net};save();
-    const host=el,hr=host.getBoundingClientRect(),fr=out.querySelector('.net').getBoundingClientRect();
-    if(res.ok){sfx.right();confetti(host,fr.left-hr.left+fr.width/2,fr.top-hr.top);floatText(host,fr.left-hr.left,fr.top-hr.top-10,(net>0?'+':'')+net)}
-    else if(good){sfx.right()}
-    else{sfx.wrong();out.querySelector('.a-fb').classList.add('shake');floatText(host,fr.left-hr.left,fr.top-hr.top-10,String(net),'#ff6b81')}
+    const netEl=out.querySelector('.net');
+    if(res.ok){sfx.right();burstAt(el,netEl)}else if(good)sfx.right();else{sfx.wrong();out.querySelector('.a-fb').classList.add('shake')}
     paintScore(true);refreshDone();
-    const nb=out.querySelector('.a-next button');nb.focus({preventScroll:true});
-    out.scrollIntoView({behavior:'smooth',block:'nearest'});
-    nb.addEventListener('click',()=>{st.i++;save();renderGame(id)});
+    const nb=out.querySelector('.a-next button');nb.focus({preventScroll:true});out.scrollIntoView({behavior:'smooth',block:'nearest'});
+    nb.addEventListener('click',()=>{st.i++;save();renderClarity()});
   }
   el.querySelectorAll('.opt').forEach(x=>x.addEventListener('click',()=>answer(+x.dataset.k)));
   el.querySelectorAll('.a-stage .pick').forEach(g=>{const go=()=>answer(+g.dataset.pick);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
   const rng=el.querySelector('input[type=range]');
   if(rng){rng.addEventListener('input',()=>el.querySelector('.a-slider output').textContent=rng.value+R.unit);el.querySelector('[data-lock]').addEventListener('click',()=>answer(+rng.value))}
 }
-// Keyboard: 1/2/3 set the bet, A–D answer, Enter = next
+
+/* =================== MISSION 2: build, pressure-test, commit, face the future =================== */
+const FUTURES=[
+ {key:'base',name:'Business as usual',d:'Freight stays near $3.05 a mile. The plan holds.',p:.35,over:{}},
+ {key:'rate',name:'Freight spike',d:'Diesel and driver shortages push rates up 40%.',p:.15,over:{wfRate:true}},
+ {key:'miss',name:'Coasts miss the plan',d:'New coastal stores sell 40% less than forecast.',p:.20,over:{wfDemand:true}},
+ {key:'boom',name:'Coasts boom',d:'Coastal stores sell 60% more than forecast.',p:.20,over:{coastF:1.6}},
+ {key:'cap',name:'Labor shortage',d:'Every DC moves 20% less. Overflow goes to a 3PL at +$700 a load.',p:.10,over:{wfCap:true}}];
+function evalNet(P,open){
+  const load=open.map(()=>0),assign=[];let variable=0,wm=0,mx=0,dsum=0;
+  STORES.forEach((t,j)=>{let bi=open[0],bc=Infinity;open.forEach(i=>{if(P.cost[i][j]<bc){bc=P.cost[i][j];bi=i}});assign[j]=bi;load[open.indexOf(bi)]+=P.dem[j];variable+=bc;const d=P.dist[bi][j];wm+=P.dem[j]*d;dsum+=P.dem[j];mx=Math.max(mx,d)});
+  let over=0;open.forEach((i,k)=>over+=Math.max(0,load[k]-P.cap[i]));
+  const fixed=(open.length-1)*P.fixed;
+  return {open,assign,load,cap:open.map(i=>P.cap[i]),variable,fixed,over,overflow:over*OVERFLOW,total:variable+fixed+over*OVERFLOW+P.poolFixed,avg:wm/dsum,max:mx};
+}
+const M2={};
+function m2Problems(k){if(M2.k!==k){M2.k=k;M2.base=problemWith({rate:TODAY,k});M2.fut=FUTURES.map(f=>problemWith(Object.assign({rate:TODAY,k},f.over)));M2.rank=null}return M2}
+function allNets(n){let out=[[0]];for(let i=1;i<n;i++)out=out.concat(out.filter(c=>c.length<4).map(c=>[...c,i]));return out}
+function expected(open){return FUTURES.reduce((a,f,k)=>a+f.p*evalNet(M2.fut[k],open).total,0)}
+function ranking(){if(!M2.rank){M2.rank=allNets(M2.base.sites.length).map(o=>({open:o,e:expected(o)})).sort((a,b)=>a.e-b.e)}return M2.rank}
+const namesOf=(P,open)=>open.map(i=>P.sites[i].name);
+function openFromNames(P,names){const o=[0];(names||[]).forEach(nm=>{const i=P.sites.findIndex((s,k)=>k>0&&s.name===nm);if(i>0&&!o.includes(i))o.push(i)});return o}
+function buildMap(P,ev){
+  const col=k=>DC_COLORS[k%5];let g=LAND;
+  STORES.forEach((t,j)=>{const i=ev.assign[j],k=ev.open.indexOf(i);g+=arc(P.sites[i].xy,t.xy,.12,k===0?'#ff4d6a':['#ff4d6a','#5aa0ff','#ffd166','#36c27a','#b18cff'][k%5],0.6+P.dem[j]/360,{op:.55})});
+  g+=STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#cfd6e4" stroke="#0b0c10" stroke-width="1.5" pointer-events="none"/>`).join('');
+  g+=chiDot()+mlabel(CHICAGO.xy,'Chicago','#fff',-32);
+  g+=P.sites.slice(1).map((c,kk)=>{const i=kk+1,on=ev.open.includes(i),k=ev.open.indexOf(i),cc=['#ff4d6a','#5aa0ff','#ffd166','#36c27a','#b18cff'][k%5];
+    return `<g class="pick toggle${on?' on':''}" data-site="${i}" tabindex="0" role="button" aria-pressed="${on}" aria-label="${on?'Close':'Open'} a DC in ${esc(c.name)}">${on?`<circle cx="${c.xy[0]}" cy="${c.xy[1]}" r="25" fill="none" stroke="${cc}" stroke-opacity=".45" stroke-width="3"/><circle cx="${c.xy[0]}" cy="${c.xy[1]}" r="15" fill="${cc}" stroke="#fff" stroke-width="3"/>`:`<circle cx="${c.xy[0]}" cy="${c.xy[1]}" r="17" fill="#15171c" stroke="#ffd166" stroke-width="3"/><text x="${c.xy[0]}" y="${c.xy[1]+6}" text-anchor="middle" font-family="Inter,Arial" font-size="19" font-weight="900" fill="#ffd166" pointer-events="none">+</text>`}${mlabel(c.xy,c.name,on?cc:'#fff',-26)}</g>`}).join('');
+  return `<svg viewBox="0 0 1200 720" role="img" aria-label="Your network: tap a city to open or close a DC">${g}</svg>`;
+}
+function statsHTML(P,ev,base){
+  const d=base.total-ev.total;
+  return `<div class="live"><div class="live-big"><span>Total cost / year</span><b>${money(ev.total)}</b><em class="${ev.open.length===1?'':d>=0?'up':'down'}">${ev.open.length===1?'Chicago only: the baseline':(d>=0?'▼ ':'▲ ')+money(Math.abs(d))+(d>=0?' cheaper':' more')+' than Chicago only'}</em></div>
+   <div class="live-grid"><div><span>New DCs</span><b>${ev.open.length-1} · $${(ev.open.length-1)*30}M</b></div><div><span>Avg. miles to store</span><b>${Math.round(ev.avg)}</b></div><div><span>Farthest store</span><b>${num(ev.max)} mi</b></div><div><span>Chicago</span><b>${pct(ev.load[0]/ev.cap[0])} full</b></div></div>
+   ${ev.over>0?`<p class="warn">${num(ev.over)} loads overflow to a 3PL (+${money(ev.overflow)}).</p>`:''}</div>`;
+}
+function renderSolve(){
+  const id='solve',st=gstate(id),el=$('#game-solve');el.className='arena';topNow(id);clearInterval(timerInt);
+  if(!st.started)return brief(el,2,'Build your network','No one knows the right answer: the future hasn’t happened yet. So we’ll judge your <b>decision</b>, not your luck. Build the network you believe in, test it, bet on it, then face the future.',[['1 · Build','Open DCs on the map. Watch the cost move. Ask the optimizer.'],['2 · Challenge','Have AI play the skeptical CFO.'],['3 · Bet & draw','Commit, then the future is dealt from a deck with known odds.']],()=>{st.started=true;st.step='build';st.k=st.k||8;st.names=st.names||[];save();renderSolve()});
+  const STEPS=['Build','Challenge with AI','Commit','Face the future'],si={build:0,ai:1,commit:2,future:3}[st.step]||0;
+  m2Problems(st.k||8);const P=M2.base,open=openFromNames(P,st.names),ev=evalNet(P,open),base=evalNet(P,[0]);
+  const head=`<div class="a-head"><span class="a-mission">Mission 2 · ${STEPS[si]}</span>${stepper(STEPS,si)}</div>`;
+  if(st.step==='build'){
+    el.innerHTML=head+`<div class="a-body"><div class="a-stage">${buildMap(P,ev)}</div><div class="a-side">
+      <h3 class="a-q">Tap a <span class="y">+</span> to open a DC.</h3><p class="a-sub">Freight at today's $3.05 a mile. Stores ship from whichever DC is cheapest. Every new DC costs $30M.</p>
+      ${statsHTML(P,ev,base)}
+      <div class="opt-row"><div class="seg2" role="group" aria-label="Solver"><button type="button" data-m="heuristic" aria-pressed="${(st.method||'heuristic')==='heuristic'}">Heuristic</button><button type="button" data-m="mip" aria-pressed="${st.method==='mip'}">MIP</button></div><button class="go ghost" type="button" data-ask>Ask the optimizer</button></div>
+      <div class="opt-out" aria-live="polite"></div>
+      <details class="kbox"><summary>Where do the + cities come from?</summary><p>k-means clusters the stores by location and volume. Each cluster center snaps to a real city. Change k:</p><div class="krow"><input type="range" min="4" max="12" step="1" value="${st.k||8}" aria-label="Number of clusters" data-k><output>k = ${st.k||8}</output></div></details>
+      <div class="tour-nav"><button class="go" type="button" data-next ${ev.open.length?'':'disabled'}>Lock in this network →</button></div></div></div>`;
+    const redraw=()=>renderSolve();
+    el.querySelectorAll('.toggle').forEach(g=>{const go=()=>{const nm=P.sites[+g.dataset.site].name;st.names=st.names.includes(nm)?st.names.filter(x=>x!==nm):(st.names.length>=3?st.names:[...st.names,nm]);save();sfx.chip();redraw()};g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+    el.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{st.method=b.dataset.m;save();el.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(st.method==='mip')loadGLPK().catch(()=>{})}));
+    el.querySelector('[data-ask]').addEventListener('click',async e=>{
+      const out=el.querySelector('.opt-out'),btn=e.currentTarget;btn.disabled=true;out.innerHTML='<div class="wait"><span class="spinner"></span>Optimizing…</div>';
+      let sol=null,ms=0,err=false;try{if(st.method==='mip')await loadGLPK();const t0=performance.now();sol=st.method==='mip'?await mip(P,'auto'):heuristic(P,'auto');ms=Math.max(1,Math.round(performance.now()-t0))}catch(x){err=true}
+      btn.disabled=false;
+      if(err||!sol){out.innerHTML=`<p class="warn">The MIP needs an internet connection. Try the heuristic.</p>`;return}
+      const nm=namesOf(P,sol.open).slice(1),oev=evalNet(P,sol.open);
+      out.innerHTML=`<div class="opt-card"><b>${st.method==='mip'?'MIP (proven best)':'Heuristic (fast)'} · ${ms} ms</b><span>${fmtNames(['Chicago',...nm])} · ${money(oev.total)} a year</span><small>Best for <i>today's</i> numbers only. The future may disagree.</small><button class="go alt" type="button" data-use>Use this network</button></div>`;
+      out.querySelector('[data-use]').addEventListener('click',()=>{st.names=nm;save();redraw()});
+    });
+    const kr=el.querySelector('[data-k]');kr.addEventListener('input',()=>{kr.nextElementSibling.textContent='k = '+kr.value});kr.addEventListener('change',()=>{st.k=+kr.value;save();redraw()});
+    el.querySelector('[data-next]').addEventListener('click',()=>{st.step='ai';save();renderSolve()});
+    return;
+  }
+  const yourNet=fmtNames(['Chicago',...st.names]);
+  if(st.step==='ai'){
+    const ai=aiBox(()=>`I'm in a supply chain workshop. My team must recommend how many distribution centers a retailer should run. Act as a skeptical CFO who has to approve the capital. Use ONLY the facts below and say what's missing instead of inventing it.
+
+COMPANY: 45 stores (33 Midwest, 12 newer coastal), one Chicago DC (18,400 truckloads/yr capacity, ${pct(TOTAL_TL()/CHI_CAP)} full). 13 suppliers; ${pct(shareOf(s=>/^Port/.test(s.name)))} of volume lands at ports.
+COSTS: freight $3.05 per truckload mile; a new DC costs $30M upfront (about $3.06M/yr) + $1.5M/yr fixed, capacity 4,800 truckloads/yr.
+
+OUR RECOMMENDATION: ${yourNet}.
+Total cost ${money(ev.total)}/yr vs. Chicago only ${money(base.total)}/yr. Average ${Math.round(ev.avg)} miles to stores, farthest ${num(ev.max)} miles.
+
+POSSIBLE FUTURES (our estimated odds):
+${FUTURES.map(f=>`- ${f.name} (${pct(f.p)}): ${f.d}`).join('\n')}
+
+TASK: Attack our recommendation. Which future hurts it most, and why? Should we open more DCs, fewer, or different ones? Give us ONE specific change to test. Under 200 words.`,'AI as skeptical CFO','What did the AI push back on?','aiPush');
+    el.innerHTML=head+`<div class="a-body"><div class="a-stage">${buildMap(P,ev)}</div><div class="a-side"><h3 class="a-q">Make an AI try to kill it.</h3><p class="a-sub">Your network: <b>${esc(yourNet)}</b>, ${money(ev.total)} a year. Send it to an AI playing the skeptical CFO. If it lands a punch, go back and change your network.</p>${ai.html}
+      <div class="tour-nav"><button class="go ghost" type="button" data-back>← Change my network</button><button class="go" type="button" data-next>I'm sticking with it →</button></div></div></div>`;
+    ai.bind(el);
+    el.querySelector('[data-back]').addEventListener('click',()=>{st.step='build';save();renderSolve()});
+    el.querySelector('[data-next]').addEventListener('click',()=>{st.step='commit';save();renderSolve()});
+    return;
+  }
+  if(st.step==='commit'){
+    const bet=st.bet||1;
+    el.innerHTML=head+`<div class="a-body solo"><div class="a-side"><h3 class="a-q">Bet on your decision.</h3><p class="a-sub">The future is dealt from this deck. You can see the odds, but not the card.</p>
+      <div class="deck">${FUTURES.map(f=>`<div class="card-f"><b>${pct(f.p)}</b><strong>${f.name}</strong><span>${f.d}</span></div>`).join('')}</div>
+      <p class="commit-q">How confident are you that <b>${esc(yourNet)}</b> is within <b>$500K a year</b> of the best possible decision across these futures?</p>
+      <div class="a-bet" role="group" aria-label="Your bet"><span>Your bet</span>${[1,2,3].map(b=>`<button class="chip" type="button" data-bet="${b}" aria-pressed="${b===bet}">${b}×</button>`).join('')}<small>Right pays ${300*bet}. Wrong costs ${150*bet}.</small></div>
+      <label class="ai-note">In one sentence: why this network?<textarea data-gnote="why" rows="2" placeholder="Because the coastal stores are where we're growing, and…"></textarea></label>
+      <div class="tour-nav"><button class="go ghost" type="button" data-back>← Back</button><button class="go" type="button" data-next>Lock it in and draw the future →</button></div></div></div>`;
+    el.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{st.bet=+c.dataset.bet;save();sfx.chip();el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));el.querySelector('.a-bet small').textContent=`Right pays ${300*st.bet}. Wrong costs ${150*st.bet}.`}));
+    el.querySelectorAll('[data-gnote]').forEach(t=>{const k=t.dataset.gnote;t.value=S.notes[k]||'';t.addEventListener('input',()=>{S.notes[k]=t.value;save()})});
+    el.querySelector('[data-back]').addEventListener('click',()=>{st.step='ai';save();renderSolve()});
+    el.querySelector('[data-next]').addEventListener('click',()=>{st.step='future';st.draws=[];save();renderSolve()});
+    return;
+  }
+  // ---- Face the future ----
+  const R=ranking(),myE=expected(open),pos=R.findIndex(r=>r.e>=myE-1),best=R[0],regret=myE-best.e,within=regret<=5e5;
+  if(st.points==null){const b=st.bet||1,q=Math.round(1000*Math.max(0,1-regret/2e6));st.quality=q;st.betNet=within?300*b:-150*b;st.points=q+st.betNet;save();paintScore(true)}
+  const draws=st.draws||[],last=draws[draws.length-1];
+  let fut='';
+  if(last!=null){const f=FUTURES[last],Pf=M2.fut[last],mine=evalNet(Pf,open),hind=allNets(Pf.sites.length).map(o=>({o,t:evalNet(Pf,o).total})).sort((a,b)=>a.t-b.t)[0],oreg=mine.total-hind.t,lucky=oreg<=5e5;
+    const quad=within?(lucky?'Good decision, good outcome.':'Good decision, bad luck.'):(lucky?'Weak decision, saved by luck.':'Weak decision, and it showed.');
+    fut=`<div class="drawn"><div class="card-f big"><b>The future</b><strong>${f.name}</strong><span>${f.d}</span></div>
+      <div class="outcome"><div><span>Your network in this future</span><b>${money(mine.total)}</b></div><div><span>Perfect hindsight: ${esc(fmtNames(namesOf(Pf,hind.o)))}</span><b>${money(hind.t)}</b></div><div><span>Cost of not knowing the future</span><b class="${lucky?'g':'r'}">${money(oreg)}</b></div></div>
+      <div class="quad ${within?'good':'weak'}">${quad}</div></div>`}
+  el.innerHTML=head+`<div class="a-body solo"><div class="a-side">
+    <div class="verdict2"><div class="score-q"><span>Decision quality</span><b>${st.quality}</b><small>of 1,000 · rank ${pos+1} of ${R.length} networks</small></div>
+      <div class="score-q"><span>Your bet (${st.bet||1}×)</span><b class="${st.betNet>0?'g':'r'}">${st.betNet>0?'+':''}${st.betNet}</b><small>${within?'Within $500K of the best decision':'More than $500K from the best decision'}</small></div>
+      <div class="score-q"><span>Best decision across all futures</span><b class="sm">${esc(fmtNames(namesOf(P,best.open)))}</b><small>expected ${money(best.e)}/yr · yours ${money(myE)}/yr</small></div></div>
+    <p class="a-sub" style="margin-top:14px">Your score is locked. It rates the <i>decision</i>. Now draw the future, as many times as you like. That part is luck.</p>
+    ${fut}
+    <div class="tour-nav"><button class="go" type="button" data-draw>${last==null?'Draw the future':'Draw again'}</button><button class="go alt" type="button" data-nextm>Mission 3: Make the pitch →</button><button class="go ghost" type="button" data-replay>Rebuild</button></div>
+    ${draws.length>1?`<p class="fine2">Draws so far: ${draws.map(k=>FUTURES[k].name).join(' · ')}</p>`:''}
+  </div></div>`;
+  el.querySelector('[data-draw]').addEventListener('click',()=>{let r=Math.random(),k=0;for(;k<FUTURES.length-1;k++){r-=FUTURES[k].p;if(r<0)break}st.draws=[...(st.draws||[]),k];save();sfx.flip();renderSolve();const c=el.querySelector('.drawn');if(c){c.classList.add('flip-in');burstAt(el,c.querySelector('.quad'))}refreshDone()});
+  el.querySelector('[data-nextm]').addEventListener('click',()=>{show('story');window.scrollTo(0,0)});
+  el.querySelector('[data-replay]').addEventListener('click',()=>{S.game.solve={v:3,started:true,step:'build',k:st.k,names:st.names};save();paintScore();renderSolve()});
+  if(last==null&&!st.celebrated){st.celebrated=true;save();setTimeout(()=>burstAt(el,el.querySelector('.score-q')),120)}
+}
+
+/* =================== MISSION 3: make the pitch =================== */
+const SHAPES={
+ hero:{name:'Hero’s Journey',hint:'The company is the hero. Your model is the mentor.',beats:['The ordinary world and the call','The trials','The return: what we do now']},
+ insight:{name:'Insight',hint:'Flip something the room believes.',beats:['What we all assumed','What the data showed','What we should do']},
+ proof:{name:'Proof',hint:'Lead with the number.',beats:['The number','Why we trust it','The ask']}};
+function storyFacts(){
+  const s=(S.game||{}).solve||{};m2Problems(s.k||8);const P=M2.base,open=openFromNames(P,s.names),ev=evalNet(P,open),base=evalNet(P,[0]);
+  return {net:fmtNames(['Chicago',...(s.names||[])]),total:money(ev.total),diff:base.total-ev.total,quality:s.quality,far:num(Math.max(...STORES.map(x=>miles(CHICAGO,x)))),builds:open.length>1};
+}
+function draft(shape){
+  const f=storyFacts(),d=money(Math.abs(f.diff)),cheaper=f.diff>=0;
+  const D={hero:[`We grew up in the Midwest, and one Chicago warehouse served us well. Then we opened stores on both coasts, some ${f.far} miles away, and Chicago filled to 93%.`,`We modeled every option, tested it against freight spikes, labor shortages, and coastal stores missing their plan, and had an AI play the skeptical CFO.`,`Our answer: ${f.net}. ${f.builds?`It runs ${d} a year ${cheaper?'cheaper':'more'} than doing nothing`:'Hold the $30M for now'}. We need your decision on ___ by ___.`],
+   insight:[`We all assumed $2 a mile was a fair price for trucking.`,`At today's real rate of about $3.05, the answer changes: ${f.net}${f.builds?`, ${d} a year ${cheaper?'cheaper':'more'} than Chicago alone`:''}.`,`Approve ${f.net} and revisit it if coastal sales miss plan.`],
+   proof:[`${f.total} a year. That's what ${f.net} costs to run${f.builds?`, ${d} ${cheaper?'less':'more'} than Chicago alone`:''}.`,`We tested it across five futures, freight spikes to labor shortages, and it held up best${f.quality!=null?`: a decision score of ${f.quality} out of 1,000`:''}.`,`Approve ___ by ___ so we're ready before peak season.`]};
+  return D[shape];
+}
+let pitchInt=null;
+function renderStory(){
+  const id='story',st=gstate(id),el=$('#game-story');el.className='arena';topNow(id);clearInterval(pitchInt);
+  if(!st.started)return brief(el,3,'Make the pitch','A great answer nobody acts on is worth $0. Turn your decision into a two-minute story that gets a yes.',[['1 · Shape','Pick how your story moves.'],['2 · Draft + AI coach','Start from your numbers. Let an AI sharpen it.'],['3 · Pitch','Full screen, two minutes. Three or four of you go.']],()=>{st.started=true;st.step='shape';save();renderStory()});
+  const STEPS=['Shape','Draft','AI coach','Pitch'],si={shape:0,draft:1,coach:2,stage:3}[st.step]||0,head=`<div class="a-head"><span class="a-mission">Mission 3 · ${STEPS[si]}</span>${stepper(STEPS,si)}</div>`;
+  if(st.step==='shape'){
+    el.innerHTML=head+`<div class="a-body solo"><div class="a-side"><h3 class="a-q">How will your story move?</h3><div class="shapes">${Object.entries(SHAPES).map(([k,s])=>`<button type="button" class="shape" data-shape="${k}"><b>${s.name}</b><span>${s.hint}</span><ol>${s.beats.map(b=>`<li>${b}</li>`).join('')}</ol></button>`).join('')}</div></div></div>`;
+    el.querySelectorAll('.shape').forEach(b=>b.addEventListener('click',()=>{st.shape=b.dataset.shape;st.beats=draft(st.shape);st.step='draft';save();sfx.chip();renderStory()}));
+    return;
+  }
+  const sh=SHAPES[st.shape||'hero'];st.beats=st.beats||draft(st.shape||'hero');
+  if(st.step==='draft'){
+    el.innerHTML=head+`<div class="a-body solo"><div class="a-side"><h3 class="a-q">${sh.name}: make it yours.</h3><p class="a-sub">We drafted it from your Mission 2 numbers. Rewrite every line in your own words. Fill in the blanks.</p>
+      <div class="beats2">${sh.beats.map((b,i)=>`<label><span><i>${i+1}</i>${b}</span><textarea rows="3" data-beat="${i}">${esc(st.beats[i]||'')}</textarea></label>`).join('')}</div>
+      <div class="tour-nav"><button class="go ghost" type="button" data-back>← Pick another shape</button><button class="go ghost" type="button" data-redraft>Re-draft from my numbers</button><button class="go" type="button" data-next>Get AI coaching →</button></div></div></div>`;
+    el.querySelectorAll('[data-beat]').forEach(t=>t.addEventListener('input',()=>{st.beats[+t.dataset.beat]=t.value;save();refreshDone()}));
+    el.querySelector('[data-back]').addEventListener('click',()=>{st.step='shape';save();renderStory()});
+    el.querySelector('[data-redraft]').addEventListener('click',()=>{st.beats=draft(st.shape);save();renderStory()});
+    el.querySelector('[data-next]').addEventListener('click',()=>{st.step='coach';save();renderStory()});
+    return;
+  }
+  if(st.step==='coach'){
+    const ai=aiBox(()=>`You are a pitch coach for a two-minute executive pitch. The audience is a CEO deciding whether to spend $30M on a new distribution center.
+
+STORY SHAPE: ${sh.name}
+OUR DRAFT:
+${sh.beats.map((b,i)=>`${i+1}. ${b}: ${st.beats[i]||''}`).join('\n')}
+
+TASK: Coach us. (1) Rewrite our opening line so it lands in one sentence. (2) Cut any jargon. (3) Make the ask concrete. (4) Give us the two toughest questions the CEO will ask. Keep the rewrite under 200 words and keep our numbers exactly as written.`,'AI as pitch coach','Best line the AI gave you:','coachLine');
+    el.innerHTML=head+`<div class="a-body solo"><div class="a-side"><h3 class="a-q">Let an AI coach sharpen it.</h3><p class="a-sub">Send your draft to an AI pitch coach. Steal what's better. Keep what's yours.</p>${ai.html}
+      <div class="tour-nav"><button class="go ghost" type="button" data-back>← Edit draft</button><button class="go" type="button" data-next>Go to pitch mode →</button></div></div></div>`;
+    ai.bind(el);
+    el.querySelector('[data-back]').addEventListener('click',()=>{st.step='draft';save();renderStory()});
+    el.querySelector('[data-next]').addEventListener('click',()=>{st.step='stage';st.points=st.points||250;save();paintScore(true);renderStory()});
+    return;
+  }
+  // Pitch mode
+  el.innerHTML=head+`<div class="stage-pitch"><div class="pitch-lines">${st.beats.map((b,i)=>`<p><i>${i+1}</i>${esc(b||'')}</p>`).join('')}</div>
+    <div class="pitch-side"><div class="ptimer"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="track" cx="60" cy="60" r="52"/><circle class="ring" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><span id="pclock">2:00</span></div>
+    <button class="go" type="button" data-go>Start the clock</button><button class="go ghost" type="button" data-reset>Next presenter</button>
+    <div class="listen"><b>Listeners, ask:</b><span>What's the decision? What made it persuasive? What evidence is missing?</span></div>
+    <button class="go ghost" type="button" data-edit>← Edit story</button><button class="go alt" type="button" data-dl>Download my workshop notes</button></div></div>`;
+  let left=120,run=false;const clock=el.querySelector('#pclock'),ring=el.querySelector('.ptimer .ring'),goB=el.querySelector('[data-go]');
+  const paint=()=>{clock.textContent=left>0?`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`:'Time!';ring.style.strokeDashoffset=(326.7*(1-left/120)).toFixed(1);el.querySelector('.ptimer').classList.toggle('low',left<=15)};
+  goB.addEventListener('click',()=>{if(run){clearInterval(pitchInt);run=false;goB.textContent='Resume';return}if(left<=0)left=120;run=true;goB.textContent='Pause';sfx.start();pitchInt=setInterval(()=>{left--;paint();if(left<=0){clearInterval(pitchInt);run=false;goB.textContent='Start the clock';sfx.wrong()}},1000)});
+  el.querySelector('[data-reset]').addEventListener('click',()=>{clearInterval(pitchInt);run=false;left=120;goB.textContent='Start the clock';paint()});
+  el.querySelector('[data-edit]').addEventListener('click',()=>{st.step='draft';save();renderStory()});
+  el.querySelector('[data-dl]').addEventListener('click',()=>download('workshop_notes.txt',gameNotes()));
+  paint();refreshDone();
+}
+function gameNotes(){
+  const g=S.game||{},c=g.clarity||{},s=g.solve||{},t=g.story||{},n=S.notes;
+  return `MAKING MILLION-DOLLAR DECISIONS · WORKSHOP NOTES\nUniversity of Hartford\n\nMISSION 1 · KNOW THE NETWORK\nChallenge score: ${(c.res||[]).reduce((a,r)=>a+(r&&r.net||0),0)}\nWhat the AI copilot taught us: ${n.tourAI||''}\n\nMISSION 2 · BUILD YOUR NETWORK\nOur network: ${fmtNames(['Chicago',...(s.names||[])])}\nWhy: ${n.why||''}\nAI pushback: ${n.aiPush||''}\nDecision quality: ${s.quality!=null?s.quality+' / 1000':'(not finished)'}\nFutures drawn: ${(s.draws||[]).map(k=>FUTURES[k].name).join(', ')||'(none)'}\n\nMISSION 3 · THE PITCH (${t.shape?SHAPES[t.shape].name:''})\n${(t.beats||[]).map((b,i)=>`${i+1}. ${b}`).join('\n')}\nBest coaching line: ${n.coachLine||''}\n`;
+}
+
+// Keyboard in the quiz: 1/2/3 bet, A–D answer
 document.addEventListener('keydown',e=>{
-  if(e.target.closest('input[type=text],textarea,select'))return;
-  const id=S.tab;if(!LEVELS[id])return;const el=$('#game-'+id);if(!el)return;
+  if(e.target.closest('input,textarea,select'))return;if(S.tab!=='clarity')return;const el=$('#game-clarity');
   if(['1','2','3'].includes(e.key)){const c=el.querySelector(`.chip[data-bet="${e.key}"]:not(:disabled)`);if(c){c.click();e.preventDefault()}}
   const k='abcd'.indexOf(e.key.toLowerCase());if(k>=0){const o=el.querySelector(`.opt[data-k="${k}"]:not(:disabled)`);if(o){o.click();e.preventDefault()}}
 });
-function openSandbox(id,scroll){const sb=$('#sb-'+id);sb.hidden=false;const t=document.querySelector(`[data-sb="${id}"]`);if(t)t.parentElement.hidden=true;if(id==='clarity')drawMap1();if(id==='solve')drawMap2();if(scroll)sb.scrollIntoView({behavior:'smooth',block:'start'})}
+function openSandbox(id,scroll){const sb=$('#sb-'+id);if(!sb)return;sb.hidden=false;const t=document.querySelector(`[data-sb="${id}"]`);if(t)t.parentElement.hidden=true;if(id==='clarity')drawMap1();if(id==='solve')drawMap2();if(scroll)sb.scrollIntoView({behavior:'smooth',block:'start'})}
 function initGames(){
   $$('[data-sb]').forEach(b=>b.addEventListener('click',()=>openSandbox(b.dataset.sb,true)));
-  ['clarity','solve'].forEach(id=>{const g=gstate(id);if(!g.res.every(r=>r&&typeof r.net==='number'))S.game[id]={i:0,res:[],started:false};renderGame(id);if(gstate(id).i>=LEVELS[id].rounds.length)openSandbox(id,false)});
+  renderClarity();renderSolve();renderStory();
   const m=$('#muteBtn');const pm=()=>{m.setAttribute('aria-pressed',String(!!S.mute));m.setAttribute('aria-label',S.mute?'Sound off':'Sound on')};pm();
   m.addEventListener('click',()=>{S.mute=!S.mute;save();pm();if(!S.mute)sfx.chip()});
   paintScore();
 }
 
+// ======================= LIVE AI COPILOT =======================
+// The browser never sees the API key. It talks to a small proxy (copilot-worker/) that holds the key.
+// After deploying the worker, paste its URL here:
+const COPILOT_URL='__COPILOT_URL__';
+const cp={log:[],busy:false};
+try{cp.log=JSON.parse(sessionStorage.getItem('mmd-copilot')||'[]')}catch(e){}
+function copilotContext(){
+  const g=S.game||{},s=g.solve||{};
+  let ctx=datasetText();
+  ctx+=`\n\nWHERE THE STUDENT IS: viewing "${({clarity:'Mission 1: Know the network',solve:'Mission 2: Build your network',story:'Mission 3: Make the pitch'})[S.tab]||S.tab}".`;
+  if(s.names)ctx+=`\nTheir Mission 2 network: ${fmtNames(['Chicago',...s.names])}.`;
+  if(s.quality!=null)ctx+=` Decision quality ${s.quality}/1000.`;
+  ctx+=`\nFUTURES DECK: ${FUTURES.map(f=>`${f.name} ${pct(f.p)} (${f.d})`).join('; ')}.`;
+  ctx+=`\nMODEL: freight $3.05 per truckload mile today ($2.00 was the old rule of thumb); new DC $30M upfront (~$3.06M/yr) + $1.5M/yr fixed, 4,800 loads/yr capacity; Chicago 18,400 loads/yr; overflow to a 3PL costs +$700 a load.`;
+  return ctx;
+}
+const CP_SUGG={clarity:['Explain this network like I’m new to supply chain','Why might we have suppliers in Texas but no stores?','What’s the biggest risk in this network?'],solve:['Which future hurts my network most?','Should I open one DC or two? Argue both sides','Why would the optimizer and my gut disagree?'],story:['Make my opening line punchier','What will the CEO push back on?','Turn my numbers into one sentence']};
+function cpPaint(){
+  const log=$('#cpLog');
+  log.innerHTML=(cp.log.length?'':'<div class="msg sys">Ask anything about the network, your decision, or your pitch. I know the data and where you are in the lab.</div>')+cp.log.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${esc(m.show||m.content)}</div>`).join('')+(cp.busy?'<div class="msg a typing">Thinking…</div>':'');
+  log.scrollTop=log.scrollHeight;
+  $('#cpSugg').innerHTML=(CP_SUGG[S.tab]||CP_SUGG.clarity).map(q=>`<button type="button">${esc(q)}</button>`).join('');
+  $$('#cpSugg button').forEach(b=>b.addEventListener('click',()=>cpSend(b.textContent)));
+  $('#cpSend').disabled=cp.busy;
+}
+const cpLive=()=>!!COPILOT_URL&&COPILOT_URL.indexOf('__')!==0;
+function cpOpen(v){$('#cp').hidden=!v;$('#cpFab').hidden=v;$('#cpFab').setAttribute('aria-expanded',String(v));if(v){cpPaint();$('#cpIn').focus()}}
+async function cpSend(text,shown){
+  text=(text||'').trim();if(!text||cp.busy)return;
+  cp.log.push({role:'user',content:text,show:shown||''});cp.busy=true;cpPaint();$('#cpIn').value='';
+  let reply='';
+  if(!cpLive()){reply='The live copilot isn’t connected yet. For now, use the "Ask Claude" buttons in each mission.'}
+  else{
+    try{
+      const r=await fetch(COPILOT_URL,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:cp.log.slice(-12).map(m=>({role:m.role,content:m.content})),context:copilotContext()})});
+      const j=await r.json().catch(()=>({}));
+      reply=r.ok&&j.text?j.text:(j.error||'The copilot is busy. Try again in a moment.');
+    }catch(e){reply='Couldn’t reach the copilot. Check your internet connection and try again.'}
+  }
+  cp.log.push({role:'assistant',content:reply});cp.busy=false;
+  try{sessionStorage.setItem('mmd-copilot',JSON.stringify(cp.log.slice(-30)))}catch(e){}
+  cpPaint();$('#cpIn').focus();
+}
+function initCopilot(){
+  document.body.insertAdjacentHTML('beforeend',`<button class="cp-fab" id="cpFab" type="button" aria-controls="cp" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Ask the copilot</span></button>
+  <section class="cp" id="cp" role="dialog" aria-label="AI copilot" hidden><div class="cp-head"><div><b>AI copilot</b><small>Knows the data. Can be wrong. Check it.</small></div><button type="button" id="cpClose" aria-label="Close copilot">×</button></div><div class="cp-log" id="cpLog" aria-live="polite"></div><div class="cp-sugg" id="cpSugg"></div><form class="cp-form" id="cpForm"><label class="sr" for="cpIn">Message the copilot</label><input id="cpIn" type="text" autocomplete="off" placeholder="Ask the copilot…" maxlength="600"><button id="cpSend" type="submit">Send</button></form></section>`);
+  const open=cpOpen;
+  $('#cpFab').addEventListener('click',()=>open(true));$('#cpClose').addEventListener('click',()=>open(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cp').hidden)open(false)});
+  $('#cpForm').addEventListener('submit',e=>{e.preventDefault();cpSend($('#cpIn').value)});
+}
+
 drawPart1();drawMap1();renderCopilot();$('#copilotQ').value=S.customQ||'';
-syncControls();drawMap2();bindNotes();renderRuns();renderResult(null);renderBeats();renderTimer();refreshDone();
-initGames();
+syncControls();drawMap2();bindNotes();renderRuns();renderResult(null);refreshDone();
+initGames();initCopilot();
 show(location.hash?location.hash.slice(1):S.tab);
 })();
 </script>

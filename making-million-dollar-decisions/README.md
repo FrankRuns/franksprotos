@@ -7,3 +7,5 @@ University of Hartford workshop, December 1, 2026.
 - `flyer.html`: the one-page student flyer.
 
 All data is synthetic and illustrative. The MIP solver loads glpk.js from jsdelivr, so it needs an internet connection; the heuristic runs offline.
+
+The lab has a live AI copilot. It talks to the small proxy in `copilot-worker/`, which keeps the Anthropic API key off the website. See `copilot-worker/README.md` to deploy it, then set `COPILOT_URL` in `activities.html`.
