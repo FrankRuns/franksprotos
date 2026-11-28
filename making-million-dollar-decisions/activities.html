@@ -129,6 +129,53 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .timer{font-size:48px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
 .timer.low{color:var(--red)}
 .next{display:flex;justify-content:flex-end;margin-top:22px}
+/* ---------- Game levels ---------- */
+.score{margin-left:auto;align-self:center;background:#ffffff14;border:1px solid #ffffff26;border-radius:30px;padding:6px 14px;color:#fff;font-size:14px;white-space:nowrap}
+.score b{font-variant-numeric:tabular-nums;color:#ff8498}
+.score.bump{animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.18)}}
+.game{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);max-width:1080px;margin:0 auto;box-shadow:0 20px 50px #0000000d}
+.g-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.g-level{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red-ink)}
+.g-dots{display:flex;gap:6px}
+.g-dots i{width:28px;height:7px;border-radius:4px;background:#e7e4dd}
+.g-dots i.ok{background:#2e9d62}.g-dots i.no{background:var(--red)}.g-dots i.now{background:var(--ink)}
+.g-q{font-size:clamp(24px,2.8vw,36px);font-weight:900;letter-spacing:-.04em;line-height:1.12;margin:0 0 6px}
+.g-sub{color:var(--muted);margin:0 0 18px;font-size:16px}
+.g-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.g-opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:16px 18px;text-align:left;font-weight:750;font-size:17px;color:var(--ink);min-height:60px;transition:transform .15s,border-color .15s}
+.g-opt:hover:not(:disabled){border-color:var(--ink);transform:translateY(-2px)}
+.g-opt:disabled{cursor:default}
+.g-opt.right{border-color:#2e9d62;background:#e8f5ee}.g-opt.wrong{border-color:var(--red);background:#fdecee}
+.g-opt.dim{opacity:.45}
+.g-big .g-opt{font-size:22px;text-align:center;min-height:84px}
+.g-map{border-radius:14px;overflow:hidden;background:#f0ede6;margin-bottom:14px}
+.g-map{display:flex;justify-content:center}
+.g-map svg{display:block;width:100%;height:auto;max-height:52vh}
+.g-map .pick{cursor:pointer;transition:r .15s}
+.g-map .pick:hover{stroke:#15171c;stroke-width:3}
+.g-slider{display:flex;flex-direction:column;gap:10px;max-width:640px}
+.g-slider output{font-size:clamp(40px,5vw,64px);font-weight:900;letter-spacing:-.04em;color:var(--red);font-variant-numeric:tabular-nums;line-height:1}
+.g-slider input{margin:0}
+.g-slider .row{margin-top:6px}
+.g-fb{margin-top:18px;border-radius:16px;padding:16px 18px;font-size:16px;line-height:1.5;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+.g-fb.ok{background:#e8f5ee;border:1px solid #b7dcc7}.g-fb.no{background:#fdecee;border:1px solid #f3b9c2}.g-fb.info{background:#fff6e0;border:1px solid #f0d58f}
+.g-fb strong{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:2px}
+.g-fb .pts{float:right;font-weight:900;font-size:20px;color:#1e7a4b}.g-fb.no .pts{color:var(--red-ink)}
+.g-fb .reveal-chart{margin-top:12px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.g-next{display:flex;justify-content:flex-end;margin-top:16px}
+.g-done{text-align:center;padding:10px 0}
+.g-done .big{font-size:clamp(56px,8vw,96px);font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--red)}
+.g-done .rank{font-size:22px;font-weight:800;margin:8px 0 4px}
+.g-done p{color:var(--muted);max-width:620px;margin:0 auto 18px}
+.g-done .row{justify-content:center}
+.g-wait{display:flex;align-items:center;gap:10px;color:var(--muted);margin-top:16px}
+.g-wait .spinner{border-color:#0002;border-top-color:var(--red)}
+.sb-toggle{display:flex;justify-content:center;margin:14px 0 4px}
+.sandbox{margin-top:16px;padding-top:20px;border-top:2px dashed var(--line)}
 @media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.models,.grid3,.arcs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.beats{grid-template-columns:minmax(0,1fr)}main{padding:18px 16px 50px}.top-inner,.tabs-inner{padding-left:16px;padding-right:16px}.tab .time{display:none}.bar-row{grid-template-columns:96px 1fr 60px}.seg button{font-size:12.5px}}
 </style>
@@ -150,6 +197,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     <button class="tab" role="tab" id="tab-clarity" aria-controls="clarity" aria-selected="true" data-tab="clarity"><span class="num">PART 1</span>Clarity<span class="time">30 min</span><span class="done" aria-label="done">✓</span></button>
     <button class="tab" role="tab" id="tab-solve" aria-controls="solve" aria-selected="false" tabindex="-1" data-tab="solve"><span class="num">PART 2</span>Data, optimization &amp; AI<span class="time">60 min</span><span class="done" aria-label="done">✓</span></button>
     <button class="tab" role="tab" id="tab-story" aria-controls="story" aria-selected="false" tabindex="-1" data-tab="story"><span class="num">PART 3</span>Storytelling<span class="time">30 min</span><span class="done" aria-label="done">✓</span></button>
+    <div class="score" id="score" aria-live="polite"><b>0</b> pts</div>
   </div>
 </nav>
 
@@ -158,10 +206,11 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 <section class="panel" id="clarity" role="tabpanel" aria-labelledby="tab-clarity">
   <div class="panel-head">
     <div class="kicker">Part 1 · Clarity of the problem</div>
-    <h2>Understand the problem before you solve it.</h2>
-    <p>This is a facility location problem: where should product sit so it reaches stores at the lowest total cost? Study the dashboards, interrogate the data with an AI copilot, and go deep on the trade-offs before anyone touches an optimizer.</p>
+    <h2>Know the network.</h2>
   </div>
-
+  <div class="game" id="game-clarity"></div>
+  <div class="sb-toggle"><button class="btn ghost sm" type="button" data-sb="clarity">Open the full dashboard</button></div>
+  <div class="sandbox" id="sb-clarity" hidden>
   <div class="kpis" id="kpis"></div>
 
   <div class="grid">
@@ -209,6 +258,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     <div class="card"><label class="field" style="margin:0">What inversion revealed<small>The gap or risk nobody mentioned.</small><textarea data-note="inverse" placeholder="We have no stores in Texas or the Southeast, yet…"></textarea></label></div>
   </div>
   <div class="discuss"><b>Discussion</b><ol><li>What exactly is the decision, and who owns it?</li><li>What's the most important trade-off?</li><li>What did thinking in reverse surface that the dashboards didn't?</li></ol></div>
+  </div>
   <div class="next"><button class="btn dark" type="button" data-goto="solve">Next: Part 2 →</button></div>
 </section>
 
@@ -216,9 +266,11 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 <section class="panel" id="solve" role="tabpanel" aria-labelledby="tab-solve" hidden>
   <div class="panel-head">
     <div class="kicker">Part 2 · Data, optimization &amp; AI</div>
-    <h2>All models are wrong. Some are useful.</h2>
-    <p>Your job: pick how many facilities to run and where, then defend it. Generate candidate sites, choose a solver, stress-test the answer with what-ifs, and challenge it with AI.</p>
+    <h2>Place your bets.</h2>
   </div>
+  <div class="game" id="game-solve"></div>
+  <div class="sb-toggle"><button class="btn ghost sm" type="button" data-sb="solve">Open the full optimizer</button></div>
+  <div class="sandbox" id="sb-solve" hidden>
   <div class="models">
     <div class="model-card"><b>Wrong on purpose</b><p>Road miles ≈ 1.17 × straight-line. One freight rate everywhere. No inventory, labor or taxes. Know what your model ignores.</p></div>
     <div class="model-card"><b>Clustering</b><p>k-means groups stores by location, weighted by volume. Each cluster center becomes a candidate DC city.</p></div>
@@ -283,6 +335,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
   </div>
   <div class="discuss"><b>Discussion</b><ol><li>How many facilities did you pick, where, and why?</li><li>Did the MIP and the heuristic agree? When would you accept “good enough, fast”?</li><li>Which what-if flipped your answer?</li></ol></div>
+  </div>
   <div class="next"><button class="btn dark" type="button" data-goto="story">Next: Part 3 →</button></div>
 </section>
 
@@ -643,7 +696,8 @@ function show(tab,focus){
 function toPanelTop(){const y=$('.top').offsetHeight;if(window.scrollY>y)window.scrollTo({top:y,behavior:'auto'})}
 function refreshDone(){
   const n=S.notes,has=v=>!!(v&&String(v).trim());
-  const done={clarity:has(n.decision),solve:S.runs.length>0&&has(n.rec),story:(S.beats[S.arc]||[]).some(has)};
+  const lv=id=>S.game&&S.game[id]&&S.game[id].i>=LEVELS[id].rounds.length;
+  const done={clarity:lv('clarity')||has(n.decision),solve:lv('solve')||(S.runs.length>0&&has(n.rec)),story:(S.beats[S.arc]||[]).some(has)};
   $$('.tab').forEach(b=>b.classList.toggle('is-done',!!done[b.dataset.tab]));
 }
 function refreshAll(){refreshDone();renderAI()}
@@ -679,8 +733,130 @@ $('#timerBtn').addEventListener('click',()=>{if(tInt){clearInterval(tInt);tInt=n
 $('#timerReset').addEventListener('click',()=>{clearInterval(tInt);tInt=null;tLeft=120;$('#timerBtn').textContent='Start';renderTimer()});
 $('#notesBtn').addEventListener('click',()=>download('workshop_notes.txt',notesText()));
 
+// ======================= GAME LEVELS =======================
+const GBASE={k:8,pool:false,wfRate:false,wfCap:false,wfDemand:false,rate:2};
+function problemWith(over){
+  const o=Object.assign({},GBASE,over),keep={},keepC=CAND;
+  for(const k in o){keep[k]=S[k];S[k]=o[k]}
+  CAND=kmeans(o.k);
+  try{return buildProblem()}finally{Object.assign(S,keep);CAND=keepC}
+}
+function bestNet(over,count){const P=problemWith(over),sol=heuristic(P,count||'auto');return {P,sol,sum:sol?summarize(P,sol):null}}
+const fmtNames=sum=>!sum?'no feasible network':sum.names.length===1?'Chicago only':sum.names.join(' + ');
+const TOTAL_TL=()=>STORES.reduce((a,s)=>a+s.tl,0);
+
+function gameMapSVG(mode,P){
+  let g=base;
+  if(mode==='suppliers')g+=suppliersSVG();
+  const candLayer=mode!=='cands'?'':P.sites.slice(1).map((c,k)=>`<g class="pick" data-pick="${k+1}" tabindex="0" role="button" aria-label="Build in ${esc(c.name)}"><title>${esc(c.name)}</title><circle cx="${c.xy[0]}" cy="${c.xy[1]}" r="17" fill="#fff" stroke="#c98a00" stroke-width="3"/><text x="${c.xy[0]}" y="${c.xy[1]+7}" text-anchor="middle" font-family="Inter,Arial" font-size="20" font-weight="900" fill="#a36f00">?</text><text x="${c.xy[0]}" y="${c.xy[1]-24}" text-anchor="middle" font-family="Inter,Arial" font-size="15" font-weight="800" fill="#15171c" paint-order="stroke" stroke="#f0ede6" stroke-width="4">${esc(c.name)}</text></g>`).join('');
+  g+=STORES.map((s,j)=>`<circle ${mode==='stores'?'':'pointer-events="none"'} class="${mode==='stores'?'pick':''}" data-pick="${j}" ${mode==='stores'?`tabindex="0" role="button" aria-label="${esc(s.name)}"`:''} cx="${s.xy[0]}" cy="${s.xy[1]}" r="${mode==='stores'?(+storeR(s.tl)+3).toFixed(1):storeR(s.tl)}" fill="#2f6fba" fill-opacity=".9" stroke="#fff" stroke-width="1.5"><title>${mode==='stores'?'':esc(s.name)}</title></circle>`).join('');
+  g+=`<g pointer-events="none">${dcSVG(CHICAGO,'#c8102e','Chicago DC')}</g>`;
+  g+=candLayer;
+  return `<svg viewBox="0 0 1200 720" role="img" aria-label="Network map">${g}</svg>`;
+}
+function marker(xy,color,label){return `<g pointer-events="none"><circle cx="${xy[0]}" cy="${xy[1]}" r="22" fill="none" stroke="${color}" stroke-width="5"/><text x="${xy[0]}" y="${xy[1]-30}" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="900" fill="${color}" paint-order="stroke" stroke="#fff" stroke-width="5">${esc(label)}</text></g>`}
+function miniBars(rows,color){const mx=Math.max(...rows.map(r=>r[1]));return `<div class="bars reveal-chart">${rows.map(r=>`<div class="bar-row"><span>${esc(r[0])}</span><div class="bar"><i style="width:${(r[1]/mx*100).toFixed(1)}%;background:${color}"></i></div><span>${r[2]}</span></div>`).join('')}</div>`}
+
+const LEVELS={
+ clarity:{title:'Level 1 · Know the network',rounds:[
+  {kind:'map',mode:'stores',q:'Click the store that’s hardest to serve from Chicago.',sub:'Hardest = farthest by road.',
+   check(j){const d=STORES.map(s=>miles(CHICAGO,s)),far=d.indexOf(Math.max(...d)),ok=j===far,close=!ok&&d[j]>=d[far]-150;
+     return {ok,pts:ok?100:close?60:0,marks:[[STORES[far].xy,'#1e7a4b',STORES[far].name]].concat(ok?[]:[[STORES[j].xy,'#c8102e',STORES[j].name]]),
+       msg:ok?`${STORES[far].name} is ${num(d[far])} road miles from Chicago. Every truck there is a two-to-three-day trip.`:`${STORES[j].name} is ${num(d[j])} miles out. The farthest is ${STORES[far].name}, at ${num(d[far])} miles.`}}},
+  {kind:'slider',q:'How full is the Chicago DC today?',sub:'Guess the share of its capacity already in use.',min:40,max:110,step:1,start:70,unit:'%',
+   check(v){const a=Math.round(TOTAL_TL()/CHI_CAP*100),d=Math.abs(v-a);return {ok:d<=3,pts:Math.max(0,100-d*5),msg:`It's <b>${a}% full</b> (${num(TOTAL_TL())} of ${num(CHI_CAP)} truckloads a year). You guessed ${v}%. Any growth at all and Chicago runs out of room.`}}},
+  {kind:'choice',q:'Where does most of the volume go?',options:['Midwest','West Coast','East Coast'],
+   check(i){const tot=TOTAL_TL(),v=r=>STORES.filter(s=>s.region===r).reduce((a,s)=>a+s.tl,0),rows=['Midwest','West Coast','East Coast'].map(r=>[r,v(r),pct(v(r)/tot)]);
+     return {ok:i===0,correct:0,pts:i===0?100:0,msg:`The Midwest takes ${pct(rows[0][1]/tot)}. The coasts are only ${pct((rows[1][1]+rows[2][1])/tot)} combined, but that's where the new stores are opening.`,extra:miniBars(rows,'#2f6fba')}}},
+  {kind:'choice',mode:'suppliers',q:'Think in reverse: where do we have suppliers but no stores?',sub:'Purple squares are suppliers. Blue dots are stores.',options:['Texas and the Gulf','Pacific Northwest','Great Lakes','New England'],
+   check(i){const sh=SUPPLIERS.filter(s=>s.region==='Gulf').reduce((a,s)=>a+s.share,0)/SHARE_TOTAL;
+     return {ok:i===0,correct:0,pts:i===0?100:0,msg:`We buy ${pct(sh)} of our product in Texas and sell none of it there. A gap or a deliberate choice? That's the kind of question that changes where a DC belongs.`}}},
+  {kind:'slider',q:'What share of store volume travels more than 1,000 miles from Chicago?',min:0,max:60,step:1,start:25,unit:'%',
+   check(v){const tot=TOTAL_TL(),a=Math.round(STORES.reduce((x,s)=>x+(miles(CHICAGO,s)>1000?s.tl:0),0)/tot*100),d=Math.abs(v-a);
+     return {ok:d<=3,pts:Math.max(0,100-d*4),msg:`Only <b>${a}%</b>. You guessed ${v}%. A small slice of volume, but every one of those loads crosses half the country.`}}},
+  {kind:'choice',q:'Which of these would make a new $30M DC a mistake?',options:['Freight rates go up','Midwest stores keep growing','Coastal stores never hit their sales plan'],
+   check(i){const why=['Higher freight makes a DC closer to the coasts <i>more</i> valuable.','Midwest growth fills Chicago faster, which <i>strengthens</i> the case for a second building.','Right. The coastal stores are the whole reason to build. If they don’t grow, you’ve built a $30M warehouse for demand that never shows up.'];
+     return {ok:i===2,correct:2,pts:i===2?100:0,msg:(i===2?'':why[i]+' ')+why[2].replace('Right. ','')}}}
+ ]},
+ solve:{title:'Level 2 · Place your bets',rounds:[
+  {kind:'choice',big:true,q:'At $2.00 a mile, should we build a second DC?',sub:'Bet first. Then the model runs.',options:['Yes, build','No, don’t build'],
+   check(i){const r=bestNet({rate:2}),one=bestNet({rate:2},'1'),build=r.sum.names.length>1,ok=(i===0)===build;
+     return {ok,correct:build?0:1,pts:ok?100:0,msg:`Not building costs ${money(evalOpen(r.P,[0]).total)} a year. The best new DC, ${one.sum.names[1]}, costs ${money(one.sum.total)}. At $2 a mile, ${build?'the DC pays off':'the $30M building doesn’t pay for itself'}.`}}},
+  {kind:'choice',big:true,q:'Trucking actually costs about $3.05 a mile today. Now do we build?',sub:'DAT national dry van spot rate with fuel, November 2026.',options:['Yes, build','No, don’t build'],
+   check(i){const r=bestNet({rate:3.05}),build=r.sum.names.length>1,ok=(i===0)===build,none=evalOpen(r.P,[0]).total;
+     return {ok,correct:build?0:1,pts:ok?100:0,msg:build?`Yes. ${fmtNames(r.sum)} beats Chicago-only by ${money(none-r.sum.total)} a year. Same company, same stores. One assumption flipped the answer.`:`Still no. Chicago-only stays cheapest at ${money(none)}.`}}},
+  {kind:'map',mode:'cands',q:'You get one new DC at $3.05 a mile. Click where you’d build it.',sub:'The question marks are candidate cities from clustering the stores.',
+   setup(){return problemWith({rate:3.05})},
+   check(i,P){const costs=P.sites.map((_,k)=>k===0?Infinity:(evalOpen(P,[0,k])||{total:Infinity}).total),best=costs.indexOf(Math.min(...costs)),gap=costs[i]-costs[best],ok=i===best;
+     return {ok,pts:ok?100:Math.max(10,Math.round(100-gap/1e6*40)),marks:[[P.sites[best].xy,'#1e7a4b',P.sites[best].name+' (best)']].concat(ok?[]:[[P.sites[i].xy,'#c8102e',P.sites[i].name]]),
+       msg:ok?`${P.sites[best].name} is the cheapest single DC: ${money(costs[best])} a year in total.`:`${P.sites[i].name} costs ${money(gap)} a year more than ${P.sites[best].name}. Over 20 years that's ${money(gap*20)}.`}}},
+  {kind:'choice',big:true,q:'What if coastal stores sell 40% less than planned? Do we still build?',sub:'Still at $3.05 a mile.',options:['Yes, still build','No, don’t build'],
+   check(i){const r=bestNet({rate:3.05,wfDemand:true}),build=r.sum.names.length>1,ok=(i===0)===build;
+     return {ok,correct:build?0:1,pts:ok?100:0,msg:build?`Still build: ${fmtNames(r.sum)}, ${money(r.sum.total)} a year.`:`Don't build. Without the coastal growth, Chicago alone is cheapest at ${money(r.sum.total)} a year. This is the risk you named in Level 1.`}}},
+  {kind:'choice',q:'What if every DC can move 20% less volume?',sub:'Labor shortage. Still at $3.05 a mile, full coastal demand.',options:['Chicago alone is fine','One new DC is enough','We need two new DCs'],
+   check(i){const r=bestNet({rate:3.05,wfCap:true}),n=r.sum?r.sum.names.length-1:9,c=n===0?0:n===1?1:2,ok=i===c;
+     return {ok,correct:c,pts:ok?100:0,msg:`The model picks <b>${fmtNames(r.sum)}</b>. Chicago can't hold everything anymore, so the second building lands in the middle of the country, not on a coast. Did anyone predict that?`}}},
+  {kind:'choice',async:true,q:'Race: a fast heuristic vs. an exact MIP on 14 candidate cities. Which finds the cheaper network?',options:['The heuristic','The MIP','Same network'],
+   async check(i){const P=problemWith({rate:3.05,k:14});const t0=performance.now(),h=heuristic(P,'auto'),th=Math.max(1,Math.round(performance.now()-t0));
+     let m=null,tm=0;try{await loadGLPK();const t1=performance.now();m=await mip(P,'auto');tm=Math.round(performance.now()-t1)}catch(e){}
+     if(!m)return {ok:null,pts:50,msg:`The heuristic found ${fmtNames(summarize(P,h))} in ${th} ms. The MIP needs an internet connection and couldn't load, so here are 50 points for playing.`};
+     const hs=summarize(P,h),ms=summarize(P,m),gap=hs.total-ms.total,c=Math.abs(gap)<1000?2:gap>0?1:0,ok=i===c;
+     return {ok,correct:c,pts:ok?100:0,msg:`Heuristic: ${fmtNames(hs)}, ${money(hs.total)}, in <b>${th} ms</b>. MIP: ${fmtNames(ms)}, ${money(ms.total)}, in <b>${tm} ms</b>. ${c===2?`Same answer; the MIP took ${Math.max(1,Math.round(tm/th))}× longer to <i>prove</i> it. With 4,000 stores, that gap is seconds versus hours.`:`The heuristic was ${money(Math.abs(gap))} a year off. Fast isn't free.`}`}}}
+ ]}
+};
+const RANKS=[[0.9,'Decision scientist'],[0.7,'Network analyst'],[0.4,'Supply chain rookie'],[0,'Keep exploring']];
+function gstate(id){S.game=S.game||{};S.game[id]=S.game[id]||{i:0,res:[]};return S.game[id]}
+function totalScore(){let t=0;for(const id in (S.game||{}))(S.game[id].res||[]).forEach(r=>t+=r.pts||0);return t}
+function paintScore(bump){const el=$('#score');el.querySelector('b').textContent=totalScore();if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
+function renderGame(id){
+  const L=LEVELS[id],st=gstate(id),el=$('#game-'+id),n=L.rounds.length;
+  const dots=`<div class="g-dots" aria-hidden="true">${L.rounds.map((_,k)=>`<i class="${st.res[k]?(st.res[k].ok===false?'no':'ok'):k===st.i?'now':''}"></i>`).join('')}</div>`;
+  if(st.i>=n){
+    const got=st.res.reduce((a,r)=>a+(r.pts||0),0),max=n*100,rank=RANKS.find(r=>got/max>=r[0])[1];
+    el.innerHTML=`<div class="g-top"><span class="g-level">${L.title}</span>${dots}</div><div class="g-done"><div class="big">${got}<span style="font-size:.4em;color:var(--muted)"> / ${max}</span></div><div class="rank">${rank}</div><p>${id==='clarity'?'You know the network. Now open the full dashboard, ask the AI copilot what you missed, and write down the decision.':'You’ve seen how one assumption flips a $30M answer. Open the full optimizer, pick your network, and write down why.'}</p><div class="row"><button class="btn" type="button" data-open-sb="${id}">${id==='clarity'?'Open the full dashboard':'Open the full optimizer'}</button><button class="btn ghost" type="button" data-replay="${id}">Play again</button></div></div>`;
+    el.querySelector('[data-open-sb]').addEventListener('click',()=>openSandbox(id,true));
+    el.querySelector('[data-replay]').addEventListener('click',()=>{S.game[id]={i:0,res:[]};save();paintScore();renderGame(id)});
+    return;
+  }
+  const R=L.rounds[st.i],P=R.setup?R.setup():null;
+  let body='';
+  if(R.kind==='map')body=`<div class="g-map">${gameMapSVG(R.mode,P)}</div>`;
+  if(R.kind==='choice'){if(R.mode==='suppliers')body+=`<div class="g-map">${gameMapSVG('suppliers')}</div>`;body+=`<div class="g-opts ${R.big?'g-big':''}">${R.options.map((o,k)=>`<button class="g-opt" type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}
+  if(R.kind==='slider')body=`<div class="g-slider"><output>${R.start}${R.unit}</output><input type="range" min="${R.min}" max="${R.max}" step="${R.step}" value="${R.start}" aria-label="Your guess"><div class="row"><button class="btn" type="button" data-lock>Lock it in</button></div></div>`;
+  el.innerHTML=`<div class="g-top"><span class="g-level">${L.title} · ${st.i+1} of ${n}</span>${dots}</div><h3 class="g-q">${esc(R.q)}</h3>${R.sub?`<p class="g-sub">${esc(R.sub)}</p>`:'<div style="height:12px"></div>'}${body}<div class="g-out"></div>`;
+  let done=false;
+  async function answer(v){
+    if(done)return;done=true;
+    el.querySelectorAll('.g-opt,[data-lock],input[type=range]').forEach(b=>b.disabled=true);
+    const out=el.querySelector('.g-out');
+    if(R.async)out.innerHTML='<div class="g-wait"><span class="spinner"></span>Racing both solvers…</div>';
+    const res=await R.check(v,P);
+    if(R.kind==='choice')el.querySelectorAll('.g-opt').forEach(b=>{const k=+b.dataset.k;if(k===res.correct)b.classList.add('right');else if(k===v)b.classList.add('wrong');else b.classList.add('dim')});
+    if(res.marks){const svg=el.querySelector('.g-map svg');svg.insertAdjacentHTML('beforeend',res.marks.map(m=>marker(m[0],m[1],m[2])).join(''))}
+    const cls=res.ok===null?'info':res.ok?'ok':(res.pts>=50?'info':'no');
+    const head=res.ok===null?'Here’s what happened':res.ok?['Nailed it.','Right.','Sharp.','Exactly.'][st.i%4]:res.pts>=50?'Close.':'Not quite.';
+    out.innerHTML=`<div class="g-fb ${cls}"><span class="pts">+${res.pts}</span><strong>${head}</strong>${res.msg}${res.extra||''}</div><div class="g-next"><button class="btn dark" type="button">${st.i+1<n?'Next question →':'See your score →'}</button></div>`;
+    if(!res.ok&&res.pts<50)out.querySelector('.g-fb').classList.add('shake');
+    st.res[st.i]={ok:res.ok,pts:res.pts};save();paintScore(true);refreshDone();
+    const nb=out.querySelector('.g-next button');nb.focus({preventScroll:true});
+    out.scrollIntoView({behavior:'smooth',block:'nearest'});
+    nb.addEventListener('click',()=>{st.i++;save();renderGame(id);el.scrollIntoView({block:'nearest',behavior:'smooth'})});
+  }
+  el.querySelectorAll('.g-opt').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.k)));
+  el.querySelectorAll('.g-map .pick').forEach(g=>{const go=()=>answer(+g.dataset.pick);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  const rng=el.querySelector('input[type=range]');
+  if(rng){rng.addEventListener('input',()=>el.querySelector('.g-slider output').textContent=rng.value+R.unit);el.querySelector('[data-lock]').addEventListener('click',()=>answer(+rng.value))}
+}
+function openSandbox(id,scroll){const sb=$('#sb-'+id);sb.hidden=false;const t=document.querySelector(`[data-sb="${id}"]`);if(t)t.parentElement.hidden=true;if(id==='clarity'){drawMap1()}if(id==='solve'){drawMap2()}if(scroll)sb.scrollIntoView({behavior:'smooth',block:'start'})}
+function initGames(){
+  $$('[data-sb]').forEach(b=>b.addEventListener('click',()=>openSandbox(b.dataset.sb,true)));
+  ['clarity','solve'].forEach(id=>{renderGame(id);if(gstate(id).i>=LEVELS[id].rounds.length)openSandbox(id,false)});
+  paintScore();
+}
+
 drawPart1();drawMap1();renderCopilot();$('#copilotQ').value=S.customQ||'';
 syncControls();drawMap2();bindNotes();renderRuns();renderResult(null);renderBeats();renderTimer();refreshDone();
+initGames();
 show(location.hash?location.hash.slice(1):S.tab);
 })();
 </script>
