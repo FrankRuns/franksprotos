@@ -363,6 +363,7 @@ path.draw[stroke-dasharray="0.012 0.012"]{stroke-dashoffset:0;animation:fadein .
 .cp-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.u{align-self:flex-end;background:#8b6cff;color:#fff;border-bottom-right-radius:4px}
+.msg.a{white-space:normal}.msg.a p{margin:0 0 .6em}.msg.a p:last-child{margin:0}.msg.a ul{margin:0 0 .6em;padding-left:1.2em}.msg.a li{margin:.2em 0}
 .msg.a{align-self:flex-start;background:#1f2130;border:1px solid #ffffff12;border-bottom-left-radius:4px}
 .msg.sys{align-self:center;background:none;color:#9a9da8;font-size:13px;text-align:center}
 .msg.typing{color:#b6a8ec}
@@ -1264,9 +1265,10 @@ function copilotContext(){
   return ctx;
 }
 const CP_SUGG={clarity:['Explain this network like I’m new to supply chain','Why might we have suppliers in Texas but no stores?','What’s the biggest risk in this network?'],solve:['Which future hurts my network most?','Should I open one DC or two? Argue both sides','Why would the optimizer and my gut disagree?'],story:['Make my opening line punchier','What will the CEO push back on?','Turn my numbers into one sentence']};
+function cpMd(t){return esc(t).split(/\n{2,}/).map(b=>{const L=b.split('\n');if(L.every(l=>/^\s*([-*•]|\d+\.)\s+/.test(l)))return '<ul>'+L.map(l=>'<li>'+l.replace(/^\s*([-*•]|\d+\.)\s+/,'')+'</li>').join('')+'</ul>';return '<p>'+b.replace(/^#{1,6}\s*/gm,'').replace(/\n/g,'<br>')+'</p>'}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>')}
 function cpPaint(){
   const log=$('#cpLog');
-  log.innerHTML=(cp.log.length?'':'<div class="msg sys">Ask anything about the network, your decision, or your pitch. I know the data and where you are in the lab.</div>')+cp.log.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${esc(m.show||m.content)}</div>`).join('')+(cp.busy?'<div class="msg a typing">Thinking…</div>':'');
+  log.innerHTML=(cp.log.length?'':'<div class="msg sys">Ask anything about the network, your decision, or your pitch. I know the data and where you are in the lab.</div>')+cp.log.map(m=>`<div class="msg ${m.role==='user'?'u':'a'}">${m.role==='user'?esc(m.show||m.content):cpMd(m.content)}</div>`).join('')+(cp.busy?'<div class="msg a typing">Thinking…</div>':'');
   log.scrollTop=log.scrollHeight;
   $('#cpSugg').innerHTML=(CP_SUGG[S.tab]||CP_SUGG.clarity).map(q=>`<button type="button">${esc(q)}</button>`).join('');
   $$('#cpSugg button').forEach(b=>b.addEventListener('click',()=>cpSend(b.textContent)));
