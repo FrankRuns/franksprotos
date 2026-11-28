@@ -129,75 +129,139 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .timer{font-size:48px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;line-height:1}
 .timer.low{color:var(--red)}
 .next{display:flex;justify-content:flex-end;margin-top:22px}
-/* ---------- Game levels ---------- */
-.score{margin-left:auto;align-self:center;background:#ffffff14;border:1px solid #ffffff26;border-radius:30px;padding:6px 14px;color:#fff;font-size:14px;white-space:nowrap}
-.score b{font-variant-numeric:tabular-nums;color:#ff8498}
-.score.bump{animation:bump .5s ease}
-@keyframes bump{40%{transform:scale(1.18)}}
-.game{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px);max-width:1080px;margin:0 auto;box-shadow:0 20px 50px #0000000d}
-.g-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px;flex-wrap:wrap}
-.g-level{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--red-ink)}
-.g-dots{display:flex;gap:6px}
-.g-dots i{width:28px;height:7px;border-radius:4px;background:#e7e4dd}
-.g-dots i.ok{background:#2e9d62}.g-dots i.no{background:var(--red)}.g-dots i.now{background:var(--ink)}
-.g-q{font-size:clamp(24px,2.8vw,36px);font-weight:900;letter-spacing:-.04em;line-height:1.12;margin:0 0 6px}
-.g-sub{color:var(--muted);margin:0 0 18px;font-size:16px}
-.g-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.g-opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:16px 18px;text-align:left;font-weight:750;font-size:17px;color:var(--ink);min-height:60px;transition:transform .15s,border-color .15s}
-.g-opt:hover:not(:disabled){border-color:var(--ink);transform:translateY(-2px)}
-.g-opt:disabled{cursor:default}
-.g-opt.right{border-color:#2e9d62;background:#e8f5ee}.g-opt.wrong{border-color:var(--red);background:#fdecee}
-.g-opt.dim{opacity:.45}
-.g-big .g-opt{font-size:22px;text-align:center;min-height:84px}
-.g-map{border-radius:14px;overflow:hidden;background:#f0ede6;margin-bottom:14px}
-.g-map{display:flex;justify-content:center}
-.g-map svg{display:block;width:100%;height:auto;max-height:52vh}
-.g-map .pick{cursor:pointer;transition:r .15s}
-.g-map .pick:hover{stroke:#15171c;stroke-width:3}
-.g-slider{display:flex;flex-direction:column;gap:10px;max-width:640px}
-.g-slider output{font-size:clamp(40px,5vw,64px);font-weight:900;letter-spacing:-.04em;color:var(--red);font-variant-numeric:tabular-nums;line-height:1}
-.g-slider input{margin:0}
-.g-slider .row{margin-top:6px}
-.g-fb{margin-top:18px;border-radius:16px;padding:16px 18px;font-size:16px;line-height:1.5;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
-.g-fb.ok{background:#e8f5ee;border:1px solid #b7dcc7}.g-fb.no{background:#fdecee;border:1px solid #f3b9c2}.g-fb.info{background:#fff6e0;border:1px solid #f0d58f}
-.g-fb strong{display:block;font-size:20px;letter-spacing:-.02em;margin-bottom:2px}
-.g-fb .pts{float:right;font-weight:900;font-size:20px;color:#1e7a4b}.g-fb.no .pts{color:var(--red-ink)}
-.g-fb .reveal-chart{margin-top:12px}
-.shake{animation:shake .4s}
-@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
-.g-next{display:flex;justify-content:flex-end;margin-top:16px}
-.g-done{text-align:center;padding:10px 0}
-.g-done .big{font-size:clamp(56px,8vw,96px);font-weight:900;letter-spacing:-.05em;line-height:1;color:var(--red)}
-.g-done .rank{font-size:22px;font-weight:800;margin:8px 0 4px}
-.g-done p{color:var(--muted);max-width:620px;margin:0 auto 18px}
-.g-done .row{justify-content:center}
-.g-wait{display:flex;align-items:center;gap:10px;color:var(--muted);margin-top:16px}
-.g-wait .spinner{border-color:#0002;border-top-color:var(--red)}
-.sb-toggle{display:flex;justify-content:center;margin:14px 0 4px}
+/* ---------- Game: slim HUD ---------- */
+.tabs{position:sticky;top:0;z-index:30;background:#0b0c10;border-top:4px solid var(--red);border-bottom:1px solid #22252d}
+.tabs-inner{max-width:none;padding:0 18px;gap:4px;align-items:center;min-height:52px}
+.brand{color:#fff;text-decoration:none;font-weight:900;font-size:11px;letter-spacing:.14em;line-height:1.15;margin-right:14px;white-space:nowrap;opacity:.9}
+.brand span{color:var(--red)}
+.tab{padding:15px 12px 13px;font-size:14px}
+.tab .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#ffffff1a;color:#fff;font-size:11px;letter-spacing:0}
+.tab[aria-selected="true"] .num{background:var(--red)}
+.tab .time{display:none}
+.hud-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.score,.streak{background:#ffffff12;border:1px solid #ffffff22;border-radius:30px;padding:6px 13px;color:#fff;font-size:14px;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.score b{font-variant-numeric:tabular-nums;color:#ffd166;font-size:16px}
+.streak svg{width:15px;height:15px;fill:#ff8a3d}.streak b{font-variant-numeric:tabular-nums}
+.streak.off{opacity:.45}
+.score.bump,.streak.bump{animation:bump .5s ease}
+@keyframes bump{40%{transform:scale(1.2)}}
+.mute{width:38px;height:38px;border-radius:50%;border:1px solid #ffffff22;background:#ffffff12;display:grid;place-items:center}
+.mute svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mute[aria-pressed="true"] .waves{display:none}.mute:not([aria-pressed="true"]) .x{display:none}
+#clarity>.panel-head,#solve>.panel-head{display:none}
+main{padding-top:0}
+
+/* ---------- Game: arena ---------- */
+.arena{position:relative;width:100vw;margin-left:calc(50% - 50vw);min-height:calc(100dvh - 56px);background:radial-gradient(ellipse at 70% 20%,#2a1720 0%,#101218 50%,#0b0c10 100%);color:#f4f4f6;padding:clamp(16px,2.4vh,28px) clamp(16px,4vw,56px) 28px;overflow:hidden;display:flex;flex-direction:column}
+.arena *{box-sizing:border-box}
+.a-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+.a-mission{font-size:12px;font-weight:900;letter-spacing:.2em;text-transform:uppercase;color:#ff6b81}
+.a-prog{display:flex;gap:5px}
+.a-prog i{width:26px;height:6px;border-radius:3px;background:#ffffff1f}
+.a-prog i.ok{background:#36c27a}.a-prog i.no{background:var(--red)}.a-prog i.meh{background:#ffd166}.a-prog i.now{background:#fff}
+.a-timer{margin-left:auto;display:flex;align-items:center;gap:8px;font-weight:800;font-variant-numeric:tabular-nums;color:#c9cbd2;font-size:14px}
+.a-timer svg{width:34px;height:34px;transform:rotate(-90deg)}
+.a-timer circle{fill:none;stroke-width:4}
+.a-timer .track{stroke:#ffffff1f}.a-timer .ring{stroke:#ffd166;stroke-linecap:round;transition:stroke-dashoffset 1s linear,stroke .3s}
+.a-timer.low .ring{stroke:var(--red)}
+.a-body{flex:1;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.a-body.solo{grid-template-columns:minmax(0,1fr);max-width:980px;margin:0 auto;width:100%}
+.a-q{font-size:clamp(26px,3vw,44px);font-weight:900;letter-spacing:-.045em;line-height:1.06;margin:0 0 8px;color:#fff}
+.a-sub{color:#aeb1ba;margin:0 0 18px;font-size:clamp(14px,1.15vw,17px)}
+.a-stage{border-radius:18px;overflow:hidden;background:#151821;border:1px solid #ffffff14;box-shadow:0 30px 70px #0008}
+.a-stage svg{display:block;width:100%;height:auto;max-height:66vh}
+.a-stage .land{filter:invert(1) brightness(1.55) contrast(.85) saturate(0)}
+.a-stage .pick{cursor:pointer}
+.a-stage .pick:hover circle,.a-stage circle.pick:hover{stroke:#ffd166;stroke-width:4}
+.a-bet{display:flex;align-items:center;gap:8px;margin:4px 0 14px;flex-wrap:wrap}
+.a-bet>span{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:#aeb1ba;margin-right:4px}
+.chip{width:54px;height:54px;border-radius:50%;border:3px dashed #ffffff55;background:radial-gradient(circle,#2a2d37 55%,#1d2028 56%);color:#fff;font-weight:900;font-size:16px;transition:transform .15s}
+.chip:hover{transform:translateY(-3px)}
+.chip[aria-pressed="true"]{border-style:solid;border-color:#ffd166;background:radial-gradient(circle,#ffd166 55%,#e0a92f 56%);color:#15171c;transform:translateY(-3px) rotate(-8deg);box-shadow:0 8px 20px #ffd16655}
+.a-bet small{color:#8b8f99;font-size:13px;flex-basis:100%}
+.a-opts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.a-opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opt{position:relative;border:2px solid #ffffff24;background:#ffffff0c;color:#fff;border-radius:16px;padding:16px 18px 16px 58px;text-align:left;font-weight:800;font-size:clamp(16px,1.35vw,20px);min-height:64px;transition:transform .12s,border-color .12s,background .12s}
+.opt:before{content:attr(data-key);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:8px;background:#ffffff1a;display:grid;place-items:center;font-size:14px;color:#ffd166}
+.opt:hover:not(:disabled){border-color:#ffd166;background:#ffd16614;transform:translateX(4px)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:#36c27a;background:#36c27a26}.opt.wrong{border-color:var(--red);background:#c8102e33}.opt.dim{opacity:.35}
+.a-opts.two .opt{text-align:center;padding:22px 16px;font-size:clamp(20px,1.9vw,28px)}
+.a-opts.two .opt:before{display:none}
+.a-hint{display:flex;align-items:center;gap:10px;color:#ffd166;font-weight:800;font-size:15px}
+.a-hint i{width:10px;height:10px;border-radius:50%;background:#ffd166;animation:ping 1.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #ffd166aa}100%{box-shadow:0 0 0 14px #ffd16600}}
+.a-slider{display:flex;flex-direction:column;gap:14px}
+.a-slider output{font-size:clamp(64px,8vw,120px);font-weight:900;letter-spacing:-.05em;line-height:.9;color:#ffd166;font-variant-numeric:tabular-nums}
+.a-slider input[type=range]{accent-color:#ffd166;height:28px}
+.go{border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:900;font-size:18px;padding:16px 26px;min-height:56px;letter-spacing:-.01em}
+.go:hover{background:#e0153a}
+.go.alt{background:#fff;color:#15171c}.go.alt:hover{background:#ffd166}
+.go.ghost{background:none;border:2px solid #ffffff33;color:#fff}
+.a-fb{position:relative;margin-top:16px;border-radius:18px;padding:16px 18px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;animation:rise .45s cubic-bezier(.2,.9,.3,1.25)}
+.a-fb.ok{background:#36c27a1f;border:1px solid #36c27a77}.a-fb.no{background:#c8102e26;border:1px solid #ff6b8177}.a-fb.meh{background:#ffd16614;border:1px solid #ffd16666}
+.a-fb .badge{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:900}
+.a-fb.ok .badge{background:#36c27a;color:#0b0c10}.a-fb.no .badge{background:var(--red);color:#fff}.a-fb.meh .badge{background:#ffd166;color:#15171c}
+.a-fb strong{display:block;font-size:20px;letter-spacing:-.02em;color:#fff}
+.a-fb p{margin:2px 0 0;color:#d8d9de;font-size:15px;line-height:1.45}
+.a-fb .net{font-size:clamp(28px,2.6vw,40px);font-weight:900;letter-spacing:-.04em;text-align:right;line-height:1}
+.a-fb.ok .net{color:#36c27a}.a-fb.no .net{color:#ff6b81}.a-fb.meh .net{color:#ffd166}
+.a-fb .net small{display:block;font-size:12px;letter-spacing:.06em;color:#aeb1ba;font-weight:700;margin-top:4px}
+.a-fb .bars{margin-top:10px}.a-fb .bar{background:#ffffff1a}.a-fb .bar-row{color:#d8d9de}
+.a-next{display:flex;justify-content:flex-end;margin-top:12px}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.cf{position:absolute;width:10px;height:14px;border-radius:2px;pointer-events:none;z-index:40;animation:cf 1.1s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.float{position:absolute;z-index:41;font-weight:900;font-size:34px;color:#ffd166;pointer-events:none;animation:floatup 1.2s ease-out forwards;text-shadow:0 4px 18px #000}
+@keyframes floatup{to{transform:translateY(-90px);opacity:0}}
+/* Briefing + results */
+.brief{max-width:880px;margin:auto;padding:4vh 0;text-align:left}
+.brief .a-mission{display:block;margin-bottom:14px}
+.brief h3{font-size:clamp(40px,5.6vw,84px);font-weight:900;letter-spacing:-.06em;line-height:.95;margin:0 0 18px;color:#fff}
+.brief h3 span{color:var(--red)}
+.brief .story{font-size:clamp(17px,1.5vw,22px);color:#d8d9de;line-height:1.45;margin:0 0 26px;max-width:720px}
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 28px}
+.rules div{background:#ffffff0c;border:1px solid #ffffff1a;border-radius:16px;padding:16px}
+.rules b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#ffd166;margin-bottom:4px}
+.rules span{font-size:15px;color:#d8d9de;line-height:1.4}
+.result{max-width:880px;margin:auto;padding:4vh 0;text-align:center}
+.result .total{font-size:clamp(72px,11vw,150px);font-weight:900;letter-spacing:-.06em;line-height:.9;color:#ffd166}
+.result .rank{font-size:clamp(22px,2.2vw,32px);font-weight:900;margin:10px 0 18px;color:#fff}
+.calib{display:inline-block;text-align:left;background:#ffffff0c;border:1px solid #ffffff1a;border-radius:16px;padding:16px 20px;margin:0 auto 24px;max-width:640px;color:#d8d9de;font-size:16px;line-height:1.5}
+.calib b{color:#fff}
+.result .row{justify-content:center}
+.wait{display:flex;align-items:center;gap:12px;color:#d8d9de;margin-top:16px;font-weight:700}
+.wait .spinner{border-color:#ffffff33;border-top-color:#ffd166}
+.sb-toggle{display:flex;justify-content:center;margin:18px 0 4px}
 .sandbox{margin-top:16px;padding-top:20px;border-top:2px dashed var(--line)}
+@media(max-width:900px){
+  .a-body{grid-template-columns:minmax(0,1fr)}
+  .rules{grid-template-columns:minmax(0,1fr)}
+  .brand{display:none}
+  .tab{font-size:0;padding:14px 8px}.tab .num{font-size:11px}
+  .a-fb{grid-template-columns:auto minmax(0,1fr)}.a-fb .net{grid-column:1/-1;text-align:left}
+}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#story>.panel-head{padding-top:26px}
 @media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.models,.grid3,.arcs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.beats{grid-template-columns:minmax(0,1fr)}main{padding:18px 16px 50px}.top-inner,.tabs-inner{padding-left:16px;padding-right:16px}.tab .time{display:none}.bar-row{grid-template-columns:96px 1fr 60px}.seg button{font-size:12.5px}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="top-inner">
-    <div>
-      <div class="eyebrow">University of Hartford · Student lab</div>
-      <h1>Making <span>Million-Dollar Decisions.</span></h1>
-      <p>A national retailer with Midwest roots runs all 45 stores from one Chicago DC, while its newest stores open on both coasts. How many distribution centers should it run, and where?</p>
-    </div>
-    <a href="index.html">← Presentation</a>
-  </div>
-</header>
-
-<nav class="tabs" aria-label="Lab parts">
+<nav class="tabs" aria-label="Lab missions">
   <div class="tabs-inner" role="tablist">
-    <button class="tab" role="tab" id="tab-clarity" aria-controls="clarity" aria-selected="true" data-tab="clarity"><span class="num">PART 1</span>Clarity<span class="time">30 min</span><span class="done" aria-label="done">✓</span></button>
-    <button class="tab" role="tab" id="tab-solve" aria-controls="solve" aria-selected="false" tabindex="-1" data-tab="solve"><span class="num">PART 2</span>Data, optimization &amp; AI<span class="time">60 min</span><span class="done" aria-label="done">✓</span></button>
-    <button class="tab" role="tab" id="tab-story" aria-controls="story" aria-selected="false" tabindex="-1" data-tab="story"><span class="num">PART 3</span>Storytelling<span class="time">30 min</span><span class="done" aria-label="done">✓</span></button>
-    <div class="score" id="score" aria-live="polite"><b>0</b> pts</div>
+    <a class="brand" href="index.html" title="Back to the presentation">MILLION-DOLLAR<br><span>DECISIONS</span></a>
+    <button class="tab" role="tab" id="tab-clarity" aria-controls="clarity" aria-selected="true" data-tab="clarity"><span class="num">1</span>Know the network<span class="done" aria-label="done">✓</span></button>
+    <button class="tab" role="tab" id="tab-solve" aria-controls="solve" aria-selected="false" tabindex="-1" data-tab="solve"><span class="num">2</span>Place your bets<span class="done" aria-label="done">✓</span></button>
+    <button class="tab" role="tab" id="tab-story" aria-controls="story" aria-selected="false" tabindex="-1" data-tab="story"><span class="num">3</span>Make the pitch<span class="done" aria-label="done">✓</span></button>
+    <div class="hud-right">
+      <div class="streak off" id="streak" title="Correct answers in a row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.8 1 2.8 2 3.2C11 8 11 5 12 2z"/></svg><b>0</b><span class="sr">answer streak</span></div>
+      <div class="score" id="score" aria-live="polite"><b>0</b> pts</div>
+      <button class="mute" id="muteBtn" type="button" aria-pressed="false" aria-label="Sound on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+    </div>
   </div>
 </nav>
 
@@ -209,7 +273,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     <h2>Know the network.</h2>
   </div>
   <div class="game" id="game-clarity"></div>
-  <div class="sb-toggle"><button class="btn ghost sm" type="button" data-sb="clarity">Open the full dashboard</button></div>
+  <div class="sb-toggle"><button class="btn ghost sm" type="button" data-sb="clarity">Skip the game: explore the data</button></div>
   <div class="sandbox" id="sb-clarity" hidden>
   <div class="kpis" id="kpis"></div>
 
@@ -269,7 +333,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
     <h2>Place your bets.</h2>
   </div>
   <div class="game" id="game-solve"></div>
-  <div class="sb-toggle"><button class="btn ghost sm" type="button" data-sb="solve">Open the full optimizer</button></div>
+  <div class="sb-toggle"><button class="btn ghost sm" type="button" data-sb="solve">Skip the game: open the optimizer</button></div>
   <div class="sandbox" id="sb-solve" hidden>
   <div class="models">
     <div class="model-card"><b>Wrong on purpose</b><p>Road miles ≈ 1.17 × straight-line. One freight rate everywhere. No inventory, labor or taxes. Know what your model ignores.</p></div>
@@ -693,7 +757,7 @@ function show(tab,focus){
   if(location.hash!=='#'+tab)history.replaceState(null,'','#'+tab);
   if(tab==='solve')renderAI();
 }
-function toPanelTop(){const y=$('.top').offsetHeight;if(window.scrollY>y)window.scrollTo({top:y,behavior:'auto'})}
+function toPanelTop(){window.scrollTo({top:0,behavior:'auto'})}
 function refreshDone(){
   const n=S.notes,has=v=>!!(v&&String(v).trim());
   const lv=id=>S.game&&S.game[id]&&S.game[id].i>=LEVELS[id].rounds.length;
@@ -744,113 +808,172 @@ function problemWith(over){
 function bestNet(over,count){const P=problemWith(over),sol=heuristic(P,count||'auto');return {P,sol,sum:sol?summarize(P,sol):null}}
 const fmtNames=sum=>!sum?'no feasible network':sum.names.length===1?'Chicago only':sum.names.join(' + ');
 const TOTAL_TL=()=>STORES.reduce((a,s)=>a+s.tl,0);
+const TIME=25;
 
-function gameMapSVG(mode,P){
-  let g=base;
-  if(mode==='suppliers')g+=suppliersSVG();
-  const candLayer=mode!=='cands'?'':P.sites.slice(1).map((c,k)=>`<g class="pick" data-pick="${k+1}" tabindex="0" role="button" aria-label="Build in ${esc(c.name)}"><title>${esc(c.name)}</title><circle cx="${c.xy[0]}" cy="${c.xy[1]}" r="17" fill="#fff" stroke="#c98a00" stroke-width="3"/><text x="${c.xy[0]}" y="${c.xy[1]+7}" text-anchor="middle" font-family="Inter,Arial" font-size="20" font-weight="900" fill="#a36f00">?</text><text x="${c.xy[0]}" y="${c.xy[1]-24}" text-anchor="middle" font-family="Inter,Arial" font-size="15" font-weight="800" fill="#15171c" paint-order="stroke" stroke="#f0ede6" stroke-width="4">${esc(c.name)}</text></g>`).join('');
-  g+=STORES.map((s,j)=>`<circle ${mode==='stores'?'':'pointer-events="none"'} class="${mode==='stores'?'pick':''}" data-pick="${j}" ${mode==='stores'?`tabindex="0" role="button" aria-label="${esc(s.name)}"`:''} cx="${s.xy[0]}" cy="${s.xy[1]}" r="${mode==='stores'?(+storeR(s.tl)+3).toFixed(1):storeR(s.tl)}" fill="#2f6fba" fill-opacity=".9" stroke="#fff" stroke-width="1.5"><title>${mode==='stores'?'':esc(s.name)}</title></circle>`).join('');
-  g+=`<g pointer-events="none">${dcSVG(CHICAGO,'#c8102e','Chicago DC')}</g>`;
-  g+=candLayer;
+// ---- Sound (tiny WebAudio blips; mute in the top bar) ----
+let AC=null;
+function tone(seq,type,vol){if(S.mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.8})}catch(e){}}
+const sfx={right:()=>tone([[523,.12],[659,.12],[784,.22]]),wrong:()=>tone([[220,.18],[165,.3]],'sawtooth',.07),chip:()=>tone([[880,.05]],'square',.04),start:()=>tone([[392,.1],[523,.1],[659,.1],[1047,.25]])};
+
+// ---- Map for the arena (dark land) ----
+function arenaMap(mode,P){
+  let g='<image class="land" href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>';
+  if(mode==='suppliers')g+=SUPPLIERS.map(s=>{const z=9+s.share*0.6;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"><title>${esc(s.name)}</title></rect>`}).join('');
+  g+=STORES.map((s,j)=>`<circle ${mode==='stores'?`class="pick" tabindex="0" role="button" aria-label="${esc(s.name)}"`:'pointer-events="none"'} data-pick="${j}" cx="${s.xy[0]}" cy="${s.xy[1]}" r="${(+storeR(s.tl)+(mode==='stores'?3:0)).toFixed(1)}" fill="#5aa0ff" stroke="#0b0c10" stroke-width="2"></circle>`).join('');
+  g+=`<g pointer-events="none"><circle cx="${CHICAGO.xy[0]}" cy="${CHICAGO.xy[1]}" r="24" fill="none" stroke="#ff4d6a" stroke-opacity=".45" stroke-width="3"/><circle cx="${CHICAGO.xy[0]}" cy="${CHICAGO.xy[1]}" r="14" fill="#ff2d55" stroke="#fff" stroke-width="3"/></g>`;
+  if(mode==='cands')g+=P.sites.slice(1).map((c,k)=>`<g class="pick" data-pick="${k+1}" tabindex="0" role="button" aria-label="Build in ${esc(c.name)}"><circle cx="${c.xy[0]}" cy="${c.xy[1]}" r="19" fill="#15171c" stroke="#ffd166" stroke-width="3"/><text x="${c.xy[0]}" y="${c.xy[1]+7}" text-anchor="middle" font-family="Inter,Arial" font-size="21" font-weight="900" fill="#ffd166" pointer-events="none">?</text><text x="${c.xy[0]}" y="${c.xy[1]-27}" text-anchor="middle" font-family="Inter,Arial" font-size="16" font-weight="800" fill="#fff" paint-order="stroke" stroke="#0b0c10" stroke-width="5" pointer-events="none">${esc(c.name)}</text></g>`).join('');
   return `<svg viewBox="0 0 1200 720" role="img" aria-label="Network map">${g}</svg>`;
 }
-function marker(xy,color,label){return `<g pointer-events="none"><circle cx="${xy[0]}" cy="${xy[1]}" r="22" fill="none" stroke="${color}" stroke-width="5"/><text x="${xy[0]}" y="${xy[1]-30}" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="900" fill="${color}" paint-order="stroke" stroke="#fff" stroke-width="5">${esc(label)}</text></g>`}
-function miniBars(rows,color){const mx=Math.max(...rows.map(r=>r[1]));return `<div class="bars reveal-chart">${rows.map(r=>`<div class="bar-row"><span>${esc(r[0])}</span><div class="bar"><i style="width:${(r[1]/mx*100).toFixed(1)}%;background:${color}"></i></div><span>${r[2]}</span></div>`).join('')}</div>`}
+function marker(xy,color,label){return `<g pointer-events="none"><circle cx="${xy[0]}" cy="${xy[1]}" r="26" fill="none" stroke="${color}" stroke-width="6"/><text x="${xy[0]}" y="${xy[1]-36}" text-anchor="middle" font-family="Inter,Arial" font-size="19" font-weight="900" fill="${color}" paint-order="stroke" stroke="#0b0c10" stroke-width="6">${esc(label)}</text></g>`}
+function miniBars(rows,color){const mx=Math.max(...rows.map(r=>r[1]));return `<div class="bars">${rows.map(r=>`<div class="bar-row"><span>${esc(r[0])}</span><div class="bar"><i style="width:${(r[1]/mx*100).toFixed(1)}%;background:${color}"></i></div><span>${r[2]}</span></div>`).join('')}</div>`}
 
+// ---- Missions ----
 const LEVELS={
- clarity:{title:'Level 1 · Know the network',rounds:[
-  {kind:'map',mode:'stores',q:'Click the store that’s hardest to serve from Chicago.',sub:'Hardest = farthest by road.',
+ clarity:{n:1,title:'Know the network',
+  brief:'You just became VP of Supply Chain. The CEO wants to know whether a <b>$30 million</b> distribution center makes sense. Before anyone runs a model, prove you understand the network.',
+  rounds:[
+  {kind:'map',mode:'stores',q:'Which store is hardest to serve from Chicago?',sub:'Tap it on the map. Hardest = farthest by road.',
    check(j){const d=STORES.map(s=>miles(CHICAGO,s)),far=d.indexOf(Math.max(...d)),ok=j===far,close=!ok&&d[j]>=d[far]-150;
-     return {ok,pts:ok?100:close?60:0,marks:[[STORES[far].xy,'#1e7a4b',STORES[far].name]].concat(ok?[]:[[STORES[j].xy,'#c8102e',STORES[j].name]]),
-       msg:ok?`${STORES[far].name} is ${num(d[far])} road miles from Chicago. Every truck there is a two-to-three-day trip.`:`${STORES[j].name} is ${num(d[j])} miles out. The farthest is ${STORES[far].name}, at ${num(d[far])} miles.`}}},
-  {kind:'slider',q:'How full is the Chicago DC today?',sub:'Guess the share of its capacity already in use.',min:40,max:110,step:1,start:70,unit:'%',
-   check(v){const a=Math.round(TOTAL_TL()/CHI_CAP*100),d=Math.abs(v-a);return {ok:d<=3,pts:Math.max(0,100-d*5),msg:`It's <b>${a}% full</b> (${num(TOTAL_TL())} of ${num(CHI_CAP)} truckloads a year). You guessed ${v}%. Any growth at all and Chicago runs out of room.`}}},
+     return {ok,pts:ok?100:close?60:0,marks:[[STORES[far].xy,'#36c27a',STORES[far].name]].concat(ok?[]:[[STORES[j].xy,'#ff6b81',STORES[j].name]]),
+       msg:ok?`${STORES[far].name} is ${num(d[far])} road miles from Chicago.`:`${STORES[j].name} is ${num(d[j])} miles out. ${STORES[far].name} is farthest, at ${num(d[far])}.`}}},
+  {kind:'slider',q:'How full is the Chicago DC today?',sub:'Slide to your guess.',min:40,max:110,step:1,start:70,unit:'%',
+   check(v){const a=Math.round(TOTAL_TL()/CHI_CAP*100),d=Math.abs(v-a);return {ok:d<=3,pts:Math.max(0,100-d*5),msg:`It's <b>${a}% full</b>: ${num(TOTAL_TL())} of ${num(CHI_CAP)} truckloads a year. Any growth and Chicago runs out of room.`}}},
   {kind:'choice',q:'Where does most of the volume go?',options:['Midwest','West Coast','East Coast'],
    check(i){const tot=TOTAL_TL(),v=r=>STORES.filter(s=>s.region===r).reduce((a,s)=>a+s.tl,0),rows=['Midwest','West Coast','East Coast'].map(r=>[r,v(r),pct(v(r)/tot)]);
-     return {ok:i===0,correct:0,pts:i===0?100:0,msg:`The Midwest takes ${pct(rows[0][1]/tot)}. The coasts are only ${pct((rows[1][1]+rows[2][1])/tot)} combined, but that's where the new stores are opening.`,extra:miniBars(rows,'#2f6fba')}}},
-  {kind:'choice',mode:'suppliers',q:'Think in reverse: where do we have suppliers but no stores?',sub:'Purple squares are suppliers. Blue dots are stores.',options:['Texas and the Gulf','Pacific Northwest','Great Lakes','New England'],
+     return {ok:i===0,correct:0,pts:i===0?100:0,msg:`The Midwest takes ${pct(rows[0][1]/tot)}. The coasts are just ${pct((rows[1][1]+rows[2][1])/tot)}, but that's where the new stores are.`,extra:miniBars(rows,'#5aa0ff')}}},
+  {kind:'choice',mode:'suppliers',q:'Think in reverse: where do we buy, but never sell?',sub:'Purple squares are suppliers. Blue dots are stores.',options:['Texas and the Gulf','Pacific Northwest','Great Lakes','New England'],
    check(i){const sh=SUPPLIERS.filter(s=>s.region==='Gulf').reduce((a,s)=>a+s.share,0)/SHARE_TOTAL;
-     return {ok:i===0,correct:0,pts:i===0?100:0,msg:`We buy ${pct(sh)} of our product in Texas and sell none of it there. A gap or a deliberate choice? That's the kind of question that changes where a DC belongs.`}}},
-  {kind:'slider',q:'What share of store volume travels more than 1,000 miles from Chicago?',min:0,max:60,step:1,start:25,unit:'%',
+     return {ok:i===0,correct:0,pts:i===0?100:0,msg:`${pct(sh)} of our product comes from Texas, and we sell none of it there. Gap or choice?`}}},
+  {kind:'slider',q:'What share of store volume ships more than 1,000 miles?',sub:'Slide to your guess.',min:0,max:60,step:1,start:25,unit:'%',
    check(v){const tot=TOTAL_TL(),a=Math.round(STORES.reduce((x,s)=>x+(miles(CHICAGO,s)>1000?s.tl:0),0)/tot*100),d=Math.abs(v-a);
-     return {ok:d<=3,pts:Math.max(0,100-d*4),msg:`Only <b>${a}%</b>. You guessed ${v}%. A small slice of volume, but every one of those loads crosses half the country.`}}},
-  {kind:'choice',q:'Which of these would make a new $30M DC a mistake?',options:['Freight rates go up','Midwest stores keep growing','Coastal stores never hit their sales plan'],
-   check(i){const why=['Higher freight makes a DC closer to the coasts <i>more</i> valuable.','Midwest growth fills Chicago faster, which <i>strengthens</i> the case for a second building.','Right. The coastal stores are the whole reason to build. If they don’t grow, you’ve built a $30M warehouse for demand that never shows up.'];
-     return {ok:i===2,correct:2,pts:i===2?100:0,msg:(i===2?'':why[i]+' ')+why[2].replace('Right. ','')}}}
+     return {ok:d<=3,pts:Math.max(0,100-d*4),msg:`Only <b>${a}%</b>. A small slice, but every one of those loads crosses half the country.`}}},
+  {kind:'choice',q:'Which of these makes a new $30M DC a mistake?',options:['Freight rates go up','Midwest stores keep growing','Coastal stores miss their sales plan'],
+   check(i){const why=['Higher freight makes a coastal DC <i>more</i> valuable.','Midwest growth fills Chicago faster, which <i>strengthens</i> the case to build.',''];
+     return {ok:i===2,correct:2,pts:i===2?100:0,msg:(i===2?'':why[i]+' ')+'The coastal stores are the whole reason to build. If they don’t grow, you’ve built a $30M warehouse for demand that never shows up.'}}}
  ]},
- solve:{title:'Level 2 · Place your bets',rounds:[
-  {kind:'choice',big:true,q:'At $2.00 a mile, should we build a second DC?',sub:'Bet first. Then the model runs.',options:['Yes, build','No, don’t build'],
+ solve:{n:2,title:'Place your bets',
+  brief:'The board meets Friday. You have the model, the data, and one question: <b>do we build, and where?</b> Every answer below comes straight from the optimizer.',
+  rounds:[
+  {kind:'choice',two:true,q:'At $2.00 a mile, do we build a second DC?',sub:'Bet first. Then the model runs.',options:['Build','Don’t build'],
    check(i){const r=bestNet({rate:2}),one=bestNet({rate:2},'1'),build=r.sum.names.length>1,ok=(i===0)===build;
-     return {ok,correct:build?0:1,pts:ok?100:0,msg:`Not building costs ${money(evalOpen(r.P,[0]).total)} a year. The best new DC, ${one.sum.names[1]}, costs ${money(one.sum.total)}. At $2 a mile, ${build?'the DC pays off':'the $30M building doesn’t pay for itself'}.`}}},
-  {kind:'choice',big:true,q:'Trucking actually costs about $3.05 a mile today. Now do we build?',sub:'DAT national dry van spot rate with fuel, November 2026.',options:['Yes, build','No, don’t build'],
+     return {ok,correct:build?0:1,pts:ok?100:0,msg:`Not building: ${money(evalOpen(r.P,[0]).total)} a year. Best new DC (${one.sum.names[1]}): ${money(one.sum.total)}. At $2 a mile, ${build?'it pays off':'the $30M building doesn’t pay for itself'}.`}}},
+  {kind:'choice',two:true,q:'Trucking really costs about $3.05 a mile today. Now?',sub:'DAT national dry van spot rate with fuel, November 2026.',options:['Build','Don’t build'],
    check(i){const r=bestNet({rate:3.05}),build=r.sum.names.length>1,ok=(i===0)===build,none=evalOpen(r.P,[0]).total;
-     return {ok,correct:build?0:1,pts:ok?100:0,msg:build?`Yes. ${fmtNames(r.sum)} beats Chicago-only by ${money(none-r.sum.total)} a year. Same company, same stores. One assumption flipped the answer.`:`Still no. Chicago-only stays cheapest at ${money(none)}.`}}},
-  {kind:'map',mode:'cands',q:'You get one new DC at $3.05 a mile. Click where you’d build it.',sub:'The question marks are candidate cities from clustering the stores.',
+     return {ok,correct:build?0:1,pts:ok?100:0,msg:build?`${fmtNames(r.sum)} beats Chicago-only by ${money(none-r.sum.total)} a year. One assumption flipped a $30M answer.`:`Still no. Chicago-only stays cheapest at ${money(none)}.`}}},
+  {kind:'map',mode:'cands',q:'One new DC. Where does it go?',sub:'Tap a city. The question marks come from clustering the stores.',
    setup(){return problemWith({rate:3.05})},
    check(i,P){const costs=P.sites.map((_,k)=>k===0?Infinity:(evalOpen(P,[0,k])||{total:Infinity}).total),best=costs.indexOf(Math.min(...costs)),gap=costs[i]-costs[best],ok=i===best;
-     return {ok,pts:ok?100:Math.max(10,Math.round(100-gap/1e6*40)),marks:[[P.sites[best].xy,'#1e7a4b',P.sites[best].name+' (best)']].concat(ok?[]:[[P.sites[i].xy,'#c8102e',P.sites[i].name]]),
-       msg:ok?`${P.sites[best].name} is the cheapest single DC: ${money(costs[best])} a year in total.`:`${P.sites[i].name} costs ${money(gap)} a year more than ${P.sites[best].name}. Over 20 years that's ${money(gap*20)}.`}}},
-  {kind:'choice',big:true,q:'What if coastal stores sell 40% less than planned? Do we still build?',sub:'Still at $3.05 a mile.',options:['Yes, still build','No, don’t build'],
+     return {ok,pts:ok?100:Math.max(10,Math.round(100-gap/1e6*40)),marks:[[P.sites[best].xy,'#36c27a',P.sites[best].name]].concat(ok?[]:[[P.sites[i].xy,'#ff6b81',P.sites[i].name]]),
+       msg:ok?`${P.sites[best].name} is the cheapest single DC: ${money(costs[best])} a year all in.`:`${P.sites[i].name} costs ${money(gap)} a year more than ${P.sites[best].name}. Over 20 years: ${money(gap*20)}.`}}},
+  {kind:'choice',two:true,q:'Coastal stores sell 40% less than planned. Still build?',sub:'Still at $3.05 a mile.',options:['Still build','Don’t build'],
    check(i){const r=bestNet({rate:3.05,wfDemand:true}),build=r.sum.names.length>1,ok=(i===0)===build;
-     return {ok,correct:build?0:1,pts:ok?100:0,msg:build?`Still build: ${fmtNames(r.sum)}, ${money(r.sum.total)} a year.`:`Don't build. Without the coastal growth, Chicago alone is cheapest at ${money(r.sum.total)} a year. This is the risk you named in Level 1.`}}},
-  {kind:'choice',q:'What if every DC can move 20% less volume?',sub:'Labor shortage. Still at $3.05 a mile, full coastal demand.',options:['Chicago alone is fine','One new DC is enough','We need two new DCs'],
+     return {ok,correct:build?0:1,pts:ok?100:0,msg:build?`Still build: ${fmtNames(r.sum)}.`:`Don't build. Without the coastal growth, Chicago alone is cheapest at ${money(r.sum.total)} a year. That's the risk you spotted in Mission 1.`}}},
+  {kind:'choice',q:'Every DC can now move 20% less. What does the model do?',sub:'Labor shortage. $3.05 a mile, full coastal demand.',options:['Chicago alone is fine','One new DC is enough','Two new DCs'],
    check(i){const r=bestNet({rate:3.05,wfCap:true}),n=r.sum?r.sum.names.length-1:9,c=n===0?0:n===1?1:2,ok=i===c;
-     return {ok,correct:c,pts:ok?100:0,msg:`The model picks <b>${fmtNames(r.sum)}</b>. Chicago can't hold everything anymore, so the second building lands in the middle of the country, not on a coast. Did anyone predict that?`}}},
-  {kind:'choice',async:true,q:'Race: a fast heuristic vs. an exact MIP on 14 candidate cities. Which finds the cheaper network?',options:['The heuristic','The MIP','Same network'],
+     return {ok,correct:c,pts:ok?100:0,msg:`The model picks <b>${fmtNames(r.sum)}</b>. Chicago overflows, and the second building lands in the middle of the country, not on a coast.`}}},
+  {kind:'choice',async:true,q:'Race: heuristic vs. exact MIP on 14 candidate cities. Who wins?',sub:'Winner = the cheaper network.',options:['The heuristic','The MIP','Tie: same network'],
    async check(i){const P=problemWith({rate:3.05,k:14});const t0=performance.now(),h=heuristic(P,'auto'),th=Math.max(1,Math.round(performance.now()-t0));
      let m=null,tm=0;try{await loadGLPK();const t1=performance.now();m=await mip(P,'auto');tm=Math.round(performance.now()-t1)}catch(e){}
-     if(!m)return {ok:null,pts:50,msg:`The heuristic found ${fmtNames(summarize(P,h))} in ${th} ms. The MIP needs an internet connection and couldn't load, so here are 50 points for playing.`};
+     if(!m)return {ok:null,pts:50,msg:`The heuristic found ${fmtNames(summarize(P,h))} in ${th} ms. The MIP needs internet and couldn't load.`};
      const hs=summarize(P,h),ms=summarize(P,m),gap=hs.total-ms.total,c=Math.abs(gap)<1000?2:gap>0?1:0,ok=i===c;
-     return {ok,correct:c,pts:ok?100:0,msg:`Heuristic: ${fmtNames(hs)}, ${money(hs.total)}, in <b>${th} ms</b>. MIP: ${fmtNames(ms)}, ${money(ms.total)}, in <b>${tm} ms</b>. ${c===2?`Same answer; the MIP took ${Math.max(1,Math.round(tm/th))}× longer to <i>prove</i> it. With 4,000 stores, that gap is seconds versus hours.`:`The heuristic was ${money(Math.abs(gap))} a year off. Fast isn't free.`}`}}}
+     return {ok,correct:c,pts:ok?100:0,msg:`Heuristic: ${money(hs.total)} in <b>${th} ms</b>. MIP: ${money(ms.total)} in <b>${tm} ms</b>. ${c===2?`Same network, but the MIP took ${Math.max(1,Math.round(tm/th))}× longer to prove it. At 4,000 stores that's seconds vs. hours.`:`The heuristic was ${money(Math.abs(gap))} a year off. Fast isn't free.`}`}}}
  ]}
 };
-const RANKS=[[0.9,'Decision scientist'],[0.7,'Network analyst'],[0.4,'Supply chain rookie'],[0,'Keep exploring']];
-function gstate(id){S.game=S.game||{};S.game[id]=S.game[id]||{i:0,res:[]};return S.game[id]}
-function totalScore(){let t=0;for(const id in (S.game||{}))(S.game[id].res||[]).forEach(r=>t+=r.pts||0);return t}
-function paintScore(bump){const el=$('#score');el.querySelector('b').textContent=totalScore();if(bump){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}}
+const RANKS=[[0.85,'Decision scientist'],[0.6,'Network strategist'],[0.3,'Analyst in training'],[-9,'The house always wins']];
+function gstate(id){S.game=S.game||{};const g=S.game[id];if(!g||!Array.isArray(g.res))S.game[id]={i:0,res:[],started:false};return S.game[id]}
+function totalScore(){let t=0;for(const id in (S.game||{}))(S.game[id].res||[]).forEach(r=>t+=r&&typeof r.net==='number'?r.net:0);return t}
+function streakNow(){const all=[];['clarity','solve'].forEach(id=>((S.game||{})[id]&&S.game[id].res||[]).forEach(r=>r&&all.push(r)));let k=0;for(let i=all.length-1;i>=0&&all[i].ok;i--)k++;return k}
+function paintScore(bump){const sc=$('#score'),sk=$('#streak');sc.querySelector('b').textContent=totalScore().toLocaleString('en-US');const k=streakNow();sk.querySelector('b').textContent=k;sk.classList.toggle('off',k<2);if(bump){[sc,sk].forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')})}}
+function confetti(host,x,y){const C=['#ffd166','#36c27a','#5aa0ff','#ff6b81','#b18cff','#fff'];for(let k=0;k<34;k++){const d=document.createElement('i');d.className='cf';const a=Math.random()*Math.PI*2,r=120+Math.random()*220;d.style.cssText=`left:${x}px;top:${y}px;background:${C[k%C.length]};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r-120}px;--r:${Math.random()*720-360}deg`;host.appendChild(d);setTimeout(()=>d.remove(),1200)}}
+function floatText(host,x,y,t,color){const d=document.createElement('div');d.className='float';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';if(color)d.style.color=color;host.appendChild(d);setTimeout(()=>d.remove(),1300)}
+let timerInt=null;
 function renderGame(id){
+  clearInterval(timerInt);
   const L=LEVELS[id],st=gstate(id),el=$('#game-'+id),n=L.rounds.length;
-  const dots=`<div class="g-dots" aria-hidden="true">${L.rounds.map((_,k)=>`<i class="${st.res[k]?(st.res[k].ok===false?'no':'ok'):k===st.i?'now':''}"></i>`).join('')}</div>`;
-  if(st.i>=n){
-    const got=st.res.reduce((a,r)=>a+(r.pts||0),0),max=n*100,rank=RANKS.find(r=>got/max>=r[0])[1];
-    el.innerHTML=`<div class="g-top"><span class="g-level">${L.title}</span>${dots}</div><div class="g-done"><div class="big">${got}<span style="font-size:.4em;color:var(--muted)"> / ${max}</span></div><div class="rank">${rank}</div><p>${id==='clarity'?'You know the network. Now open the full dashboard, ask the AI copilot what you missed, and write down the decision.':'You’ve seen how one assumption flips a $30M answer. Open the full optimizer, pick your network, and write down why.'}</p><div class="row"><button class="btn" type="button" data-open-sb="${id}">${id==='clarity'?'Open the full dashboard':'Open the full optimizer'}</button><button class="btn ghost" type="button" data-replay="${id}">Play again</button></div></div>`;
-    el.querySelector('[data-open-sb]').addEventListener('click',()=>openSandbox(id,true));
-    el.querySelector('[data-replay]').addEventListener('click',()=>{S.game[id]={i:0,res:[]};save();paintScore();renderGame(id)});
+  el.className='arena';
+  if(S.tab===id&&window.scrollY>0)window.scrollTo({top:0,behavior:'auto'});
+  const prog=`<div class="a-prog" aria-hidden="true">${L.rounds.map((_,k)=>`<i class="${st.res[k]?(st.res[k].ok?'ok':st.res[k].pts>=50||st.res[k].ok===null?'meh':'no'):k===st.i?'now':''}"></i>`).join('')}</div>`;
+  // Briefing
+  if(!st.started){
+    el.innerHTML=`<div class="brief"><span class="a-mission">Mission ${L.n} of 3</span><h3>${L.title.replace(/(\S+)$/,'<span>$1</span>')}</h3><p class="story">${L.brief}</p>
+      <div class="rules"><div><b>1 · Bet</b><span>Pick 1×, 2× or 3× chips. How sure are you?</span></div><div><b>2 · Answer</b><span>Tap the map or an answer. ${n} rounds, ${TIME} seconds each.</span></div><div><b>3 · Collect</b><span>Right × your bet, plus a speed bonus. Wrong costs you.</span></div></div>
+      <button class="go" type="button" data-start>Start mission →</button></div>`;
+    el.querySelector('[data-start]').addEventListener('click',()=>{st.started=true;save();sfx.start();renderGame(id)});
     return;
   }
-  const R=L.rounds[st.i],P=R.setup?R.setup():null;
-  let body='';
-  if(R.kind==='map')body=`<div class="g-map">${gameMapSVG(R.mode,P)}</div>`;
-  if(R.kind==='choice'){if(R.mode==='suppliers')body+=`<div class="g-map">${gameMapSVG('suppliers')}</div>`;body+=`<div class="g-opts ${R.big?'g-big':''}">${R.options.map((o,k)=>`<button class="g-opt" type="button" data-k="${k}">${esc(o)}</button>`).join('')}</div>`}
-  if(R.kind==='slider')body=`<div class="g-slider"><output>${R.start}${R.unit}</output><input type="range" min="${R.min}" max="${R.max}" step="${R.step}" value="${R.start}" aria-label="Your guess"><div class="row"><button class="btn" type="button" data-lock>Lock it in</button></div></div>`;
-  el.innerHTML=`<div class="g-top"><span class="g-level">${L.title} · ${st.i+1} of ${n}</span>${dots}</div><h3 class="g-q">${esc(R.q)}</h3>${R.sub?`<p class="g-sub">${esc(R.sub)}</p>`:'<div style="height:12px"></div>'}${body}<div class="g-out"></div>`;
-  let done=false;
-  async function answer(v){
-    if(done)return;done=true;
-    el.querySelectorAll('.g-opt,[data-lock],input[type=range]').forEach(b=>b.disabled=true);
-    const out=el.querySelector('.g-out');
-    if(R.async)out.innerHTML='<div class="g-wait"><span class="spinner"></span>Racing both solvers…</div>';
-    const res=await R.check(v,P);
-    if(R.kind==='choice')el.querySelectorAll('.g-opt').forEach(b=>{const k=+b.dataset.k;if(k===res.correct)b.classList.add('right');else if(k===v)b.classList.add('wrong');else b.classList.add('dim')});
-    if(res.marks){const svg=el.querySelector('.g-map svg');svg.insertAdjacentHTML('beforeend',res.marks.map(m=>marker(m[0],m[1],m[2])).join(''))}
-    const cls=res.ok===null?'info':res.ok?'ok':(res.pts>=50?'info':'no');
-    const head=res.ok===null?'Here’s what happened':res.ok?['Nailed it.','Right.','Sharp.','Exactly.'][st.i%4]:res.pts>=50?'Close.':'Not quite.';
-    out.innerHTML=`<div class="g-fb ${cls}"><span class="pts">+${res.pts}</span><strong>${head}</strong>${res.msg}${res.extra||''}</div><div class="g-next"><button class="btn dark" type="button">${st.i+1<n?'Next question →':'See your score →'}</button></div>`;
-    if(!res.ok&&res.pts<50)out.querySelector('.g-fb').classList.add('shake');
-    st.res[st.i]={ok:res.ok,pts:res.pts};save();paintScore(true);refreshDone();
-    const nb=out.querySelector('.g-next button');nb.focus({preventScroll:true});
-    out.scrollIntoView({behavior:'smooth',block:'nearest'});
-    nb.addEventListener('click',()=>{st.i++;save();renderGame(id);el.scrollIntoView({block:'nearest',behavior:'smooth'})});
+  // Results
+  if(st.i>=n){
+    const got=st.res.reduce((a,r)=>a+(r.net||0),0),max=n*(300+50),rank=RANKS.find(r=>got/max>=r[0])[1];
+    const bigWrong=st.res.filter(r=>r.bet===3&&r.ok===false).length,timidRight=st.res.filter(r=>r.bet===1&&r.ok).length,right=st.res.filter(r=>r.ok).length;
+    const cal=bigWrong>=2?`You bet big and lost <b>${bigWrong} times</b>. That's overconfidence, the most expensive habit in decision-making.`:timidRight>=3?`You were right <b>${timidRight} times</b> but only bet 1×. Underconfidence leaves money on the table.`:`Your bets matched what you knew. That's calibration, and it's rarer than being right.`;
+    el.innerHTML=`<div class="result"><span class="a-mission">Mission ${L.n} complete · ${right} of ${n} right</span><div class="total">${got>0?'+':''}${got.toLocaleString('en-US')}</div><div class="rank">${rank}</div><div class="calib">${cal}</div>
+      <div class="row">${id==='clarity'?'<button class="go" type="button" data-nextm="solve">Mission 2: Place your bets →</button>':'<button class="go" type="button" data-nextm="story">Mission 3: Make the pitch →</button>'}<button class="go alt" type="button" data-open-sb="${id}">${id==='clarity'?'Explore the data':'Open the optimizer'}</button><button class="go ghost" type="button" data-replay>Replay</button></div></div>`;
+    el.querySelector('[data-nextm]').addEventListener('click',e=>{show(e.currentTarget.dataset.nextm);window.scrollTo(0,0)});
+    el.querySelector('[data-open-sb]').addEventListener('click',()=>openSandbox(id,true));
+    el.querySelector('[data-replay]').addEventListener('click',()=>{S.game[id]={i:0,res:[],started:true};save();paintScore();renderGame(id)});
+    if(got>0)setTimeout(()=>{const r=el.getBoundingClientRect();confetti(el,r.width/2,r.height/3)},150);
+    return;
   }
-  el.querySelectorAll('.g-opt').forEach(b=>b.addEventListener('click',()=>answer(+b.dataset.k)));
-  el.querySelectorAll('.g-map .pick').forEach(g=>{const go=()=>answer(+g.dataset.pick);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+  // Round
+  const R=L.rounds[st.i],P=R.setup?R.setup():null;
+  const bet=st.bet||1;
+  const visual=R.kind==='map'?arenaMap(R.mode,P):R.mode==='suppliers'?arenaMap('suppliers'):null;
+  const keys='ABCD';
+  let controls=`<div class="a-bet" role="group" aria-label="Your bet"><span>Your bet</span>${[1,2,3].map(b=>`<button class="chip" type="button" data-bet="${b}" aria-pressed="${b===bet}">${b}×</button>`).join('')}<small>Right pays ${100*bet}+. Wrong costs ${50*bet}.</small></div>`;
+  if(R.kind==='choice')controls+=`<div class="a-opts ${R.two?'two':''}">${R.options.map((o,k)=>`<button class="opt" type="button" data-k="${k}" data-key="${keys[k]}">${esc(o)}</button>`).join('')}</div>`;
+  if(R.kind==='map')controls+=`<div class="a-hint"><i></i>Tap the map to answer</div>`;
+  if(R.kind==='slider')controls+=`<div class="a-slider"><output>${R.start}${R.unit}</output><input type="range" min="${R.min}" max="${R.max}" step="${R.step}" value="${R.start}" aria-label="Your guess"><div><button class="go" type="button" data-lock>Lock it in</button></div></div>`;
+  el.innerHTML=`<div class="a-head"><span class="a-mission">Mission ${L.n} · ${L.title} · ${st.i+1}/${n}</span>${prog}<div class="a-timer" aria-hidden="true"><svg viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15"/><circle class="ring" cx="18" cy="18" r="15" stroke-dasharray="94.25" stroke-dashoffset="0"/></svg><span class="secs">${TIME}s</span></div></div>
+    <div class="a-body ${visual?'':'solo'}">${visual?`<div class="a-stage">${visual}</div>`:''}<div class="a-side"><h3 class="a-q">${esc(R.q)}</h3>${R.sub?`<p class="a-sub">${esc(R.sub)}</p>`:''}${controls}<div class="a-out"></div></div></div>`;
+  // Timer
+  let left=TIME;const ring=el.querySelector('.ring'),secs=el.querySelector('.secs'),tbox=el.querySelector('.a-timer');
+  timerInt=setInterval(()=>{left=Math.max(0,left-1);ring.style.strokeDashoffset=(94.25*(1-left/TIME)).toFixed(2);secs.textContent=left?left+'s':'No bonus';tbox.classList.toggle('low',left<=5);if(!left)clearInterval(timerInt)},1000);
+  // Bet chips
+  el.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{st.bet=+c.dataset.bet;save();sfx.chip();el.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',String(x===c)));el.querySelector('.a-bet small').textContent=`Right pays ${100*st.bet}+. Wrong costs ${50*st.bet}.`}));
+  let done=false;
+  async function answer(v,origin){
+    if(done)return;done=true;clearInterval(timerInt);
+    const b=st.bet||1,timeLeft=left;
+    el.querySelectorAll('.opt,.chip,[data-lock],input[type=range]').forEach(x=>x.disabled=true);
+    const out=el.querySelector('.a-out');
+    if(R.async)out.innerHTML='<div class="wait"><span class="spinner"></span>Racing both solvers…</div>';
+    const res=await R.check(v,P);
+    if(R.kind==='choice')el.querySelectorAll('.opt').forEach(x=>{const k=+x.dataset.k;if(k===res.correct)x.classList.add('right');else if(k===v)x.classList.add('wrong');else x.classList.add('dim')});
+    if(res.marks){el.querySelector('.a-stage svg').insertAdjacentHTML('beforeend',res.marks.map(m=>marker(m[0],m[1],m[2])).join(''))}
+    const good=res.ok===true||res.ok===null||res.pts>=50;
+    const speed=good&&res.ok?Math.round(50*timeLeft/TIME):0;
+    const net=res.ok===null?res.pts:Math.round(b*(res.pts*1.5-50))+speed;
+    const cls=res.ok?'ok':good?'meh':'no';
+    const head=res.ok===null?'Here’s what happened':res.ok?['Nailed it.','Sharp.','Exactly right.','Money.','Called it.','Clean.'][st.i%6]:good?'Close.':b===3?'Ouch. Big bet, wrong call.':'Not this time.';
+    out.innerHTML=`<div class="a-fb ${cls}"><div class="badge">${res.ok?'✓':good?'~':'✕'}</div><div><strong>${head}</strong><p>${res.msg}</p>${res.extra||''}</div><div class="net">${net>0?'+':''}${net}<small>${b}× BET${speed?` · +${speed} SPEED`:''}</small></div></div><div class="a-next"><button class="go alt" type="button">${st.i+1<n?'Next round →':'See results →'}</button></div>`;
+    st.res[st.i]={ok:res.ok,pts:res.pts,bet:b,net};save();
+    const host=el,hr=host.getBoundingClientRect(),fr=out.querySelector('.net').getBoundingClientRect();
+    if(res.ok){sfx.right();confetti(host,fr.left-hr.left+fr.width/2,fr.top-hr.top);floatText(host,fr.left-hr.left,fr.top-hr.top-10,(net>0?'+':'')+net)}
+    else if(good){sfx.right()}
+    else{sfx.wrong();out.querySelector('.a-fb').classList.add('shake');floatText(host,fr.left-hr.left,fr.top-hr.top-10,String(net),'#ff6b81')}
+    paintScore(true);refreshDone();
+    const nb=out.querySelector('.a-next button');nb.focus({preventScroll:true});
+    out.scrollIntoView({behavior:'smooth',block:'nearest'});
+    nb.addEventListener('click',()=>{st.i++;save();renderGame(id)});
+  }
+  el.querySelectorAll('.opt').forEach(x=>x.addEventListener('click',()=>answer(+x.dataset.k)));
+  el.querySelectorAll('.a-stage .pick').forEach(g=>{const go=()=>answer(+g.dataset.pick);g.addEventListener('click',go);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
   const rng=el.querySelector('input[type=range]');
-  if(rng){rng.addEventListener('input',()=>el.querySelector('.g-slider output').textContent=rng.value+R.unit);el.querySelector('[data-lock]').addEventListener('click',()=>answer(+rng.value))}
+  if(rng){rng.addEventListener('input',()=>el.querySelector('.a-slider output').textContent=rng.value+R.unit);el.querySelector('[data-lock]').addEventListener('click',()=>answer(+rng.value))}
 }
-function openSandbox(id,scroll){const sb=$('#sb-'+id);sb.hidden=false;const t=document.querySelector(`[data-sb="${id}"]`);if(t)t.parentElement.hidden=true;if(id==='clarity'){drawMap1()}if(id==='solve'){drawMap2()}if(scroll)sb.scrollIntoView({behavior:'smooth',block:'start'})}
+// Keyboard: 1/2/3 set the bet, A–D answer, Enter = next
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input[type=text],textarea,select'))return;
+  const id=S.tab;if(!LEVELS[id])return;const el=$('#game-'+id);if(!el)return;
+  if(['1','2','3'].includes(e.key)){const c=el.querySelector(`.chip[data-bet="${e.key}"]:not(:disabled)`);if(c){c.click();e.preventDefault()}}
+  const k='abcd'.indexOf(e.key.toLowerCase());if(k>=0){const o=el.querySelector(`.opt[data-k="${k}"]:not(:disabled)`);if(o){o.click();e.preventDefault()}}
+});
+function openSandbox(id,scroll){const sb=$('#sb-'+id);sb.hidden=false;const t=document.querySelector(`[data-sb="${id}"]`);if(t)t.parentElement.hidden=true;if(id==='clarity')drawMap1();if(id==='solve')drawMap2();if(scroll)sb.scrollIntoView({behavior:'smooth',block:'start'})}
 function initGames(){
   $$('[data-sb]').forEach(b=>b.addEventListener('click',()=>openSandbox(b.dataset.sb,true)));
-  ['clarity','solve'].forEach(id=>{renderGame(id);if(gstate(id).i>=LEVELS[id].rounds.length)openSandbox(id,false)});
+  ['clarity','solve'].forEach(id=>{const g=gstate(id);if(!g.res.every(r=>r&&typeof r.net==='number'))S.game[id]={i:0,res:[],started:false};renderGame(id);if(gstate(id).i>=LEVELS[id].rounds.length)openSandbox(id,false)});
+  const m=$('#muteBtn');const pm=()=>{m.setAttribute('aria-pressed',String(!!S.mute));m.setAttribute('aria-label',S.mute?'Sound off':'Sound on')};pm();
+  m.addEventListener('click',()=>{S.mute=!S.mute;save();pm();if(!S.mute)sfx.chip()});
   paintScore();
 }
 
