@@ -35,10 +35,12 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 /* 2 · Me */
 .me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:5vw;align-items:center}
 .me img{width:100%;max-height:68vh;object-fit:cover;border-radius:22px;box-shadow:0 30px 70px #0003}
-.me-points{display:flex;flex-direction:column;gap:12px;margin-top:22px}
-.me-points div{background:#fff;border-radius:14px;padding:16px 18px;box-shadow:0 10px 30px #0000000d}
-.me-points b{display:block;font-size:clamp(16px,1.35vw,21px);letter-spacing:-.02em}
-.me-points span{font-size:clamp(14px,1.1vw,17px);color:#55585f}
+.loves{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.loves>div{display:flex;gap:16px;align-items:center;background:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px #0000000d}
+.loves svg{width:clamp(30px,2.6vw,40px);height:clamp(30px,2.6vw,40px);flex-shrink:0;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.slide .loves p{margin:0;font-size:inherit;max-width:none}
+.loves b{display:block;font-size:clamp(16px,1.35vw,21px);letter-spacing:-.02em}
+.loves span{font-size:clamp(13px,1.05vw,16px);color:#55585f}
 
 /* 3 · You */
 .polls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:3vh}
@@ -160,11 +162,13 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div>
       <div class="eyebrow">Your host</div>
       <h2>Hi, I'm Frank.</h2>
-      <p>I build and teach ways to make better decisions with data.</p>
-      <div class="me-points">
-        <div><b>Supply chain + decision science</b><span>Working where operations research, analytics and AI meet.</span></div>
-        <div><b>Builder + teacher</b><span>I help people solve real supply chain problems, and I teach the thinking behind them.</span></div>
-        <div><b>Writer</b><span>I turn experiments into stories, tools and practical lessons.</span></div>
+      <p>Here's who I am, told through five things I love.</p>
+      <div class="loves">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg><p><b>Thinking in Bets</b><span>Annie Duke. Every decision is a bet: judge the process, not the outcome.</span></p></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16v-3M11 16V9M15 16v-5M19 16v-2"/></svg><p><b>R &amp; RStudio</b><span>Data analytics, hands on.</span></p></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg><p><b>Affective Analytics</b><span>My blog.</span></p></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c0-2 1-3 2.5-3.5L9 10l2-4 3 2-1 2.5c2 .8 5 1.5 7 2.5 1 .5 1 1.5 1 2.5V17H3z"/><path d="M3 17v2h19v-2"/></svg><p><b>Asics</b><span>Running.</span></p></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="1"/><path d="M6 7v11M10 7v11M14 7v11M18 7v11"/></svg><p><b>The shipping container</b><span>Supply chain and logistics: the box that changed how the world moves stuff.</span></p></div>
       </div>
     </div>
   </div>
