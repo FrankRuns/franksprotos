@@ -50,6 +50,13 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .poll button{border:1px solid #ffffff33;background:#ffffff0a;color:#fff;border-radius:12px;padding:12px 14px;font:inherit;font-weight:700;font-size:clamp(15px,1.25vw,20px);display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:48px}
 .poll button:hover{border-color:#fff}
 .poll button span{font-variant-numeric:tabular-nums;color:#ff8498;font-weight:900}
+.split-viz{margin-top:14px}
+.split-bar{display:flex;height:clamp(18px,2.2vh,26px);border-radius:8px;overflow:hidden;gap:3px}
+.split-bar i{display:block;height:100%;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.split-bar .l{background:#c8102e}.split-bar .r{background:#8fa8d8}
+.split-bar.empty .l,.split-bar.empty .r{background:#ffffff14}
+.split-lbl{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:clamp(13px,1.05vw,16px);font-weight:700;font-variant-numeric:tabular-nums}
+.split-lbl .l{color:#ff8498}.split-lbl .r{color:#b9cbef;text-align:right}.split-lbl .n{color:var(--muted);font-weight:600}
 .reset{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer;margin-top:14px;padding:6px 0}
 
 /* 4 · Goal */
@@ -180,7 +187,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
   <div class="content">
     <div class="eyebrow">Your turn</div>
     <h2>Who's in the room?</h2>
-    <p class="muted">Raise a hand. I'll count.</p>
+    <p class="muted">Raise a hand. I'll count. <span style="font-size:.75em">(Shift-click to undo.)</span></p>
     <div class="polls" id="polls">
       <div class="poll"><h3>Where are you from?</h3><div class="poll-btns"><button type="button" data-k="local">Local <span>0</span></button><button type="button" data-k="far">Far away <span>0</span></button></div></div>
       <div class="poll"><h3>Athlete?</h3><div class="poll-btns"><button type="button" data-k="ath">Athlete <span>0</span></button><button type="button" data-k="nonath">Non-athlete <span>0</span></button></div></div>
@@ -353,8 +360,21 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))re
 // Room poll tallies
 const KEY='mmd-poll';let counts={};try{counts=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 const btns=[...document.querySelectorAll('#polls button')];
-function paint(){btns.forEach(b=>b.querySelector('span').textContent=counts[b.dataset.k]||0)}
-btns.forEach(b=>b.addEventListener('click',()=>{counts[b.dataset.k]=(counts[b.dataset.k]||0)+1;try{localStorage.setItem(KEY,JSON.stringify(counts))}catch(e){}paint()}));
+// Each question gets a live split bar showing how the room divides
+document.querySelectorAll('#polls .poll').forEach(p=>{const v=document.createElement('div');v.className='split-viz';v.setAttribute('aria-live','polite');v.innerHTML='<div class="split-bar"><i class="l"></i><i class="r"></i></div><div class="split-lbl"><span class="l"></span><span class="n"></span><span class="r"></span></div>';p.appendChild(v)});
+function paint(){
+  btns.forEach(b=>b.querySelector('span').textContent=counts[b.dataset.k]||0);
+  document.querySelectorAll('#polls .poll').forEach(p=>{
+    const [a,b]=[...p.querySelectorAll('button')],ca=counts[a.dataset.k]||0,cb=counts[b.dataset.k]||0,t=ca+cb;
+    const la=a.childNodes[0].textContent.trim(),lb=b.childNodes[0].textContent.trim(),pa=t?Math.round(ca/t*100):0;
+    p.querySelector('.split-bar').classList.toggle('empty',!t);
+    p.querySelector('.split-bar .l').style.width=(t?pa:50)+'%';p.querySelector('.split-bar .r').style.width=(t?100-pa:50)+'%';
+    p.querySelector('.split-lbl .l').textContent=t?`${pa}% ${la}`:'';p.querySelector('.split-lbl .r').textContent=t?`${100-pa}% ${lb}`:'';
+    p.querySelector('.split-lbl .n').textContent=t?`${t} ${t===1?'hand':'hands'}`:'No hands yet';
+  });
+}
+// Click adds a hand; Shift-click takes one back
+btns.forEach(b=>b.addEventListener('click',e=>{const k=b.dataset.k;counts[k]=Math.max(0,(counts[k]||0)+(e.shiftKey?-1:1));try{localStorage.setItem(KEY,JSON.stringify(counts))}catch(err){}paint()}));
 document.getElementById('pollReset').addEventListener('click',()=>{counts={};try{localStorage.removeItem(KEY)}catch(e){}paint()});
 paint();
 // $2/mile reveal
