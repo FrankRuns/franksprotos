@@ -1250,7 +1250,7 @@ function initGames(){
 // ======================= LIVE AI COPILOT =======================
 // The browser never sees the API key. It talks to a small proxy (copilot-worker/) that holds the key.
 // After deploying the worker, paste its URL here:
-const COPILOT_URL='__COPILOT_URL__';
+const COPILOT_URL='https://mmd-copilot.ticketwitness.workers.dev';
 const cp={log:[],busy:false};
 try{cp.log=JSON.parse(sessionStorage.getItem('mmd-copilot')||'[]')}catch(e){}
 function copilotContext(){
