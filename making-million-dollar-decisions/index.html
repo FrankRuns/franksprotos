@@ -35,12 +35,14 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 /* 2 · Me */
 .me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:5vw;align-items:center}
 .me img{width:100%;max-height:68vh;object-fit:cover;border-radius:22px;box-shadow:0 30px 70px #0003}
-.loves{display:flex;flex-direction:column;gap:10px;margin-top:20px}
-.loves>div{display:flex;gap:16px;align-items:center;background:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 10px 30px #0000000d}
-.loves svg{width:clamp(30px,2.6vw,40px);height:clamp(30px,2.6vw,40px);flex-shrink:0;fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.slide .loves p{margin:0;font-size:inherit;max-width:none}
-.loves b{display:block;font-size:clamp(16px,1.35vw,21px);letter-spacing:-.02em}
-.loves span{font-size:clamp(13px,1.05vw,16px);color:#55585f}
+.loves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,clamp(96px,17vh,190px));gap:10px;margin-top:18px}
+.loves figure{margin:0;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 30px #0000000f}
+.loves img{width:100%;height:100%;display:block;object-fit:cover}
+.l-aa{grid-column:1/4;grid-row:1}.l-aa img{object-position:center 8%}
+.l-bets{grid-column:4;grid-row:1/3}.l-bets img{object-fit:contain;background:#fff}
+.l-r{grid-column:1;grid-row:2}.l-r img{object-fit:contain;padding:12%}
+.l-asics{grid-column:2/4;grid-row:2;background:#f2f2f2!important}.l-asics img{object-fit:contain}
+.l-ship{grid-column:1/5;grid-row:3}.l-ship img{object-position:center 55%}
 
 /* 3 · You */
 .polls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:3vh}
@@ -207,13 +209,13 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div>
       <div class="eyebrow">Your host</div>
       <h2>Hi, I'm Frank.</h2>
-      <p>Here's who I am, told through five things I love.</p>
+      <p>Five things I love.</p>
       <div class="loves">
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg><p><b>Thinking in Bets</b><span>Annie Duke. Every decision is a bet: judge the process, not the outcome.</span></p></div>
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 16v-3M11 16V9M15 16v-5M19 16v-2"/></svg><p><b>R &amp; RStudio</b><span>Data analytics, hands on.</span></p></div>
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 7l3 3"/></svg><p><b>Affective Analytics</b><span>My blog.</span></p></div>
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c0-2 1-3 2.5-3.5L9 10l2-4 3 2-1 2.5c2 .8 5 1.5 7 2.5 1 .5 1 1.5 1 2.5V17H3z"/><path d="M3 17v2h19v-2"/></svg><p><b>Asics</b><span>Running.</span></p></div>
-        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="1"/><path d="M6 7v11M10 7v11M14 7v11M18 7v11"/></svg><p><b>The shipping container</b><span>Supply chain and logistics: the box that changed how the world moves stuff.</span></p></div>
+        <figure class="l-aa"><img src="assets/love-affective-analytics.jpg" alt="Affective Analytics, Frank's Substack blog"></figure>
+        <figure class="l-bets"><img src="assets/love-thinking-in-bets.jpg" alt="Thinking in Bets by Annie Duke, book cover"></figure>
+        <figure class="l-r"><img src="assets/love-r.jpg" alt="The R programming language logo"></figure>
+        <figure class="l-asics"><img src="assets/love-asics.jpg" alt="An Asics running shoe"></figure>
+        <figure class="l-ship"><img src="assets/love-container-ship.jpg" alt="A container ship loaded with shipping containers"></figure>
       </div>
     </div>
   </div>
@@ -278,7 +280,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
         <figcaption><b>Lenny Rachitsky</b><span>Product principle #1</span></figcaption>
       </figure>
       <figure class="thinker">
-        <div class="memo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 14h7M9 17h5"/></svg></div>
+        <img src="assets/bezos.jpg" alt="Jeff Bezos">
         <blockquote>“…the narrative structure of a good memo forces better thought and better understanding of what's more important than what, and how things are related.”</blockquote>
         <figcaption><b>Jeff Bezos</b><span>Email to Amazon leaders, 2004. Why Amazon writes memos instead of slides.</span></figcaption>
       </figure>
