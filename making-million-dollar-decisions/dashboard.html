@@ -122,7 +122,7 @@ html.embed body{overflow:hidden}
 </header>
 
 <div class="filters" role="group" aria-label="Filter stores by region">
-  <span class="lbl">Stores</span>
+  <span class="lbl">Store region</span>
   <div class="seg" id="regionSeg">
     <button type="button" data-r="All" aria-pressed="true">All regions</button>
     <button type="button" data-r="Midwest" aria-pressed="false"><i class="sw" style="background:var(--mid)"></i>Midwest</button>
@@ -183,22 +183,22 @@ html.embed body{overflow:hidden}
     <div class="hbars" id="storeStates"></div>
   </section>
   <section class="p c3">
-    <h2>Suppliers by state</h2><p class="note">Inbound loads per year, by ship-from state.</p>
+    <h2>Suppliers by state</h2><p class="note">Inbound loads per year, by ship-from state. All suppliers.</p>
     <div class="hbars" id="supStates"></div>
   </section>
   <section class="p c3">
-    <h2>Where imports come from</h2><p class="note">Share of imported loads by country.</p>
+    <h2>Where imports come from</h2><p class="note">Share of imported loads by country. All suppliers.</p>
     <div class="hbars" id="origins"></div>
     <h2 style="margin-top:14px">What we buy</h2><p class="note">Share of inbound loads by category.</p>
     <div class="hbars" id="cats"></div>
   </section>
   <section class="p c3">
-    <h2>Supplier concentration</h2><p class="note">Cumulative share of inbound loads, suppliers ranked biggest first.</p>
+    <h2>Supplier concentration</h2><p class="note">Cumulative share of inbound loads, suppliers ranked biggest first. All suppliers.</p>
     <svg id="pareto" viewBox="0 0 340 230"></svg>
   </section>
 
   <section class="p c6">
-    <h2>Supplier lead times</h2><p class="note">Number of suppliers by lead time in days.</p>
+    <h2>Supplier lead times</h2><p class="note">Number of suppliers by lead time in days. All suppliers.</p>
     <svg id="lead" viewBox="0 0 620 220"></svg>
     <div class="legend"><span><i style="background:var(--sup)"></i>Import</span><span><i style="background:var(--east)"></i>Domestic</span></div>
   </section>
@@ -209,7 +209,7 @@ html.embed body{overflow:hidden}
   </section>
 
   <section class="p c12">
-    <div class="ph"><div><h2>Every store, every week</h2><p class="note">Rows are stores (Midwest, then West Coast, then East Coast, biggest first). Columns are weeks. Brightness = loads that week vs. the store's own average week.</p></div><div class="scale">quiet<i></i>busy</div></div>
+    <div class="ph"><div><h2>Every store, every week</h2><p class="note">Rows are stores (by region, biggest first). Columns are weeks. Brightness = loads that week vs. the store's own average week.</p></div><div class="scale">quiet<i></i>busy</div></div>
     <div class="heat-wrap"><canvas id="heat" width="1040" height="364" aria-label="Heatmap of weekly loads for every store"></canvas></div>
     <div class="heat-axis" id="heatAxis"></div>
   </section>
@@ -330,14 +330,15 @@ function barChart(svg,rows,o){
 function hbars(el,rows,o){const max=Math.max(...rows.map(r=>r.v))||1;el.innerHTML=rows.map(r=>`<div class="hb${r.v?'':' zero'}" title="${esc(r.title||'')}"><span>${esc(r.label)}</span><div class="b"><i style="width:${(r.v/max*100).toFixed(1)}%;background:${r.c||o.c}"></i></div><span class="v">${r.text}</span></div>`).join('')}
 
 // ---------- charts ----------
-function chicago(){lineChart($('#chiWeekly'),[{name:'Outbound',v:wkTotals(STORES),c:'#338ced'}],{ref:CAPW,refLabel:'Capacity '+num(CAPW)+'/wk'})}
+const REGS=()=>REGION==='All'?['Midwest','West Coast','East Coast']:[REGION];
+function chicago(){lineChart($('#chiWeekly'),REGION==='All'?[{name:'Outbound',v:wkTotals(STORES),c:'#338ced'}]:[{name:'All stores',v:wkTotals(STORES),c:'#6b717d'},{name:REGION,v:wkTotals(sel()),c:HEX[REGION]}],{ref:CAPW,refLabel:'Capacity '+num(CAPW)+'/wk'})}
 function bullets(){
-  $('#bullets').innerHTML=['Midwest','West Coast','East Coast'].map(r=>{const ss=STORES.filter(s=>s.region===r),p=sum(ss,s=>s.plan),a=sum(ss,s=>s.act),mx=Math.max(p,a)*1.12;
+  $('#bullets').innerHTML=REGS().map(r=>{const ss=STORES.filter(s=>s.region===r),p=sum(ss,s=>s.plan),a=sum(ss,s=>s.act),mx=Math.max(p,a)*1.12;
     return `<div class="bullet"><span class="n"><i class="sw" style="background:${COL[r]};margin-right:6px"></i>${r}</span><div class="bar" title="Plan ${num(p)}, actual ${num(a)}"><i style="width:${(a/mx*100).toFixed(1)}%;background:${COL[r]}"></i><u style="left:${(p/mx*100).toFixed(1)}%"></u></div><span class="v">${num(a)} / ${num(p)} <b style="color:${a<p*0.92?'#ff8197':'var(--text)'}">${a>=p?'+':''}${pct((a-p)/p)}</b></span></div>`}).join('')+`<p class="note" style="margin-top:12px">${STORES.filter(s=>s.open>='2025-01-01').length} stores opened since Jan 2025. Plans assume a full year of mature sales.</p>`;
 }
 function mini(){
-  $('#mini').innerHTML=['Midwest','West Coast','East Coast'].map((r,i)=>{const ss=STORES.filter(s=>s.region===r),v=wkTotals(ss),a=sum(v.slice(0,52),x=>x),b=sum(v.slice(52),x=>x);return `<div><div class="t"><span><i class="sw" style="background:${COL[r]};margin-right:6px"></i><b>${r}</b> · ${ss.length} stores</span><span>Year over year <b>${b>=a?'+':''}${pct((b-a)/a)}</b></span></div><svg id="mini${i}" viewBox="0 0 460 150"></svg></div>`}).join('');
-  ['Midwest','West Coast','East Coast'].forEach((r,i)=>lineChart($('#mini'+i),[{name:r,v:wkTotals(STORES.filter(s=>s.region===r)),c:HEX[r]}],{fmt:v=>num(v)}));
+  $('#mini').style.gridTemplateColumns=REGION==='All'?'':'1fr';$('#mini').innerHTML=REGS().map((r,i)=>{const ss=STORES.filter(s=>s.region===r),v=wkTotals(ss),a=sum(v.slice(0,52),x=>x),b=sum(v.slice(52),x=>x);return `<div><div class="t"><span><i class="sw" style="background:${COL[r]};margin-right:6px"></i><b>${r}</b> · ${ss.length} stores</span><span>Year over year <b>${b>=a?'+':''}${pct((b-a)/a)}</b></span></div><svg id="mini${i}" viewBox="0 0 ${REGION==='All'?460:1420} 150"></svg></div>`}).join('');
+  REGS().forEach((r,i)=>lineChart($('#mini'+i),[{name:r,v:wkTotals(STORES.filter(s=>s.region===r)),c:HEX[r]}],{fmt:v=>num(v)}));
 }
 function dist(){const ss=sel(),B=[];for(let m=0;m<2400;m+=200)B.push({lo:m,hi:m+200,label:m>=1000?(m/1000).toFixed(1)+'k':String(m)});
   B.forEach(b=>{b.parts=['Midwest','West Coast','East Coast'].map(r=>({r,v:sum(ss.filter(s=>s.region===r&&s.mi>=b.lo&&s.mi<b.hi),s=>s.plan),c:HEX[r]}))});
@@ -348,11 +349,11 @@ function opens(){const ys=[];for(let y=1994;y<=2026;y++)ys.push(y);const ss=sel(
   const rows=ys.map(y=>({label:String(y),y,parts:['Midwest','West Coast','East Coast'].map(r=>({r,v:ss.filter(s=>s.region===r&&+s.open.slice(0,4)===y).length,c:HEX[r]}))}));
   barChart($('#opens'),rows,{stack:1,every:8,l:28,tip:r=>`<b>${r.y}</b><br>`+(r.parts.filter(p=>p.v).map(p=>`<span style="color:${p.c}">●</span> ${p.r}: ${p.v} store${p.v>1?'s':''}`).join('<br>')||'No openings')});
 }
-function spend(){const rows=['Midwest','West Coast','East Coast'].map(r=>{const ss=STORES.filter(s=>s.region===r),c=cost(ss,RATE),p=sum(ss,s=>s.plan);return {label:r,r,v:c.out+c.inb,out:c.out,inb:c.inb,p,c:HEX[r]}});
+function spend(){const rows=REGS().map(r=>{const ss=STORES.filter(s=>s.region===r),c=cost(ss,RATE),p=sum(ss,s=>s.plan);return {label:r,r,v:c.out+c.inb,out:c.out,inb:c.inb,p,c:HEX[r]}});
   barChart($('#spend'),rows,{l:44,fmt:v=>'$'+(v/1e6).toFixed(0)+'M',tip:r=>`<b>${r.r}</b><br>Store deliveries ${money(r.out)}<br>Inbound share ${money(r.inb)}<br><span class="k">${money((r.out+r.inb)/r.p)} per load</span>`});
 }
 function states(){
-  const st={};STORES.forEach(s=>{(st[s.st]=st[s.st]||{st:s.st,plan:0,n:0,v:0,vn:0,r:s.region});st[s.st].plan+=s.plan;st[s.st].n++});
+  const st={};sel().forEach(s=>{(st[s.st]=st[s.st]||{st:s.st,plan:0,n:0,v:0,vn:0,r:s.region});st[s.st].plan+=s.plan;st[s.st].n++});
   VEN.forEach(v=>{(st[v.st]=st[v.st]||{st:v.st,plan:0,n:0,v:0,vn:0});st[v.st].v+=v.loads;st[v.st].vn++});
   const all=Object.values(st);
   hbars($('#storeStates'),all.filter(x=>x.plan).sort((a,b)=>b.plan-a.plan).map(x=>({label:x.st,v:x.plan,text:num(x.plan),c:COL[x.r],title:`${x.n} stores`})),{});
@@ -380,10 +381,10 @@ function scatter(){const svg=$('#scatter'),W=620,H=220,m={l:36,r:10,t:10,b:24};c
   g+=VEN.map((v,i)=>`<circle data-tip="${i}" cx="${X(Math.max(1,v.loads+(((i*7919)%100)/100-0.5)*0.8)).toFixed(1)}" cy="${Y(v.ontime).toFixed(1)}" r="${v.loads>100?4:2.6}" fill="${v.type==='Import'?'#9887ef':'#00a888'}" fill-opacity=".55" stroke="#14161d" stroke-width=".6"/>`).join('');svg.innerHTML=g;
   svg.onmousemove=e=>{const t=e.target.closest('[data-tip]');if(t){const v=VEN[+t.dataset.tip];showTip(e,`<b>${esc(v.name)}</b><br>${v.cat} · ${v.type}${v.type==='Import'?' from '+v.origin:''}<br><span class="k">Ships from</span> ${esc(v.city)}, ${v.st}<br>${num(v.loads)} loads/yr · ${v.ontime}% on time · ${v.lead}-day lead time`)}else hideTip()};svg.onmouseleave=hideTip;}
 function heat(){
-  const cv=$('#heat'),ctx=cv.getContext('2d'),ss=STORES,cw=10,rh=2;cv.width=104*cw;cv.height=ss.length*rh;
+  const cv=$('#heat'),ctx=cv.getContext('2d'),ss=sel(),cw=10,rh=2;cv.width=104*cw;cv.height=ss.length*rh;cv.style.height=Math.max(140,Math.round(ss.length*2.53))+'px';
   const lerp=(a,b,t)=>a+(b-a)*t,c0=[20,34,58],c1=[51,140,237],c2=[207,229,255];
   ss.forEach((s,r)=>{const avg=s.plan/52;s.wk.forEach((v,w)=>{let t=v?Math.max(0,Math.min(1,(v/avg-0.55)/1.0)):0;let c;if(!v)c=[11,12,16];else if(t<.6){const u=t/.6;c=c0.map((x,k)=>lerp(x,c1[k],u))}else{const u=(t-.6)/.4;c=c1.map((x,k)=>lerp(x,c2[k],u))}ctx.fillStyle=`rgb(${c.map(Math.round).join(',')})`;ctx.fillRect(w*cw,r*rh,cw,rh)})});
-  const b1=STORES.findIndex(s=>s.region!=='Midwest'),b2=STORES.findIndex(s=>s.region==='East Coast');ctx.fillStyle='#ff2d55';[b1,b2].forEach(r=>ctx.fillRect(0,r*rh-1,cv.width,1));
+  if(REGION==='All'){const b1=STORES.findIndex(s=>s.region!=='Midwest'),b2=STORES.findIndex(s=>s.region==='East Coast');ctx.fillStyle='#ff2d55';[b1,b2].forEach(r=>ctx.fillRect(0,r*rh-1,cv.width,1))}
   $('#heatAxis').innerHTML=[0,26,52,78,103].map(i=>`<span>${fmtD(wkDate(i))}</span>`).join('');
   cv.onmousemove=e=>{const r=cv.getBoundingClientRect(),w=Math.floor((e.clientX-r.left)/r.width*104),row=Math.floor((e.clientY-r.top)/r.height*ss.length),s=ss[row];if(!s||w<0||w>103)return hideTip();const v=s.wk[w];showTip(e,`<b>${esc(s.name)}</b> · ${s.region}<br>Week of ${fmtD(wkDate(w))}<br>${v?`${v.toFixed(1)} loads <span class="k">(${pct(v/(s.plan/52))} of its average week)</span>`:'<span class="k">Not open yet</span>'}`)};cv.onmouseleave=hideTip;
 }
@@ -406,11 +407,11 @@ $('#qStores').addEventListener('input',e=>{ts.q=e.target.value;ts.render()});
 $('#qSup').addEventListener('input',e=>{vs.q=e.target.value;vs.limit=200;vs.render()});
 
 // ---------- wiring ----------
-function renderFiltered(){kpis();map();dist();opens();ts.render()}
+function renderFiltered(){kpis();map();dist();opens();chicago();bullets();mini();spend();states();heat();ts.render()}
 $$('#regionSeg button').forEach(b=>b.addEventListener('click',()=>{REGION=b.dataset.r;$$('#regionSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderFiltered()}));
 $$('#rateSeg button').forEach(b=>b.addEventListener('click',()=>{RATE=+b.dataset.v;$$('#rateSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));kpis();spend()}));
 $$('#layers input').forEach(i=>i.addEventListener('change',map));
-renderFiltered();chicago();bullets();mini();spend();states();pareto();lead();scatter();heat();vs.render();
+renderFiltered();pareto();lead();scatter();vs.render();
 // Embedded in the lab: tell the parent page how tall we are
 if(document.documentElement.classList.contains('embed')&&window.parent!==window){const wrap=document.querySelector('.wrap'),post=()=>window.parent.postMessage({mmdTowerH:wrap.getBoundingClientRect().bottom+window.scrollY},location.origin);new ResizeObserver(post).observe(wrap);window.addEventListener('load',post);post()}
 })();

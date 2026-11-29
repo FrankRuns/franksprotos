@@ -222,7 +222,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .goal-list li{display:flex;gap:.6em;align-items:baseline;font-size:clamp(28px,3vw,76.8px);font-weight:850;letter-spacing:-.04em;line-height:1.08}
 .goal-list b{color:var(--red);font-weight:900;font-size:.8em;flex-shrink:0}
 /* 5 · Timeline */
-.timeline{display:grid;grid-template-columns:1.4fr 4fr 4fr 4fr 1.4fr;gap:6px;margin:5vh 0 9vh}
+.timeline{display:grid;grid-template-columns:15fr 35fr 40fr 6fr 35fr 11fr;gap:6px;margin:5vh 0 9vh}
 .timeline .seg{position:relative;border-radius:16px;min-height:clamp(200px,34vh,380px);padding:clamp(18px,2vw,51.2px);display:flex;flex-direction:column;gap:8px}
 .timeline .s-in{background:repeating-linear-gradient(135deg,#ffffff0d 0 10px,#ffffff05 10px 20px)}
 .timeline .s-p{background:linear-gradient(160deg,#c8102e,#8c0b20)}
@@ -271,6 +271,22 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .eda-rev{border:1px solid #ffffff44;background:none;color:#fff;border-radius:10px;padding:.5em 1em;font:700 clamp(14px,1.05vw,26px) Inter,sans-serif;cursor:pointer;min-height:40px}
 .eda-rev:hover{border-color:#fff}
 .eda-rev[aria-expanded="true"]{opacity:.4}
+.ticker{align-items:flex-start!important}
+.ticker .st{display:flex;align-items:center;gap:.55em;font-size:clamp(18px,1.6vw,40px);font-weight:800;color:#fff;letter-spacing:-.01em}
+.ticker .st i{width:.6em;height:.6em;border-radius:50%;background:#ff2d55;box-shadow:0 0 0 0 #ff2d5599;animation:alarm 1.6s ease-out infinite}
+.ticker .st+.st i{animation-delay:.8s}
+@keyframes alarm{0%{box-shadow:0 0 0 0 #ff2d5599}100%{box-shadow:0 0 0 .7em #ff2d5500}}
+/* 7 · why this problem */
+.why{display:flex;flex-direction:column;gap:1.2vh;margin-top:1.6vh}
+.why div{display:grid;grid-template-columns:clamp(120px,11vw,280px) 1fr;gap:1vw;align-items:center;border-top:1px solid #0000001a;padding-top:1.2vh}
+.why b{white-space:nowrap;font-size:clamp(32px,3.2vw,82px);font-weight:900;letter-spacing:-.05em;color:var(--red);line-height:1}
+.why span{font-size:clamp(17px,1.45vw,37px);line-height:1.3;color:#33353c}
+.why span strong{color:var(--ink)}
+.why-h{font-size:clamp(14px,1.1vw,28px);font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red-ink);margin:3.5vh 0 0}
+.timeline .mins.sm{font-size:clamp(22px,2vw,52px);color:#c9cbd2;text-align:center}
+.timeline .s-in i{margin:auto auto 0}
+.timeline .brk{background:repeating-linear-gradient(135deg,#ffffff18 0 6px,#ffffff06 6px 12px);padding-left:0;padding-right:0}
+.timeline .brk i{margin:auto}
 </style>
 </head>
 <body>
@@ -280,7 +296,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 <section class="slide" aria-label="Title">
   <div class="hero-map" aria-hidden="true">
     <svg id="heroMap" viewBox="0 0 1200 720"></svg>
-    <div class="ticker"><span>This network spends</span><b id="perSec">$1.95</b><span>on freight every second.</span><span class="since">Since this slide went up: <b id="since">$0</b></span></div>
+    <div class="ticker"><span class="st"><i></i>Warehouse is over capacity.</span><span class="st"><i></i>Fulfillment is suffering.</span></div>
   </div>
   <div class="content"><div class="hero-copy">
     <div class="eyebrow">University of Hartford · December 1, 2026</div>
@@ -400,11 +416,12 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div class="eyebrow">How we'll run this</div>
     <h2>Three parts. <span class="red">Same rhythm.</span></h2>
     <div class="timeline" aria-label="Schedule from 5:00 to 7:20 PM">
-      <div class="seg s-in"><i>Intro</i><span class="time">5:00</span></div>
-      <div class="seg s-p"><span class="time">5:10</span><b>PART 1</b><h3>Clarity of the problem</h3><div class="mins">40<small>min</small></div></div>
+      <div class="seg s-in"><i>Intro</i><span class="time">5:00</span><div class="mins sm">15<small>min</small></div></div>
+      <div class="seg s-p"><span class="time">5:15</span><b>PART 1</b><h3>Clarity of the problem</h3><div class="mins">35<small>min</small></div></div>
       <div class="seg s-p"><span class="time">5:50</span><b>PART 2</b><h3>Data &amp; optimization</h3><div class="mins">40<small>min</small></div></div>
-      <div class="seg s-p"><span class="time">6:30</span><b>PART 3</b><h3>Storytelling</h3><div class="mins">40<small>min</small></div></div>
-      <div class="seg s-in"><i>Wrap</i><span class="time">7:10</span><span class="time end">7:20</span></div>
+      <div class="seg s-in brk"><i>Break</i></div>
+      <div class="seg s-p"><span class="time">6:35</span><b>PART 3</b><h3>Storytelling</h3><div class="mins">35<small>min</small></div></div>
+      <div class="seg s-in"><i>Wrap</i><span class="time">7:10</span><span class="time end">7:20</span><div class="mins sm">10<small>min</small></div></div>
     </div>
     <div class="rhythm"><span>Overview</span><i>→</i><span>Activity</span><i>→</i><span>Discussion</span><i>in every part</i></div>
   </div>
@@ -440,16 +457,17 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 
 <!-- 6 · PART 1 -->
 <section class="slide light" aria-label="Part 1: Clarity of the problem">
-  <div class="content split">
+  <div class="content split" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
     <div>
       <div class="eyebrow">Part 1 · Clarity of the problem</div>
       <h2>The problem we’re solving.</h2>
-      <p>A national retailer runs 182 stores from one Chicago DC. Its newest stores are on the coasts, up to 2,000 miles away, and Chicago is 93% full. That's a <b>facility location problem</b>.</p>
-      <div class="prompts">
-        <div><b>Trade-offs</b>Freight and service vs. $30 million of capital.</div>
-        <div><b>Think in reverse</b>Where do we have no stores, or no suppliers? Why?</div>
+      <p>A national retailer ships to 182 stores from one DC in Chicago. Should it open another distribution center, and if so, where? That's a <b>facility location problem</b>: pick the sites that serve demand at the lowest total cost.</p>
+      <div class="why-h">Why this is the right problem</div>
+      <div class="why">
+        <div><b>115%</b><span><strong>Chicago is out of room.</strong> Its busiest week ran 15% over capacity. Growth has nowhere to go.</span></div>
+        <div><b>3×</b><span><strong>The coasts are expensive to serve.</strong> A West Coast delivery costs nearly 3× a Midwest one.</span></div>
+        <div><b>20 yrs</b><span><strong>It’s a one-way door.</strong> A $30M building you live with for two decades, right or wrong.</span></div>
       </div>
-      <div class="activity"><b>Activity</b> Explore the dashboards and question the data with an AI copilot.</div>
     </div>
     <img class="map-img" src="assets/us-network-map.svg" alt="Map of one Chicago DC shipping to 182 stores, with candidate DC sites marked by question marks">
   </div>
@@ -608,13 +626,6 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
   g+=[[158.3,423.1],[639.6,344.1],[594.4,507.9],[857.2,467.9],[1029.2,253.8],[306.5,275.7]].map((p,i)=>`<g class="q"><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#0b0c10" stroke="#f0b632" stroke-width="2.5" style="animation-delay:${i*.4}s"/><text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="900" fill="#f0b632">?</text></g>`).join('');
   g+=`<circle class="dc-glow" cx="${CHI.xy[0]}" cy="${CHI.xy[1]}" r="26" fill="#ff2d55"/><circle cx="${CHI.xy[0]}" cy="${CHI.xy[1]}" r="12" fill="#ff2d55" stroke="#fff" stroke-width="3"/>`;
   svg.innerHTML=g;
-  // Freight cost per second at $3.05/mile, same model as the lab (outbound + inbound share)
-  const VT=D.suppliers.reduce((a,v)=>a+v[10],0),inb=D.suppliers.reduce((a,v)=>a+v[10]/VT*mi(CHI,{lat:v[8],lon:v[9]}),0)*3.05*1.3*.45;
-  const yr=st.reduce((a,s)=>a+s.plan*(s.mi*3.05+inb),0),ps=yr/(365*24*3600);
-  document.getElementById('perSec').textContent='$'+ps.toFixed(2);
-  const since=document.getElementById('since'),slide=svg.closest('.slide');let t0=performance.now();
-  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)t0=performance.now()}),{threshold:.6}).observe(slide);
-  const tick=()=>{since.textContent='$'+((performance.now()-t0)/1000*ps).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});requestAnimationFrame(tick)};tick();
 })();
 </script>
 <script>

@@ -749,7 +749,7 @@ function datasetText(){
   const states={};const g=k=>states[k]||(states[k]={st:k,n:0,plan:0,act:0,v:0,vl:0});
   STORES.forEach(s=>{const r=g(s.st);r.n++;r.plan+=s.tl;r.act+=s.act});VENDORS.forEach(v=>{const r=g(v.st);r.v++;r.vl+=v.loads});
   const stRows=Object.values(states).sort((a,b)=>(b.plan+b.vl)-(a.plan+a.vl)).map(r=>`${r.st},${r.n},${Math.round(r.plan)},${Math.round(r.act)},${r.v},${pct(r.vl/vt)}`).join('\n');
-  const reg=['Midwest','West Coast','East Coast'].map(r=>{const ss=STORES.filter(s=>s.region===r);return `${r}: ${ss.length} stores, plan ${num(sum(ss,s=>s.tl))} loads/yr, actual last 52 wks ${num(sum(ss,s=>s.act))}, avg growth ${(sum(ss,s=>s.growth)/ss.length).toFixed(1)}%/yr, avg ${num(sum(ss,s=>s.tl*miles(CHICAGO,s))/sum(ss,s=>s.tl))} road miles from Chicago`}).join('\n');
+  const reg=['Midwest','West Coast','East Coast'].map(r=>{const ss=STORES.filter(s=>s.region===r);return `${r}: ${ss.length} stores, plan ${num(sum(ss,s=>s.tl))} loads/yr, actual last 52 wks ${num(sum(ss,s=>s.act))}, loads year over year ${(()=>{const w=k=>sum(ss,s=>MD.weeklyByStore[s.id].slice(k,k+52).reduce((x,y)=>x+y,0));const p=w(0),c=w(52);return (c>=p?'+':'')+Math.round((c-p)/p*100)+'%'})()} (last 52 weeks vs the 52 before, includes new stores), plan vs actual ${Math.round((sum(ss,s=>s.act)-sum(ss,s=>s.tl))/sum(ss,s=>s.tl)*100)}%, avg ${num(sum(ss,s=>s.tl*miles(CHICAGO,s))/sum(ss,s=>s.tl))} road miles from Chicago`}).join('\n');
   const far=STORES.map(s=>[s,miles(CHICAGO,s)]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([s,d])=>`${s.name} ${num(d)} mi, ${s.tl} loads`).join('; ');
   const sup=['West ports','Southeast','Gulf','Northeast','Great Lakes'].map(r=>{const vs=VENDORS.filter(v=>v.region===r);return `${r}: ${vs.length} suppliers, ${pct(sum(vs,v=>v.loads)/vt)} of inbound`}).join('; ');
   const pts=SUPPLIERS.slice(0,10).map(p=>`${p.name} ${p.share.toFixed(1)}% (${p.n} suppliers)`).join('; ');
@@ -763,6 +763,7 @@ STORE VOLUME PLAN (next 12 months): ${num(T)} truckloads = ${pct(T/CHI_CAP)} of 
 ${reg}
 ${newS} stores opened since Jan 2025 (all coastal). Coastal plan assumes ${num(sum(STORES.filter(s=>s.coast),s=>s.tl))} loads; coastal actuals over the last 52 weeks were ${num(sum(STORES.filter(s=>s.coast),s=>s.act))}.
 CHICAGO WEEKLY: last 52 weeks peak ${num(Math.max(...wk.slice(52)))} loads in a week = ${pct(Math.max(...wk.slice(52))/cap)} of weekly capacity; ${over.length} weeks over capacity (Nov-Dec peak). Average week ${num(sum(wk.slice(52),v=>v)/52)}.
+FREIGHT COST TO SERVE TODAY (all from Chicago, $3.05/mi, store delivery + inbound share): ${(()=>{const inb=sum(SUPPLIERS,p=>p.share/SHARE_TOTAL*miles(p,CHICAGO))*3.05*LTL*INB;const c=r=>sum(STORES.filter(s=>s.region===r),s=>s.tl*(miles(CHICAGO,s)*3.05+inb));const tot=c('Midwest')+c('West Coast')+c('East Coast');return ['Midwest','West Coast','East Coast'].map(r=>{const l=sum(STORES.filter(s=>s.region===r),s=>s.tl);return `${r} ${money(c(r))}/yr = ${pct(c(r)/tot)} of freight for ${pct(l/T)} of loads, about $${num(c(r)/l)} per load`}).join('; ')+`. Total ${money(tot)}/yr.`})()}
 FARTHEST STORES FROM CHICAGO: ${far}.
 BY STATE (state,stores,plan_loads,actual_loads_52wk,suppliers,share_of_inbound):
 ${stRows}
