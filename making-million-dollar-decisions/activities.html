@@ -395,16 +395,17 @@ function drawMap(){
 }
 
 // ---------------- results ----------------
+function baselineToday(){const P=buildProblem(Object.assign({},S,{rate:3.05,horizon:0,wfRate:false,wfCap:false,wfDemand:false,pool:false}));const b=evalOpen(P,[0]);return b?b.total:0}
 function results(){
   const el=$('#results'),have=CUR&&CUR.key===curKey();
-  if(!have){el.innerHTML=`<h2>Results</h2><p class="note">Set the levers, then solve.</p><div class="empty">Start with the <b>$2.00 rule of thumb</b> and let the solver pick. Then try <b>$3.05</b>, today's real rate. Did the answer change?</div><div class="sect"><h3>What the solver minimizes</h3><div class="empty" style="font-size:13px">Store delivery freight + supplier freight into the DCs + each new DC's cost: <b>$30M to build</b> (about $3.06M a year over 20 years) plus <b>$2.5–4M a year to run</b>, depending on local labor and rent. Each new DC handles 4,800 loads a year. Chicago handles 18,400.</div></div>`;return}
+  if(!have){el.innerHTML=`<h2>Results</h2><p class="note">Set the levers, then solve.</p><div class="empty" style="margin-bottom:8px">Today’s network (Chicago only, $3.05/mi) costs <b>${money(baselineToday())}</b> a year. That’s the number from the control tower. Beat it.</div><div class="empty">Start with the <b>$2.00 rule of thumb</b> and let the solver pick. Then try <b>$3.05</b>, today's real rate. Did the answer change?</div><div class="sect"><h3>What the solver minimizes</h3><div class="empty" style="font-size:13px">Store delivery freight + supplier freight into the DCs + each new DC's cost: <b>$30M to build</b> (about $3.06M a year over 20 years) plus <b>$2.5–4M a year to run</b>, depending on local labor and rent. Each new DC handles 4,800 loads a year. Chicago handles 18,400.</div></div>`;return}
   const s=CUR.sum,base=CUR.base,run=CUR.run;
   const d=base?base.total-s.total:null;
   const parts=[['Store deliveries',s.outb,'#4d9bff'],['Supplier freight in',s.inb,'#9887ef'],['DC build (annualized)',s.capex,'#ff2d55'],['DC operating',s.opex,'#f0b632']];if(s.pool)parts.push(['Pool points',s.pool,'#b18cff']);
   const mx=Math.max(...parts.map(p=>p[1]));
   el.innerHTML=`<h2>Total annual cost</h2><p class="note">${run.method==='mip'?(run.optimal?'MIP · proven optimal':'MIP · best found'):'Heuristic'} · solved in ${fmtT(run.realMs)}${run.method==='mip'?` <span title="Classroom pacing">(you waited ${fmtT(run.waitMs)})</span>`:''}</p>
     <div class="big">${money(s.total)}</div>
-    ${base?`<div class="delta ${d>1?'good':d<-1?'bad':''}">${s.open.length===1?'Same as Chicago only':(d>=0?'Saves ':'Costs ')+money(Math.abs(d))+' a year vs. Chicago only'}</div>`:`<div class="delta bad">Chicago alone can’t handle this demand.</div>`}
+    ${base?`<div class="meta" style="margin-top:6px">Chicago only, same levers: ${money(base.total)}</div><div class="delta ${d>1?'good':d<-1?'bad':''}">${s.open.length===1?'Same as Chicago only':(d>=0?'Saves ':'Costs ')+money(Math.abs(d))+' a year vs. Chicago only'}</div>`:`<div class="delta bad">Chicago alone can’t handle this demand.</div>`}
     <div class="net">${s.names.map((n,k)=>`<span><i style="background:${DC_COLORS[k%5]}"></i>${esc(n)}</span>`).join('')}</div>
     <div class="rows">${parts.map(p=>`<div class="row"><span>${p[0]}</span><div class="b"><i style="width:${(p[1]/mx*100).toFixed(1)}%;background:${p[2]}"></i></div><span class="v">${money(p[1])}</span></div>`).join('')}</div>
     <div class="kv"><div><b>${num(s.avg)} mi</b><span>avg miles per load</span></div><div><b>${pct(s.near)}</b><span>of loads within 500 mi (next-day)</span></div><div><b>${num(s.min)} mi</b><span>closest store</span></div><div><b>${num(s.max)} mi</b><span>farthest store</span></div></div>
@@ -512,7 +513,7 @@ STORE VOLUME PLAN (next 12 months): ${num(T)} truckloads = ${pct(T/CHI_CAP)} of 
 ${reg}
 ${newS} stores opened since Jan 2025 (all coastal). Coastal plan assumes ${num(sum(STORES.filter(s=>s.coast),s=>s.tl))} loads; coastal actuals over the last 52 weeks were ${num(sum(STORES.filter(s=>s.coast),s=>s.act))}.
 CHICAGO WEEKLY: last 52 weeks peak ${num(Math.max(...wk.slice(52)))} loads in a week = ${pct(Math.max(...wk.slice(52))/cap)} of weekly capacity; ${over.length} weeks over capacity (Nov-Dec peak). Average week ${num(sum(wk.slice(52),v=>v)/52)}.
-FREIGHT COST TO SERVE TODAY (all from Chicago, $3.05/mi, store delivery + inbound share): ${(()=>{const inb=sum(SUPPLIERS,p=>p.share/SHARE_TOTAL*miles(p,CHICAGO))*3.05*LTL*INB;const c=r=>sum(STORES.filter(s=>s.region===r),s=>s.tl*(miles(CHICAGO,s)*3.05+inb));const tot=c('Midwest')+c('West Coast')+c('East Coast');return ['Midwest','West Coast','East Coast'].map(r=>{const l=sum(STORES.filter(s=>s.region===r),s=>s.tl);return `${r} ${money(c(r))}/yr = ${pct(c(r)/tot)} of freight for ${pct(l/T)} of loads, about $${num(c(r)/l)} per load`}).join('; ')+`. Total ${money(tot)}/yr.`})()}
+TODAY'S NETWORK COST = the Part 2 Chicago-only baseline (all from Chicago, $3.05/mi with lane factors, store delivery + supplier freight): ${(()=>{const inb=sum(SUPPLIERS,p=>p.share/SHARE_TOTAL*miles(p,CHICAGO))*3.05*LTL*INB;const c=r=>sum(STORES.filter(s=>s.region===r),s=>s.tl*(miles(CHICAGO,s)*3.05*LANE[s.region]+inb));const tot=c('Midwest')+c('West Coast')+c('East Coast');return ['Midwest','West Coast','East Coast'].map(r=>{const l=sum(STORES.filter(s=>s.region===r),s=>s.tl);return `${r} ${money(c(r))}/yr = ${pct(c(r)/tot)} of freight for ${pct(l/T)} of loads, about $${num(c(r)/l)} per load`}).join('; ')+`. Total ${money(tot)}/yr.`})()}
 FARTHEST STORES FROM CHICAGO: ${far}.
 BY STATE (state,stores,plan_loads,actual_loads_52wk,suppliers,share_of_inbound):
 ${stRows}
@@ -524,12 +525,12 @@ CATEGORIES by inbound loads: ${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map((
 COSTS: a new DC costs $30M upfront (about $3.06M/yr annualized) + $2.5–4M/yr to run depending on local labor and rent, and handles 4,800 truckloads/yr. Freight: $3.05 per truckload mile today (DAT spot, Nov 2026); $2.00 is the old rule of thumb.`;
 }
 
-const Q5=['How full is the Chicago DC, and how often does it overflow?','Which region is growing fastest, and is it hitting its plan?','Where do we buy, but never sell?','What share of freight dollars goes to serving the coasts?','Before spending $30M, which number would you most want to be sure of? Why?'];
+const Q5=['How full is the Chicago DC, and how often does it overflow?','Which region is growing fastest, and is it hitting its plan?','Where do we buy, but never sell?','What share of the network cost goes to serving the coasts?','Before spending $30M, which number would you most want to be sure of? Why?'];
 function part1Rules(){return `
 WHERE THE STUDENT IS: Part 1, exploring the "Network control tower" dashboard. This part is descriptive: what is true about the network today. Don't recommend where to build a DC yet; that's Part 2.
 THE CLASS IS ANSWERING FIVE QUESTIONS:
 ${Q5.map((q,i)=>`${i+1}. ${q}`).join('\n')}
-Where the answers live on the dashboard: Q1 = KPI tiles + "Chicago DC: weekly outbound vs. capacity". Q2 = "Weekly loads by region" + "Plan vs. actual, by region". Q3 = "Stores by state" next to "Suppliers by state" (or the map). Q4 = "Freight spend, today" (hover the bars). Q5 = judgment.
+Where the answers live on the dashboard: Q1 = KPI tiles + "Chicago DC: weekly outbound vs. capacity". Q2 = "Weekly loads by region" + "Plan vs. actual, by region". Q3 = "Stores by state" next to "Suppliers by state" (or the map). Q4 = "Network cost today" (hover the bars) + the red "number to beat" KPI tile. Q5 = judgment.
 COACHING RULE for these questions: the first time a student asks one directly, don't hand over the number. Name the exact panel where it lives and ask what they see, in two sentences max. If they reply with an attempt, ask again, or say "just tell me," give the exact answer with the number and one sentence on why it matters for a $30M decision. Never stall twice. For Q5 there's no single right answer: help them reason; the coastal plan is the shakiest number because coastal actuals run 21-30% below plan.
 For anything else (summaries, trade-offs, "what's missing", thinking in reverse), answer directly from the data.`}
 function stressTest(){

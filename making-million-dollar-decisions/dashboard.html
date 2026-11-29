@@ -44,6 +44,8 @@ h1 span{color:var(--dc)}
 .kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpi span{display:block;font-size:11.5px;color:var(--text-2);line-height:1.3;margin-top:2px}
 .kpi.hot b{color:#ff8197}
+.kpi.beat{border-color:#ff2d55;background:#ff2d5514}
+.kpi.beat span{color:#ffb3c0;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
 .p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px;min-width:0;position:relative}
 .p h2{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.005em}
@@ -169,7 +171,7 @@ html.embed body{overflow:hidden}
     <svg id="opens" viewBox="0 0 460 220"></svg>
   </section>
   <section class="p c4">
-    <h2>Freight spend, today</h2><p class="note">What it costs a year to serve each region from Chicago, at today’s freight rates.</p>
+    <h2>Network cost today: <span id="netCost"></span> a year</h2><p class="note">Store deliveries plus supplier freight into Chicago, at today’s rates ($3.05/mi). Part 2 starts from this number.</p>
     <svg id="spend" viewBox="0 0 460 220"></svg>
   </section>
 
@@ -234,7 +236,7 @@ const num=n=>Math.round(n).toLocaleString('en-US'),pct=n=>Math.round(n*100)+'%',
 const money=n=>n>=1e6?'$'+(n/1e6).toFixed(1)+'M':'$'+num(n);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
-const R=Math.PI/180,CHI={lat:41.8781,lon:-87.6298,xy:[770.3,265.2]};
+const R=Math.PI/180,CHI={lat:41.88,lon:-87.63,xy:[770.3,265.2]};
 const miles=(a,b)=>{const dl=(a.lat-b.lat)*R,dn=(a.lon-b.lon)*R;const q=Math.sin(dl/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin(dn/2)**2;return 3959*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))*1.17};
 const COL={Midwest:'var(--mid)','West Coast':'var(--west)','East Coast':'var(--east)'};
 const HEX={Midwest:'#338ced','West Coast':'#e76624','East Coast':'#00a888'};
@@ -257,8 +259,10 @@ function bindTips(root,fn){root.addEventListener('mousemove',e=>{const t=e.targe
 
 // ---------- KPIs ----------
 function cost(stores,rate){
-  // Chicago-only cost to serve: outbound road miles x rate; inbound at 0.45 loads per outbound load, LTL x1.3
-  const out=sum(stores,s=>s.plan*s.mi*rate);
+  // Today's network cost (same model as the Part 2 optimizer's Chicago-only baseline):
+  // store deliveries = road miles x rate x lane factor; supplier freight = 0.45 inbound loads per store load at an LTL premium (1.3x)
+  const LANE={Midwest:1,'West Coast':1.10,'East Coast':1.12};
+  const out=sum(stores,s=>s.plan*s.mi*rate*LANE[s.region]);
   const inbPerTL=sum(VEN,v=>v.loads/VT*v.mi)*rate*1.3*0.45;
   return {out,inb:sum(stores,s=>s.plan)*inbPerTL};
 }
@@ -266,8 +270,8 @@ function wkTotals(stores){return Array.from({length:104},(_,w)=>sum(stores,s=>s.
 function kpis(){
   const ss=sel(),plan=sum(ss,s=>s.plan),act=sum(ss,s=>s.act),all=wkTotals(STORES),last=all.slice(52),peak=Math.max(...last),over=last.filter(v=>v>CAPW).length;
   const c=cost(ss,RATE),imp=VEN.filter(v=>v.type==='Import'),avgMi=sum(ss,s=>s.plan*s.mi)/plan,far=Math.max(...ss.map(s=>s.mi));
-  const k=[[ss.length,'stores'+(REGION==='All'?'':' · '+REGION)],[num(plan),'planned store loads, next 12 mo'],[num(act),'actual loads, last 52 wks'],[pct(sum(STORES,s=>s.plan)/CAP),'of Chicago capacity, planned',sum(STORES,s=>s.plan)/CAP>.9],[pct(peak/CAPW),'Chicago peak week vs. capacity',1],[over,'weeks over capacity, last year',1],[num(avgMi)+' mi','avg road miles per load'],[num(far)+' mi','farthest store'],[money(c.out+c.inb),'freight bill a year'],[num(VEN.length),'suppliers, '+PTS.length+' ship-from points'],[pct(sum(imp,v=>v.loads)/VT),'of inbound loads are imports'],[Math.round(sum(imp,v=>v.lead)/imp.length)+' days','avg import lead time']];
-  $('#kpis').innerHTML=k.map(x=>`<div class="kpi${x[2]?' hot':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  const k=[[ss.length,'stores'+(REGION==='All'?'':' · '+REGION)],[num(plan),'planned store loads, next 12 mo'],[num(act),'actual loads, last 52 wks'],[pct(sum(STORES,s=>s.plan)/CAP),'of Chicago capacity, planned',sum(STORES,s=>s.plan)/CAP>.9],[pct(peak/CAPW),'Chicago peak week vs. capacity',1],[over,'weeks over capacity, last year',1],[num(avgMi)+' mi','avg road miles per load'],[num(far)+' mi','farthest store'],[money(c.out+c.inb),REGION==='All'?'network cost a year. The number to beat.':'a year to serve '+REGION,'beat'],[num(VEN.length),'suppliers, '+PTS.length+' ship-from points'],[pct(sum(imp,v=>v.loads)/VT),'of inbound loads are imports'],[Math.round(sum(imp,v=>v.lead)/imp.length)+' days','avg import lead time']];
+  $('#kpis').innerHTML=k.map(x=>`<div class="kpi${x[2]==='beat'?' beat':x[2]?' hot':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
   $('#asof').textContent='Data through week of '+fmtD(wkDate(103));
 }
 
@@ -344,8 +348,8 @@ function opens(){const ys=[];for(let y=1994;y<=2026;y++)ys.push(y);const ss=sel(
   const rows=ys.map(y=>({label:String(y),y,parts:['Midwest','West Coast','East Coast'].map(r=>({r,v:ss.filter(s=>s.region===r&&+s.open.slice(0,4)===y).length,c:HEX[r]}))}));
   barChart($('#opens'),rows,{stack:1,every:8,l:28,tip:r=>`<b>${r.y}</b><br>`+(r.parts.filter(p=>p.v).map(p=>`<span style="color:${p.c}">●</span> ${p.r}: ${p.v} store${p.v>1?'s':''}`).join('<br>')||'No openings')});
 }
-function spend(){const rows=REGS().map(r=>{const ss=STORES.filter(s=>s.region===r),c=cost(ss,RATE),p=sum(ss,s=>s.plan);return {label:r,r,v:c.out+c.inb,out:c.out,inb:c.inb,p,c:HEX[r]}});
-  barChart($('#spend'),rows,{l:44,fmt:v=>'$'+(v/1e6).toFixed(0)+'M',tip:r=>`<b>${r.r}</b><br>Store deliveries ${money(r.out)}<br>Inbound share ${money(r.inb)}<br><span class="k">${money((r.out+r.inb)/r.p)} per load</span>`});
+function spend(){const all=cost(STORES,RATE);$('#netCost').textContent='$'+((all.out+all.inb)/1e6).toFixed(2)+'M';const rows=REGS().map(r=>{const ss=STORES.filter(s=>s.region===r),c=cost(ss,RATE),p=sum(ss,s=>s.plan);return {label:r,r,v:c.out+c.inb,out:c.out,inb:c.inb,p,c:HEX[r]}});
+  barChart($('#spend'),rows,{l:44,fmt:v=>'$'+(v/1e6).toFixed(0)+'M',tip:r=>`<b>${r.r}</b><br>Store deliveries ${money(r.out)}<br>Supplier freight ${money(r.inb)}<br><span class="k">${money((r.out+r.inb)/r.p)} per load</span>`});
 }
 function states(){
   const st={};sel().forEach(s=>{(st[s.st]=st[s.st]||{st:s.st,plan:0,n:0,v:0,vn:0,r:s.region});st[s.st].plan+=s.plan;st[s.st].n++});
