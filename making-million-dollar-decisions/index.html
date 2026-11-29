@@ -236,6 +236,30 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .timeline .mins{margin-top:auto;font-size:clamp(48px,5vw,128px);font-weight:900;letter-spacing:-.05em;line-height:1}
 .timeline .mins small{font-size:.35em;letter-spacing:0;margin-left:.2em;opacity:.8}
 @media(max-width:800px){.goal-wrap{grid-template-columns:1fr}.timeline{grid-template-columns:1fr}.timeline .s-in{display:none}.timeline .time{position:static}}
+/* 1 · Title: live network */
+.hero-map{position:absolute;right:-1vw;top:50%;width:64vw;transform:translateY(-50%);z-index:1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22%);mask-image:linear-gradient(90deg,transparent 0,#000 22%)}
+.hero-map svg{display:block;width:100%;height:auto}
+.hero-map .land{filter:invert(1) brightness(.2) contrast(1.15) saturate(0)}
+.hero-map .flow{fill:none;stroke:#c8102e;stroke-opacity:.42;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-map .q circle{animation:qpulse 2.4s ease-in-out infinite}
+@keyframes qpulse{0%,100%{stroke-opacity:1;r:13px}50%{stroke-opacity:.45;r:17px}}
+.hero-map .dc-glow{animation:glow 2.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes glow{0%,100%{opacity:.25;transform:scale(1)}50%{opacity:.55;transform:scale(1.5)}}
+.ticker{position:absolute;right:4vw;bottom:2%;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:clamp(14px,1.15vw,28px);color:#c9cbd2}
+.ticker b{font-size:clamp(40px,3.8vw,96px);font-weight:900;letter-spacing:-.04em;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.ticker .since{margin-top:6px;color:#ff8498;font-weight:700}
+.ticker .since b{font-size:1.25em;color:#ff8498;letter-spacing:-.02em}
+.hero-copy{position:relative;z-index:3}
+@media (prefers-reduced-motion:reduce){.hero-map .flow{animation:none;stroke-dashoffset:0}.hero-map .q circle,.hero-map .dc-glow{animation:none}}
+@media(max-width:800px){.hero-map{opacity:.35;width:120vw;right:-30vw}.ticker{display:none}}
+/* 6 · three thinkers */
+.thinkers{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.thinker blockquote{font-size:clamp(18px,1.7vw,44px)}
+.thinker blockquote.big{font-size:clamp(26px,2.7vw,70px)}
+.thinker.warn{background:#c8102e26;border-color:#c8102e88}
+.thinker.warn .memo{background:#fff}.thinker.warn .memo svg{stroke:#c8102e}
+@media(max-width:800px){.thinkers{grid-template-columns:1fr!important}}
 </style>
 </head>
 <body>
@@ -243,7 +267,10 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 
 <!-- 1 · TITLE -->
 <section class="slide" aria-label="Title">
-  <svg aria-hidden="true" class="hero-bg" viewBox="0 0 650 650"><defs><radialGradient id="glow"><stop stop-color="#c8102e" stop-opacity=".25"/><stop offset="1" stop-color="#c8102e" stop-opacity="0"/></radialGradient></defs><circle cx="330" cy="330" fill="url(#glow)" r="300"/><g fill="none" stroke="#8c8f9d" stroke-opacity=".35" stroke-width="2"><path d="M90 130L235 225 400 90 555 185 480 370 580 500 325 550 140 450 90 130M235 225L325 550M235 225L480 370M400 90L480 370M140 450L480 370M555 185L325 550"/></g><g fill="#d6d8e0"><circle cx="90" cy="130" r="8"/><circle cx="400" cy="90" r="9"/><circle cx="555" cy="185" r="8"/><circle cx="580" cy="500" r="9"/><circle cx="140" cy="450" r="8"/></g><g fill="#c8102e" stroke="#ff8498" stroke-width="3"><circle cx="235" cy="225" r="19"/><circle cx="480" cy="370" r="23"/><circle cx="325" cy="550" r="16"/></g></svg>
+  <div class="hero-map" aria-hidden="true">
+    <svg id="heroMap" viewBox="0 0 1200 720"></svg>
+    <div class="ticker"><span>This network spends</span><b id="perSec">$1.95</b><span>on freight every second.</span><span class="since">Since this slide went up: <b id="since">$0</b></span></div>
+  </div>
   <div class="content"><div class="hero-copy">
     <div class="eyebrow">University of Hartford · December 1, 2026</div>
     <h1>Making <span class="red">Million-Dollar Decisions.</span></h1>
@@ -298,7 +325,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div class="poll"><h3>Where are you from?</h3><div class="poll-btns"><button type="button" data-k="local">Local <span>0</span></button><button type="button" data-k="far">Far away <span>0</span></button></div></div>
       <div class="poll"><h3>Big decisions: you trust your…</h3><div class="poll-btns"><button type="button" data-k="gut">Gut <span>0</span></button><button type="button" data-k="data">Data <span>0</span></button></div></div>
       <div class="poll"><h3>Right now, are you…</h3><div class="poll-btns"><button type="button" data-k="amb">Ambitious <span>0</span></button><button type="button" data-k="coast">Coasting <span>0</span></button></div></div>
-      <div class="poll"><h3>Your dreams are…</h3><div class="poll-btns"><button type="button" data-k="big">Big <span>0</span></button><button type="button" data-k="small">Small <span>0</span></button></div></div>
+      <div class="poll"><h3>$1M guaranteed, or a coin flip for $5M?</h3><div class="poll-btns"><button type="button" data-k="sure">Take the $1M <span>0</span></button><button type="button" data-k="flip">Flip for $5M <span>0</span></button></div></div>
     </div>
     <button class="reset" type="button" id="pollReset">Reset counts</button>
   </div>
@@ -389,6 +416,11 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
         <img src="assets/bezos.jpg" alt="Jeff Bezos">
         <blockquote>“…the narrative structure of a good memo forces better thought and better understanding of what's more important than what, and how things are related.”</blockquote>
         <figcaption><b>Jeff Bezos</b><span>Email to Amazon leaders, 2004. Why Amazon writes memos instead of slides.</span></figcaption>
+      </figure>
+      <figure class="thinker warn">
+        <div class="memo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.6"/></svg></div>
+        <blockquote>“That’s cute, but don’t tell anyone about it.”</blockquote>
+        <figcaption><b>Kodak, 1975</b><span>Management on the first digital camera, built by its own engineer, Steve Sasson. Kodak kept solving “protect film” instead of “how will people capture memories?” Bankrupt in 2012.</span></figcaption>
       </figure>
     </div>
   </div>
@@ -527,6 +559,37 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 </main>
 <nav class="nav" aria-label="Slide navigation"><button type="button" id="prevBtn" aria-label="Previous slide">↑</button><button type="button" id="nextBtn" aria-label="Next slide">↓</button></nav>
 
+<script src="data/network.js"></script>
+<script>
+// Title slide: the real network from the lab's dataset, drawing itself, with trucks moving and a freight-cost ticker.
+(function(){
+  const D=window.MMD_DATA,svg=document.getElementById('heroMap');if(!D||!svg)return;
+  const R=Math.PI/180,CHI={lat:41.8781,lon:-87.6298,xy:[770.3,265.2]};
+  const mi=(a,b)=>{const dl=(a.lat-b.lat)*R,dn=(a.lon-b.lon)*R;const q=Math.sin(dl/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin(dn/2)**2;return 3959*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))*1.17};
+  const arc=(a,b,k)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return `M${a[0]} ${a[1]}Q${(mx-dy*k).toFixed(1)} ${(my+dx*k).toFixed(1)} ${b[0]} ${b[1]}`};
+  const st=D.stores.map(s=>({lat:s[5],lon:s[6],plan:s[7],region:s[3],xy:s[11]}));st.forEach(s=>s.mi=mi(CHI,s));
+  const COL={Midwest:'#4d9bff','West Coast':'#ff8a4c','East Coast':'#21c7a1'};
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let g='<image class="land" href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>';
+  const pts={};D.suppliers.forEach(v=>{const k=v[13].join();pts[k]=(pts[k]||0)+v[10]});
+  g+=Object.entries(pts).map(([k,l])=>{const [x,y]=k.split(',').map(Number),z=2+Math.sqrt(l)*.4;return `<rect x="${x-z/2}" y="${y-z/2}" width="${z}" height="${z}" fill="#9887ef" fill-opacity=".55"/>`}).join('');
+  const order=[...st].sort((a,b)=>a.mi-b.mi);
+  g+=order.map((s,i)=>s.mi<12?'':`<path class="flow" d="${arc(CHI.xy,s.xy,.15)}" style="--len:${Math.round(s.mi*.42+40)};animation-delay:${(0.2+i*0.012).toFixed(2)}s;stroke-width:${(0.4+s.plan/280).toFixed(2)}"/>`).join('');
+  if(!still){const big=[...st].filter(s=>s.mi>60).sort((a,b)=>b.plan*Math.sqrt(b.mi)-a.plan*Math.sqrt(a.mi)).slice(0,70);
+    g+=big.map((s,i)=>{const dur=(1.6+s.mi/520).toFixed(1);return `<circle r="2.6" fill="#fff" opacity=".9"><animateMotion dur="${dur}s" begin="${(2.2+(i*0.37)%dur).toFixed(2)}s" repeatCount="indefinite" path="${arc(CHI.xy,s.xy,.15)}"/></circle>`}).join('')}
+  g+=st.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${(2+Math.sqrt(s.plan)*.33).toFixed(1)}" fill="${COL[s.region]}" stroke="#0b0c10" stroke-width="1"/>`).join('');
+  g+=[[158.3,423.1],[639.6,344.1],[594.4,507.9],[857.2,467.9],[1029.2,253.8],[306.5,275.7]].map((p,i)=>`<g class="q"><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#0b0c10" stroke="#f0b632" stroke-width="2.5" style="animation-delay:${i*.4}s"/><text x="${p[0]}" y="${p[1]+6}" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="900" fill="#f0b632">?</text></g>`).join('');
+  g+=`<circle class="dc-glow" cx="${CHI.xy[0]}" cy="${CHI.xy[1]}" r="26" fill="#ff2d55"/><circle cx="${CHI.xy[0]}" cy="${CHI.xy[1]}" r="12" fill="#ff2d55" stroke="#fff" stroke-width="3"/>`;
+  svg.innerHTML=g;
+  // Freight cost per second at $3.05/mile, same model as the lab (outbound + inbound share)
+  const VT=D.suppliers.reduce((a,v)=>a+v[10],0),inb=D.suppliers.reduce((a,v)=>a+v[10]/VT*mi(CHI,{lat:v[8],lon:v[9]}),0)*3.05*1.3*.45;
+  const yr=st.reduce((a,s)=>a+s.plan*(s.mi*3.05+inb),0),ps=yr/(365*24*3600);
+  document.getElementById('perSec').textContent='$'+ps.toFixed(2);
+  const since=document.getElementById('since'),slide=svg.closest('.slide');let t0=performance.now();
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)t0=performance.now()}),{threshold:.6}).observe(slide);
+  const tick=()=>{since.textContent='$'+((performance.now()-t0)/1000*ps).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});requestAnimationFrame(tick)};tick();
+})();
+</script>
 <script>
 (function(){
 'use strict';
