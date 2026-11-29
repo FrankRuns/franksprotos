@@ -54,7 +54,8 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .pol-fam,.pol-front{background:#fbfaf6;padding:4% 4% 0;box-shadow:0 22px 50px #000a,0 2px 0 #fff inset;display:flex;flex-direction:column}
 .pol img{display:block;width:100%;object-fit:cover;background:#fff}
 .cap{display:block;font-family:Caveat,cursive;font-weight:700;color:#1c1d22;text-align:center;font-size:clamp(21.2px,2.4vw,61.4px);line-height:1.1;padding:6% 2% 7%}
-.pol-fam{--r:-2.5deg;left:33%;top:1%;width:40%;cursor:default;z-index:2}
+.pol-fam{--r:-2deg;left:31.5%;top:0;width:45%;cursor:default;z-index:2;padding:1.5% 1.5% 0!important}
+.pol-fam .cap{padding:2% 2% 2.6%;font-size:clamp(18px,1.9vw,48px)}
 .pol-fam img{aspect-ratio:4/3}
 .pol-in{position:relative;display:block;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,1.4,.4,1)}
 .pol[aria-pressed="true"] .pol-in{transform:rotateY(180deg)}
@@ -64,11 +65,11 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .pol-back b{position:absolute;top:8%;left:10%;font-size:clamp(17.5px,1.6vw,41px);font-weight:900;opacity:.85}
 .pol-back i{font-style:normal;font-weight:900;font-size:clamp(60px,7.5vw,192px);line-height:1}
 .pol-back small{font-family:Caveat,cursive;font-size:clamp(20px,2vw,51.2px);font-weight:700}
-.p-bets{--r:-7deg;left:2%;top:52%;width:13%}.p-bets img{aspect-ratio:3/4.3;object-fit:contain}
-.p-r{--r:8deg;left:76%;top:3%;width:13%}.p-r img{aspect-ratio:1/1;object-fit:contain;padding:10%}
-.p-aa{--r:3.5deg;left:17%;top:67%;width:24%}.p-aa img{aspect-ratio:2/1;object-position:top}
-.p-asics{--r:-5deg;left:73%;top:39%;width:25%}.p-asics img{aspect-ratio:1.62/1;object-fit:contain;background:#f2f2f2}
-.p-ship{--r:4deg;left:49%;top:66%;width:22%}.p-ship img{aspect-ratio:3/2}
+.p-bets{--r:-7deg;left:1%;top:50%;width:12.5%}.p-bets img{aspect-ratio:3/4.3;object-fit:contain}
+.p-r{--r:8deg;left:79.5%;top:2%;width:12%}.p-r img{aspect-ratio:1/1;object-fit:contain;padding:10%}
+.p-aa{--r:3.5deg;left:15%;top:71%;width:23%}.p-aa img{aspect-ratio:2/1;object-position:top}
+.p-asics{--r:-5deg;left:78.5%;top:38%;width:21%}.p-asics img{aspect-ratio:1.62/1;object-fit:contain;background:#f2f2f2}
+.p-ship{--r:4deg;left:49%;top:71%;width:20%}.p-ship img{aspect-ratio:3/2}
 @media(max-width:800px){
   .stage{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .stage-head,.pol{position:relative;left:auto;top:auto;width:auto}
@@ -287,6 +288,59 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .timeline .s-in i{margin:auto auto 0}
 .timeline .brk{background:repeating-linear-gradient(135deg,#ffffff18 0 6px,#ffffff06 6px 12px);padding-left:0;padding-right:0}
 .timeline .brk i{margin:auto}
+.next-q{margin-top:3.2vh;background:var(--ink);color:#fff;border-radius:16px;padding:2vh 1.6vw;display:flex;flex-direction:column;gap:.3vh}
+.next-q b{font-size:clamp(26px,2.5vw,64px);font-weight:900;letter-spacing:-.035em;line-height:1.05}
+.next-q span{font-size:clamp(16px,1.3vw,34px);color:#ff8498;font-weight:700}
+/* Part 2 guess */
+.guess{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:2.5vw;align-items:center}
+.guess-map svg{display:block;width:100%;height:auto;cursor:crosshair;border-radius:18px;background:#14161d}
+.guess-map .land{filter:invert(1) brightness(.22) contrast(1.15) saturate(0)}
+.guess-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:3vh}
+.reveal.ghost{opacity:.7}
+.guess .answer{margin-top:2vh}
+@keyframes drop{0%{transform:translateY(-40px);opacity:0}100%{transform:none;opacity:1}}
+.pin{animation:drop .35s cubic-bezier(.3,1.4,.5,1)}
+.cog{animation:drop .5s cubic-bezier(.3,1.4,.5,1)}
+/* Part 2 approach */
+.cog-row{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,2fr);gap:1.6vw;align-items:stretch;margin-top:3.5vh}
+.cog-simple{background:#fff;border:1px solid var(--line);border-radius:16px;padding:2vh 1.4vw;display:flex;flex-direction:column;gap:.6vh}
+.cog-simple b{font-size:clamp(22px,2vw,52px);font-weight:900;letter-spacing:-.03em}
+.cog-simple span{font-size:clamp(15px,1.2vw,31px);color:var(--muted);line-height:1.35}
+.cog-arrow{align-self:center;font-size:clamp(30px,3vw,76px);font-weight:900;color:var(--red)}
+.cog-cons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cog-cons div{background:var(--ink);color:#d6d8e0;border-radius:16px;padding:2vh 1.1vw;font-size:clamp(15px,1.25vw,32px);line-height:1.25}
+.cog-cons b{display:block;color:#fff;font-size:clamp(19px,1.7vw,44px);letter-spacing:-.02em;margin-bottom:.4vh}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vw;margin-top:4vh}
+.steps3 div{border-top:4px solid var(--red);padding-top:1.6vh;display:flex;flex-direction:column;gap:.6vh}
+.steps3 i{font-style:normal;font-weight:900;color:var(--red);font-size:clamp(16px,1.3vw,34px)}
+.steps3 b{font-size:clamp(26px,2.5vw,64px);font-weight:900;letter-spacing:-.04em;line-height:1}
+.steps3 span{font-size:clamp(16px,1.35vw,35px);color:#33353c;line-height:1.35}
+.box-line{margin-top:4vh!important;font-size:clamp(18px,1.5vw,38px)!important;font-style:italic;color:var(--muted)!important}
+.box-line span{font-style:normal;font-weight:700;margin-left:.6em;font-size:.8em}
+@media(max-width:800px){.guess,.cog-row,.steps3{grid-template-columns:1fr}.cog-cons{grid-template-columns:1fr 1fr}.cog-arrow{display:none}}
+/* Part 3 */
+.story3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2.4vw;align-items:center;margin-top:2vh}
+.hj{margin:0;background:#fff;border-radius:18px;padding:1.4vw;box-shadow:0 10px 30px #0000000d}
+.hj img{display:block;width:100%;height:auto;max-height:52vh;object-fit:contain}
+.hj figcaption{text-align:center;font-weight:800;font-size:clamp(15px,1.2vw,31px);margin-top:.8vh;color:var(--muted)}
+.short{display:flex;flex-direction:column;gap:1.6vh}
+.short-head{display:grid;grid-template-columns:clamp(130px,12vw,320px) 1fr;gap:1.4vw;align-items:center}
+.short-head img{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 14px 34px #0003}
+.short-head b{display:block;font-size:clamp(24px,2.2vw,56px);font-weight:900;letter-spacing:-.03em;line-height:1.05}
+.short-head span{display:block;margin-top:.6vh;font-size:clamp(15px,1.15vw,30px);color:var(--muted)}
+.short .hook p{font-size:clamp(20px,1.7vw,44px)!important;line-height:1.25!important;font-weight:750}
+@media(max-width:800px){.story3{grid-template-columns:1fr}}
+/* summary */
+.gen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4vw;margin-top:4vh}
+.gen div{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:18px;padding:2.6vh 1.6vw;display:flex;flex-direction:column;gap:1vh}
+.gen i{font-style:normal;font-weight:900;color:#ff6b81;font-size:clamp(16px,1.3vw,34px);letter-spacing:.1em}
+.gen b{font-size:clamp(28px,2.6vw,66px);font-weight:900;letter-spacing:-.04em;line-height:1.02}
+.gen span{font-size:clamp(17px,1.4vw,36px);color:#c9cbd2;line-height:1.35}
+.gen-uses{display:flex;flex-wrap:wrap;gap:10px;margin-top:3.4vh}
+.gen-uses span{border:1px solid #ffffff33;border-radius:40px;padding:.7vh 1.1vw;font-size:clamp(15px,1.25vw,32px);font-weight:700;color:#e8e9ee}
+.gen-uses span:last-child{background:var(--red);border-color:var(--red);color:#fff}
+.slide p.gen-ai{margin-top:3.4vh;max-width:none;font-size:clamp(20px,1.8vw,46px);font-weight:750;color:#fff;letter-spacing:-.01em}
+@media(max-width:800px){.gen{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -304,7 +358,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <p style="margin-top:24px">Three skills to make big decisions.</p>
     <div class="tag">A hands-on experience · 3 parts</div>
   </div></div>
-  <div class="footer"><span></span><span>01 / 13</span></div>
+  <div class="footer"><span></span><span>01 / 15</span></div>
 </section>
 
 <!-- 2 · ME -->
@@ -314,32 +368,32 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div class="stage-head">
         <div class="eyebrow">Your host</div>
         <h2>Frank <span class="red">Corrigan.</span></h2>
-        <p class="muted">Five things I love are face down on the table. Bet on what they are, then I'll flip them.</p>
+        <p class="muted">Five things I love.</p>
       </div>
       <figure class="pol pol-fam"><img src="assets/corrigans.jpg" alt="Frank Corrigan with his family"><figcaption class="cap">The crew</figcaption></figure>
       <button type="button" class="pol p-bets" aria-pressed="false" aria-label="Flip card 1"><span class="pol-in">
-        <span class="pol-back"><b>1</b><i>?</i><small>Place your bet</small></span>
+        <span class="pol-back"><i>1</i></span>
         <span class="pol-front"><img src="assets/love-thinking-in-bets.jpg" alt="Thinking in Bets by Annie Duke"><span class="cap">Every decision is a bet</span></span>
       </span></button>
       <button type="button" class="pol p-r" aria-pressed="false" aria-label="Flip card 2"><span class="pol-in">
-        <span class="pol-back"><b>2</b><i>?</i><small>Place your bet</small></span>
+        <span class="pol-back"><i>2</i></span>
         <span class="pol-front"><img src="assets/love-r.jpg" alt="The R programming language logo"><span class="cap">R + RStudio</span></span>
       </span></button>
       <button type="button" class="pol p-aa" aria-pressed="false" aria-label="Flip card 3"><span class="pol-in">
-        <span class="pol-back"><b>3</b><i>?</i><small>Place your bet</small></span>
+        <span class="pol-back"><i>3</i></span>
         <span class="pol-front"><img src="assets/love-affective-analytics.jpg" alt="Affective Analytics, Frank’s Substack"><span class="cap">My blog: Affective Analytics</span></span>
       </span></button>
       <button type="button" class="pol p-ship" aria-pressed="false" aria-label="Flip card 4"><span class="pol-in">
-        <span class="pol-back"><b>4</b><i>?</i><small>Place your bet</small></span>
+        <span class="pol-back"><i>4</i></span>
         <span class="pol-front"><img src="assets/love-container-ship.jpg" alt="A container ship loaded with containers"><span class="cap">Stuff moving around the world</span></span>
       </span></button>
       <button type="button" class="pol p-asics" aria-pressed="false" aria-label="Flip card 5"><span class="pol-in">
-        <span class="pol-back"><b>5</b><i>?</i><small>Place your bet</small></span>
+        <span class="pol-back"><i>5</i></span>
         <span class="pol-front"><img src="assets/love-asics.jpg" alt="An Asics running shoe"><span class="cap">Miles in Asics</span></span>
       </span></button>
     </div>
   </div>
-  <div class="footer"><span>Click a card to flip it</span><span>02 / 13</span></div>
+  <div class="footer"><span>Click a card to flip it</span><span>02 / 15</span></div>
 </section>
 
 <!-- 3 · YOU -->
@@ -356,7 +410,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     </div>
     <button class="reset" type="button" id="pollReset">Reset counts</button>
   </div>
-  <div class="footer"><span></span><span>03 / 13</span></div>
+  <div class="footer"><span></span><span>03 / 15</span></div>
 </section>
 
 <!-- 4 · GOAL -->
@@ -407,7 +461,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       </g>
     </svg>
   </div>
-  <div class="footer"><span></span><span>04 / 13</span></div>
+  <div class="footer"><span></span><span>04 / 15</span></div>
 </section>
 
 <!-- 5 · HOW -->
@@ -425,7 +479,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     </div>
     <div class="rhythm"><span>Overview</span><i>→</i><span>Activity</span><i>→</i><span>Discussion</span><i>in every part</i></div>
   </div>
-  <div class="footer"><span>Lab: franksprotos.com/making-million-dollar-decisions/activities.html</span><span>05 / 13</span></div>
+  <div class="footer"><span>Lab: franksprotos.com/making-million-dollar-decisions/activities.html</span><span>05 / 15</span></div>
 </section>
 
 <!-- 6 · PART 1 (thinkers) -->
@@ -452,7 +506,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       </figure>
     </div>
   </div>
-  <div class="footer"><span></span><span>06 / 13</span></div>
+  <div class="footer"><span></span><span>06 / 15</span></div>
 </section>
 
 <!-- 6 · PART 1 -->
@@ -460,18 +514,17 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
   <div class="content split" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
     <div>
       <div class="eyebrow">Part 1 · Clarity of the problem</div>
-      <h2>The problem we’re solving.</h2>
-      <p>A national retailer ships to 182 stores from one DC in Chicago. Should it open another distribution center, and if so, where? That's a <b>facility location problem</b>: pick the sites that serve demand at the lowest total cost.</p>
-      <div class="why-h">Why this is the right problem</div>
+      <h2>Serve every store well, at the <span class="red">lowest cost.</span></h2>
+      <p>That’s the problem. Our starting point: one DC in Chicago, and it’s failing at it.</p>
       <div class="why">
-        <div><b>115%</b><span><strong>Chicago is out of room.</strong> Its busiest week ran 15% over capacity. Growth has nowhere to go.</span></div>
-        <div><b>3×</b><span><strong>The coasts are expensive to serve.</strong> A West Coast delivery costs nearly 3× a Midwest one.</span></div>
-        <div><b>20 yrs</b><span><strong>It’s a one-way door.</strong> A $30M building you live with for two decades, right or wrong.</span></div>
+        <div><b>115%</b><span><strong>Over capacity.</strong> Chicago’s busiest week ran 15% over what the building can ship.</span></div>
+        <div><b>3×</b><span><strong>Fulfillment is suffering on the coasts.</strong> A West Coast delivery travels 2,000+ miles and costs nearly 3× a Midwest one.</span></div>
       </div>
+      <div class="next-q"><b>What else do we know?</b><span>That’s your job. Open the control tower →</span></div>
     </div>
     <img class="map-img" src="assets/us-network-map.svg" alt="Map of one Chicago DC shipping to 182 stores, with candidate DC sites marked by question marks">
   </div>
-  <div class="footer"><span>Lab → Part 1</span><span>07 / 13</span></div>
+  <div class="footer"><span>Lab → Part 1</span><span>07 / 15</span></div>
 </section>
 
 <!-- 7b · PART 1 (activity questions) -->
@@ -481,13 +534,13 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <h2>Find it in the <span class="red">control tower.</span></h2>
     <ol class="eda">
       <li><b>1</b><div><p class="q">How full is the Chicago DC, and how often does it overflow?</p><button class="eda-rev" type="button" aria-expanded="false">Reveal</button><p class="a" hidden><strong>93% full on plan.</strong> But peak week hit 115%, and it ran over capacity 7 weeks last year. The average hides the problem.</p></div></li>
-      <li><b>2</b><div><p class="q">Which region is growing fastest, and is it hitting its plan?</p><button class="eda-rev" type="button" aria-expanded="false">Reveal</button><p class="a" hidden><strong>The coasts: +55–60% a year.</strong> And both are 24–27% <em>below</em> plan. The $30M decision rests on that plan.</p></div></li>
+      <li><b>2</b><div><p class="q">Which region is growing fastest, and is it hitting its plan?</p><button class="eda-rev" type="button" aria-expanded="false">Reveal</button><p class="a" hidden><strong>The East Coast: +73% in a year</strong> (West +41%). And both coasts are 21–30% <em>below</em> plan. The $30M decision rests on that plan.</p></div></li>
       <li><b>3</b><div><p class="q">Where do we buy, but never sell?</p><button class="eda-rev" type="button" aria-expanded="false">Reveal</button><p class="a" hidden><strong>Texas, Georgia, Tennessee.</strong> Big supplier states, zero stores. Gap, or deliberate choice?</p></div></li>
       <li><b>4</b><div><p class="q">What share of freight dollars goes to serving the coasts?</p><button class="eda-rev" type="button" aria-expanded="false">Reveal</button><p class="a" hidden><strong>34% of the freight bill for 19% of the loads.</strong> A West Coast load costs ~$8,300, almost 3× a Midwest load.</p></div></li>
       <li><b>5</b><div><p class="q">Before spending $30M, which number would you most want to be sure of? Why?</p><button class="eda-rev" type="button" aria-expanded="false">Reveal</button><p class="a" hidden><strong>No single right answer.</strong> But look back at question 2.</p></div></li>
     </ol>
   </div>
-  <div class="footer"><span>Lab → Part 1: the control tower</span><span>08 / 13</span></div>
+  <div class="footer"><span>Lab → Part 1: the control tower</span><span>08 / 15</span></div>
 </section>
 
 <!-- 8 · PART 1 (discussion) -->
@@ -499,12 +552,6 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <form class="board-form">
         <label class="sr" for="part1-text">A discovery</label>
         <div class="board-input"><input id="part1-text" type="text" autocomplete="off" placeholder="Speak or type what a team discovered…"><button type="button" class="board-mic" aria-label="Record with your voice" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
-        <div class="board-tags" role="group" aria-label="Kind of discovery">
-          <button type="button" data-tag="Trade-off" aria-pressed="true">Trade-off</button>
-          <button type="button" data-tag="Think in reverse" aria-pressed="false">Think in reverse</button>
-          <button type="button" data-tag="Surprise" aria-pressed="false">Surprise</button>
-          <button type="button" data-tag="Open question" aria-pressed="false">Open question</button>
-        </div>
         <button type="submit" class="board-add">+ Record it</button>
         <div class="board-status" aria-live="polite"></div>
       </form>
@@ -512,25 +559,47 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div class="board-foot"><span class="board-count"></span><button type="button" class="board-clear">Clear all</button></div>
     </div>
   </div>
-  <div class="footer"><span>Prompts: What's the real decision? · Biggest trade-off? · What did thinking in reverse reveal?</span><span>09 / 13</span></div>
+  <div class="footer"><span>What surprised you? What would you want to know before spending $30M?</span><span>09 / 15</span></div>
 </section>
 
-<!-- 7 · PART 2 (concepts) -->
-<section class="slide light" aria-label="Part 2: How we model it">
+<!-- PART 2 (guess) -->
+<section class="slide" aria-label="Part 2: Where would you put the warehouse?">
+  <div class="content guess">
+    <div class="guess-copy">
+      <div class="eyebrow">Part 2 · Data &amp; optimization</div>
+      <h2>Where would you put the <span class="red">warehouse?</span></h2>
+      <p>No options. No clusters. Just your gut. Call out a spot and I’ll pin it.</p>
+      <div class="guess-btns"><button type="button" class="reveal" id="cogBtn" aria-expanded="false">Reveal the center of gravity</button><button type="button" class="reveal ghost" id="pinClear">Clear pins</button></div>
+      <div class="answer" id="cogAnswer" hidden><strong>Western Illinois, near Galesburg.</strong> Average every store’s location, weighted by volume, and you land about 180 miles from the DC we already have. So why isn’t that the answer?</div>
+    </div>
+    <div class="guess-map"><svg id="guessMap" viewBox="0 0 1200 720" role="img" aria-label="Map of stores and suppliers. Click to drop a pin."></svg></div>
+  </div>
+  <div class="footer"><span>Click the map to drop a pin</span><span>10 / 15</span></div>
+</section>
+
+<!-- PART 2 (approach) -->
+<section class="slide light" aria-label="Part 2: How the pros do it">
   <div class="content">
     <div class="eyebrow">Part 2 · Data &amp; optimization</div>
-    <p class="box-quote">“All models are wrong, but some are useful.”</p><cite>George Box</cite>
-    <div class="concepts">
-      <div class="concept"><b>Many approaches</b><h3>Pick the right tool.</h3><p>Rules of thumb, spreadsheets, simulation, optimization, AI. Each one is wrong in a different way.</p><p>Know what your model ignores.</p></div>
-      <div class="concept"><b>Step 1 · Clustering</b><h3>Where could we build?</h3>
-        <svg class="clusters" viewBox="0 0 300 120" aria-hidden="true"><g fill="#2f6fba"><circle cx="30" cy="40" r="6"/><circle cx="48" cy="62" r="5"/><circle cx="22" cy="70" r="5"/><circle cx="55" cy="35" r="4"/></g><g fill="#d4860b"><circle cx="150" cy="30" r="6"/><circle cx="170" cy="50" r="5"/><circle cx="135" cy="55" r="4"/><circle cx="160" cy="75" r="6"/></g><g fill="#1e7a4b"><circle cx="250" cy="70" r="6"/><circle cx="270" cy="90" r="5"/><circle cx="235" cy="95" r="5"/></g><g fill="#fff" stroke="#c98a00" stroke-width="2.5"><circle cx="40" cy="55" r="9"/><circle cx="155" cy="52" r="9"/><circle cx="252" cy="85" r="9"/></g><g font-family="Inter,Arial" font-size="11" font-weight="900" fill="#a36f00" text-anchor="middle"><text x="40" y="59">?</text><text x="155" y="56">?</text><text x="252" y="89">?</text></g></svg>
-        <p>k-means groups stores by location and volume. Each cluster center becomes a candidate city.</p></div>
-      <div class="concept"><b>Step 2 · Solve</b><h3>MIP or heuristic?</h3>
-        <div class="vs"><div><strong>MIP</strong>Proves the best answer. Slow as problems grow.</div><div><strong>Heuristic</strong>A good answer, instantly. No guarantee.</div></div>
-        <p style="margin-top:10px!important">You'll run both and compare.</p></div>
+    <h2>The easy answer ignores <span class="red">the hard parts.</span></h2>
+    <div class="cog-row">
+      <div class="cog-simple"><b>Center of gravity</b><span>One weighted average. Fast, intuitive, and blind to everything below.</span></div>
+      <div class="cog-arrow">→</div>
+      <div class="cog-cons">
+        <div><b>Freight rates</b>vary by lane</div>
+        <div><b>Growth rates</b>vary by region</div>
+        <div><b>Operating cost</b>varies by city</div>
+        <div><b>Throughput</b>is capped at every DC</div>
+      </div>
     </div>
+    <div class="steps3">
+      <div><i>1</i><b>Cluster</b><span>Group stores by location and volume. Each cluster center becomes a candidate city.</span></div>
+      <div><i>2</i><b>Solve</b><span>A MIP solver proves the cheapest network that respects every constraint. A heuristic gets close, instantly.</span></div>
+      <div><i>3</i><b>Stress-test</b><span>Rerun it under what-ifs. The best answer today isn’t always the best answer in year five.</span></div>
+    </div>
+    <p class="box-line">“All models are wrong, but some are useful.” <span>George Box</span></p>
   </div>
-  <div class="footer"><span>Lab → Part 2</span><span>10 / 13</span></div>
+  <div class="footer"><span>Lab → Part 2: Build your network</span><span>11 / 15</span></div>
 </section>
 
 <!-- 8 · PART 2 (activity) -->
@@ -555,36 +624,41 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div class="ask"><small>Your call</small>How many facilities, and where? Then tell me why.</div>
     </div>
   </div>
-  <div class="footer"><span>Lab → Part 2: heuristic vs MIP · pool points · what-ifs</span><span>11 / 13</span></div>
+  <div class="footer"><span>Lab → Part 2: Build your network · There’s a hidden lever. Ask the copilot.</span><span>12 / 15</span></div>
 </section>
 
 <!-- 9 · PART 3 -->
 <section class="slide light" aria-label="Part 3: Storytelling">
   <div class="content">
     <div class="eyebrow">Part 3 · Storytelling</div>
-    <h2>A good answer nobody acts on is worth $0.</h2>
-    <div class="story">
-      <div>
-        <p style="font-weight:800;margin-bottom:4px">The long form: the Hero's Journey</p>
-        <div class="journey">
-          <div><i>1</i><b>Ordinary world</b>How things work today.</div>
-          <div><i>2</i><b>Call to adventure</b>The problem that forces a choice.</div>
-          <div><i>3</i><b>Crossing the threshold</b>Committing to find out.</div>
-          <div><i>4</i><b>Trials</b>The what-ifs that tested you.</div>
-          <div><i>5</i><b>Transformation</b>What the model revealed.</div>
-          <div><i>6</i><b>Return with the elixir</b>The recommendation and the ask.</div>
-        </div>
-      </div>
-      <div class="hooks">
-        <p style="font-weight:800;margin:0">Two short hooks</p>
-        <div class="hook"><b>INSIGHT</b><p>“We assumed freight was cheap. The data said otherwise.”</p></div>
-        <div class="hook"><b>PROOF</b><p>“Opening ___ saves $___M a year. Here's the one assumption that would flip it.”</p></div>
-        <div class="hook-src"><img src="assets/seven-stories-cover.jpg" alt="Seven Stories Every Salesperson Must Tell, by Mike Adams"><span>Hooks adapted from Mike Adams, <i>Seven Stories Every Salesperson Must Tell</i>.</span></div>
+    <h2 style="font-size:clamp(40px,4.4vw,112px)">A good answer nobody acts on is worth $0.</h2>
+    <div class="story3">
+      <figure class="hj"><img src="assets/heros-journey.png" alt="The Hero's Journey in 12 stages: Ordinary World, Call to Adventure, Refuse the Call, Meet the Mentor, Cross the First Threshold, Tests Allies Enemies, Innermost Cave, Ordeal, Reward, The Road Back, Resurrection, Return with the Elixir"><figcaption>The long form: the Hero’s Journey</figcaption></figure>
+      <div class="short">
+        <div class="short-head"><img src="assets/seven-stories-cover.jpg" alt="Seven Stories Every Salesperson Must Tell, by Mike Adams"><div><b>The short form: hooks</b><span>From Mike Adams, <i>Seven Stories Every Salesperson Must Tell</i></span></div></div>
+        <div class="hook"><b>INSIGHT</b><p>“We thought a West Coast DC made sense. Geographic growth rates say otherwise.”</p></div>
+        <div class="hook"><b>PROOF</b><p>“One building in Ontario saves $1.3M a year. If freight jumps 40%, it saves $4.7M.”</p></div>
       </div>
     </div>
     <div class="activity"><b>Activity</b> Turn your results into a story. Three or four of you tell it in two minutes.</div>
   </div>
-  <div class="footer"><span>Lab → Part 3</span><span>12 / 13</span></div>
+  <div class="footer"><span>Pick a form. Two minutes. Make us care.</span><span>13 / 15</span></div>
+</section>
+
+<!-- SUMMARY -->
+<section class="slide" aria-label="How this generalizes">
+  <div class="content">
+    <div class="eyebrow">The takeaway</div>
+    <h2>This works for any <span class="red">big bet.</span></h2>
+    <div class="gen">
+      <div><i>01</i><b>Get clear on the problem.</b><span>Obsess over it. Write it down. Flip it: what would make this fail?</span></div>
+      <div><i>02</i><b>Model it, then stress it.</b><span>All models are wrong. Run the what-ifs. Judge the decision, not how it turned out.</span></div>
+      <div><i>03</i><b>Make someone care.</b><span>A great answer nobody acts on is worth $0. Lead with the hook.</span></div>
+    </div>
+    <div class="gen-uses"><span>Taking a job offer</span><span>Choosing a major</span><span>Hiring your first employee</span><span>Buying a house</span><span>Launching a product</span><span>Opening a $30M warehouse</span></div>
+    <p class="gen-ai">The fundamentals are timeless. AI just makes us faster, sharper, and frees us from cleaning data all day.</p>
+  </div>
+  <div class="footer"><span></span><span>14 / 15</span></div>
 </section>
 
 <!-- 10 · OUTRO -->
@@ -598,7 +672,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div><b>Keep in touch</b><p>Find me on LinkedIn: <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Frank Corrigan</a></p></div>
     </div>
   </div>
-  <div class="footer"><span>Frame it · Optimize it · Challenge it · Tell the story</span><span>13 / 13</span></div>
+  <div class="footer"><span>Frame it · Optimize it · Challenge it · Tell the story</span><span>15 / 15</span></div>
 </section>
 
 </main>
@@ -674,16 +748,35 @@ function paint(){
 btns.forEach(b=>b.addEventListener('click',e=>{const k=b.dataset.k;counts[k]=Math.max(0,(counts[k]||0)+(e.shiftKey?-1:1));paint()}));
 document.getElementById('pollReset').addEventListener('click',()=>{counts={};paint()});
 paint();
+
+// Part 2 guess map: stores + suppliers, click to drop pins; reveal the weighted center of gravity
+(function(){
+  const D=window.MMD_DATA,svg=document.getElementById('guessMap');if(!D||!svg)return;
+  const COL={Midwest:'#4d9bff','West Coast':'#ff8a4c','East Coast':'#21c7a1'};
+  let g='<image class="land" href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>';
+  const pts={};D.suppliers.forEach(v=>{const k=v[13].join();pts[k]=(pts[k]||0)+v[10]});
+  g+=Object.entries(pts).map(([k,l])=>{const [x,y]=k.split(',').map(Number),z=2+Math.sqrt(l)*.4;return `<rect x="${x-z/2}" y="${y-z/2}" width="${z}" height="${z}" fill="#9887ef" fill-opacity=".6"/>`}).join('');
+  g+=D.stores.map(s=>`<circle cx="${s[11][0]}" cy="${s[11][1]}" r="${(2.2+Math.sqrt(s[7])*.36).toFixed(1)}" fill="${COL[s[3]]}" stroke="#0b0c10" stroke-width="1"/>`).join('');
+  g+='<circle cx="770.3" cy="265.2" r="12" fill="#ff2d55" stroke="#fff" stroke-width="3"/><text x="770.3" y="243" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="800" fill="#fff" stroke="#14161d" stroke-width="4" paint-order="stroke">Chicago DC</text><g id="pins"></g><g id="cogG"></g>';
+  svg.innerHTML=g;
+  let n=0;const pins=svg.querySelector('#pins');
+  svg.addEventListener('click',e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());n++;
+    pins.insertAdjacentHTML('beforeend',`<g class="pin" style="transform-origin:${q.x}px ${q.y}px"><path d="M${q.x} ${q.y}c-14-18-20-28-20-38a20 20 0 0 1 40 0c0 10-6 20-20 38z" fill="#f0b632" stroke="#0b0c10" stroke-width="2"/><text x="${q.x}" y="${q.y-32}" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="900" fill="#0b0c10">${n}</text></g>`)});
+  document.getElementById('pinClear').addEventListener('click',()=>{pins.innerHTML='';n=0});
+  const btn=document.getElementById('cogBtn'),ans=document.getElementById('cogAnswer');
+  btn.addEventListener('click',()=>{const open=ans.hidden;ans.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'Hide the center of gravity':'Reveal the center of gravity';
+    svg.querySelector('#cogG').innerHTML=open?'<g class="cog" style="transform-origin:707px 281px"><circle cx="707.1" cy="281.2" r="34" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><circle cx="707.1" cy="281.2" r="9" fill="#fff"/><text x="707.1" y="335" text-anchor="middle" font-family="Inter,Arial" font-size="18" font-weight="800" fill="#fff" stroke="#14161d" stroke-width="4" paint-order="stroke">Center of gravity</text></g>':'';fit()});
+})();
 // Discovery boards: record what the room learned (saved on this computer)
 const TAGC={'Trade-off':'#c8102e','Think in reverse':'#6d4bb8','Surprise':'#d4860b','Open question':'#2f6fba'};
 document.querySelectorAll('.board').forEach(bd=>{
-  const key='mmd-board-'+bd.dataset.board,form=bd.querySelector('form'),input=bd.querySelector('input'),list=bd.querySelector('.board-items'),tags=[...bd.querySelectorAll('.board-tags button')];
+  const key='mmd-board-'+bd.dataset.board,form=bd.querySelector('form'),input=bd.querySelector('input'),list=bd.querySelector('.board-items'),tags=[];
   let items=[];try{items=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
-  let tag=tags[0].dataset.tag;
+  let tag='';
   const store=()=>{try{localStorage.setItem(key,JSON.stringify(items))}catch(e){}};
   const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   function render(){
-    list.innerHTML=items.length?items.map((it,i)=>`<div class="note" style="--c:${TAGC[it.tag]||'#c8102e'}"><b>${esc(it.tag)}</b><p>${esc(it.text)}</p><button type="button" data-i="${i}" aria-label="Remove">×</button></div>`).join(''):'<div class="board-empty">Nothing recorded yet. Click the mic and speak, or type, then hit Enter.</div>';
+    list.innerHTML=items.length?items.map((it,i)=>`<div class="note" style="--c:#c8102e"><p>${esc(it.text)}</p><button type="button" data-i="${i}" aria-label="Remove">×</button></div>`).join(''):'<div class="board-empty">Nothing recorded yet. Click the mic and speak, or type, then hit Enter.</div>';
     list.querySelectorAll('button[data-i]').forEach(b=>b.addEventListener('click',()=>{items.splice(+b.dataset.i,1);store();render()}));
     bd.querySelector('.board-count').textContent=items.length?`${items.length} discover${items.length===1?'y':'ies'} recorded`:'';
     fit();

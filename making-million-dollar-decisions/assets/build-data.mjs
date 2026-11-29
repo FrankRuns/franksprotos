@@ -60,7 +60,7 @@ const season=d=>{const doy=(d-Date.UTC(d.getUTCFullYear(),0,1))/864e5,woy=doy/7;
 let sm=0;for(let w=0;w<52;w++)sm+=season(wkDate(w+52));sm/=52;
 const weekly=[];
 stores.forEach(s=>{
-  const open=Date.parse(s.open),g=s.region==='Midwest'?(0.005+0.02*gauss()*0.5):(0.16+0.06*gauss());
+  const open=Date.parse(s.open),g=s.region==='Midwest'?(0.005+0.02*gauss()*0.5):s.region==='West Coast'?(0.05+0.025*gauss()):(0.25+0.05*gauss());
   // Coastal plans are the year-ahead forecast; actuals so far run a bit behind it
   const behind=s.region==='Midwest'?1:(0.8+0.1*rnd());
   s.act52=0;

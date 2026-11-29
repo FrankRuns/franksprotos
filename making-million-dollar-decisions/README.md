@@ -15,3 +15,13 @@ The lab has a live AI copilot. It talks to the small proxy in `copilot-worker/`,
 - `dashboard.html`: the network control tower. One dense page covering 182 stores, 1,500 suppliers and 104 weeks of demand.
 - `data/`: the same data as CSVs (`stores.csv`, `suppliers.csv`, `weekly_demand.csv`, `chicago_dc_weekly.csv`), plus `network.js`, which the dashboard and the lab both load.
 - `assets/build-data.mjs` regenerates the dataset. It's synthetic data placed on real US cities, seeded so every run gives the same result.
+
+## Lab (activities.html), v4
+
+- **1 · Know the network:** the control tower dashboard plus one AI copilot. For the five Part 1 questions, the copilot coaches first (it names the panel), then gives the answer if asked again.
+- **2 · Build your network:** a facility-location optimizer.
+  - Levers: candidate sites (k-means clusters), number of new DCs, freight rate, demand horizon (today / year 3 / year 5) and what-ifs.
+  - Solvers: a heuristic (instant) or a GLPK MIP. The MIP is deliberately held for about 1.2·k^1.5 seconds of classroom pacing.
+  - Model: DC operating cost varies by city, freight rates vary by lane, every DC has a capacity limit, and each store grows at its own rate.
+  - The copilot sees the student's network and a stress test, and explains the risk and the trade-offs.
+  - Hidden lever: vendor pool points. They unlock only when the copilot reveals them (it sends the token `[[unlock:pool]]`).

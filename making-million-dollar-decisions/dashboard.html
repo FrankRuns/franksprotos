@@ -129,11 +129,6 @@ html.embed body{overflow:hidden}
     <button type="button" data-r="West Coast" aria-pressed="false"><i class="sw" style="background:var(--west)"></i>West Coast</button>
     <button type="button" data-r="East Coast" aria-pressed="false"><i class="sw" style="background:var(--east)"></i>East Coast</button>
   </div>
-  <span class="lbl" style="margin-left:8px">Freight</span>
-  <div class="seg" id="rateSeg">
-    <button type="button" data-v="2" aria-pressed="false">$2.00/mi</button>
-    <button type="button" data-v="3.05" aria-pressed="true">$3.05/mi</button>
-  </div>
   <span class="asof" id="asof"></span>
 </div>
 
@@ -174,7 +169,7 @@ html.embed body{overflow:hidden}
     <svg id="opens" viewBox="0 0 460 220"></svg>
   </section>
   <section class="p c4">
-    <h2>Freight spend, today</h2><p class="note">Annual cost to serve every store from Chicago at the selected rate.</p>
+    <h2>Freight spend, today</h2><p class="note">What it costs a year to serve each region from Chicago, at today’s freight rates.</p>
     <svg id="spend" viewBox="0 0 460 220"></svg>
   </section>
 
@@ -271,7 +266,7 @@ function wkTotals(stores){return Array.from({length:104},(_,w)=>sum(stores,s=>s.
 function kpis(){
   const ss=sel(),plan=sum(ss,s=>s.plan),act=sum(ss,s=>s.act),all=wkTotals(STORES),last=all.slice(52),peak=Math.max(...last),over=last.filter(v=>v>CAPW).length;
   const c=cost(ss,RATE),imp=VEN.filter(v=>v.type==='Import'),avgMi=sum(ss,s=>s.plan*s.mi)/plan,far=Math.max(...ss.map(s=>s.mi));
-  const k=[[ss.length,'stores'+(REGION==='All'?'':' · '+REGION)],[num(plan),'planned store loads, next 12 mo'],[num(act),'actual loads, last 52 wks'],[pct(sum(STORES,s=>s.plan)/CAP),'of Chicago capacity, planned',sum(STORES,s=>s.plan)/CAP>.9],[pct(peak/CAPW),'Chicago peak week vs. capacity',1],[over,'weeks over capacity, last year',1],[num(avgMi)+' mi','avg road miles per load'],[num(far)+' mi','farthest store'],[money(c.out+c.inb),'freight a year at $'+RATE.toFixed(2)+'/mi'],[num(VEN.length),'suppliers, '+PTS.length+' ship-from points'],[pct(sum(imp,v=>v.loads)/VT),'of inbound loads are imports'],[Math.round(sum(imp,v=>v.lead)/imp.length)+' days','avg import lead time']];
+  const k=[[ss.length,'stores'+(REGION==='All'?'':' · '+REGION)],[num(plan),'planned store loads, next 12 mo'],[num(act),'actual loads, last 52 wks'],[pct(sum(STORES,s=>s.plan)/CAP),'of Chicago capacity, planned',sum(STORES,s=>s.plan)/CAP>.9],[pct(peak/CAPW),'Chicago peak week vs. capacity',1],[over,'weeks over capacity, last year',1],[num(avgMi)+' mi','avg road miles per load'],[num(far)+' mi','farthest store'],[money(c.out+c.inb),'freight bill a year'],[num(VEN.length),'suppliers, '+PTS.length+' ship-from points'],[pct(sum(imp,v=>v.loads)/VT),'of inbound loads are imports'],[Math.round(sum(imp,v=>v.lead)/imp.length)+' days','avg import lead time']];
   $('#kpis').innerHTML=k.map(x=>`<div class="kpi${x[2]?' hot':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
   $('#asof').textContent='Data through week of '+fmtD(wkDate(103));
 }
@@ -409,7 +404,6 @@ $('#qSup').addEventListener('input',e=>{vs.q=e.target.value;vs.limit=200;vs.rend
 // ---------- wiring ----------
 function renderFiltered(){kpis();map();dist();opens();chicago();bullets();mini();spend();states();heat();ts.render()}
 $$('#regionSeg button').forEach(b=>b.addEventListener('click',()=>{REGION=b.dataset.r;$$('#regionSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderFiltered()}));
-$$('#rateSeg button').forEach(b=>b.addEventListener('click',()=>{RATE=+b.dataset.v;$$('#rateSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));kpis();spend()}));
 $$('#layers input').forEach(i=>i.addEventListener('change',map));
 renderFiltered();pareto();lead();scatter();vs.render();
 // Embedded in the lab: tell the parent page how tall we are
