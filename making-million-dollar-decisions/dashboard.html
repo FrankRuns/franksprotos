@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Network Control Tower</title>
+<meta name="description" content="Part 1 of Making Million-Dollar Decisions: everything we know about a retailer's network, on one page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0b0c10;--panel:#14161d;--panel-2:#1a1d26;--line:#ffffff14;--line-2:#ffffff24;
+  --text:#eef0f4;--text-2:#9aa0ab;--text-3:#6b717d;
+  --mid:#338ced;--west:#e76624;--east:#00a888;--sup:#9887ef;--dc:#ff2d55;--warn:#d28e05;
+  --seq-0:#14223a;--seq-1:#338ced;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1680px;margin:0 auto;padding:18px 20px 60px}
+header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:6px 0 14px;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--dc)}
+h1{margin:4px 0 2px;font-size:clamp(26px,3.2vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1}
+h1 span{color:var(--dc)}
+.sub{color:var(--text-2);margin:6px 0 0;max-width:70ch}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);background:var(--panel-2);color:var(--text);border-radius:10px;padding:9px 14px;font:700 13px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{border-color:#ffffff55}
+.btn.primary{background:var(--dc);border-color:var(--dc);color:#fff}
+.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0}
+.filters .lbl{font-size:12px;color:var(--text-2);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--text-2);font:600 12.5px Inter,sans-serif;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button+button{border-left:1px solid var(--line-2)}
+.seg button[aria-pressed="true"]{background:#ffffff14;color:var(--text)}
+.sw{width:9px;height:9px;border-radius:50%;display:inline-block}
+.asof{margin-left:auto;font-size:12px;color:var(--text-3)}
+.kpis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.kpi b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi span{display:block;font-size:11.5px;color:var(--text-2);line-height:1.3;margin-top:2px}
+.kpi.hot b{color:#ff8197}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px;min-width:0;position:relative}
+.p h2{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.005em}
+.p .note{margin:1px 0 8px;font-size:11.5px;color:var(--text-3)}
+.p .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.r2{grid-row:span 2}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:Inter,sans-serif;fill:var(--text-2);font-size:11px}
+.axis line,.axis path{stroke:#ffffff22}
+.grid-l{stroke:#ffffff0f}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11.5px;color:var(--text-2);margin-top:6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend i.c{border-radius:50%}
+.map-wrap{position:relative}
+.map-wrap .land{filter:invert(1) brightness(.22) contrast(1.1) saturate(0)}
+.layers{display:flex;gap:6px;flex-wrap:wrap}
+.layers label{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text-2);border:1px solid var(--line-2);border-radius:8px;padding:4px 8px;cursor:pointer;user-select:none}
+.layers input{accent-color:var(--dc);margin:0}
+.tip{position:fixed;z-index:50;pointer-events:none;background:#0b0c10f2;border:1px solid var(--line-2);border-radius:10px;padding:8px 10px;font-size:12px;line-height:1.4;color:var(--text);max-width:280px;box-shadow:0 8px 30px #0008;opacity:0;transition:opacity .08s}
+.tip b{font-weight:700}
+.tip .k{color:var(--text-2)}
+.hit{fill:transparent;cursor:crosshair}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini .t{font-size:11.5px;color:var(--text-2);display:flex;justify-content:space-between}
+.mini .t b{color:var(--text)}
+.bullet{display:grid;grid-template-columns:96px 1fr 120px;align-items:center;gap:10px;margin:10px 0}
+.bullet .bar{position:relative;height:18px;background:#ffffff0a;border-radius:4px}
+.bullet .bar i{position:absolute;left:0;top:3px;bottom:3px;border-radius:0 4px 4px 0}
+.bullet .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--text)}
+.bullet .v{font-size:12px;color:var(--text-2);text-align:right;font-variant-numeric:tabular-nums}
+.bullet .n{font-size:12.5px;font-weight:600}
+.hbars{display:grid;gap:3px}
+.hb{display:grid;grid-template-columns:34px 1fr 52px;align-items:center;gap:8px;font-size:11.5px}
+.hb .b{height:11px;background:#ffffff08;border-radius:0 3px 3px 0}
+.hb .b i{display:block;height:100%;border-radius:0 3px 3px 0}
+.hb .v{color:var(--text-2);text-align:right;font-variant-numeric:tabular-nums}
+.hb span:first-child{color:var(--text);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb.zero span:first-child{color:var(--text-3)}
+.heat-wrap{position:relative}
+.heat-wrap canvas{width:100%;height:460px;display:block;image-rendering:pixelated;border-radius:4px;cursor:crosshair}
+.heat-axis{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-top:4px}
+.scale{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-3)}
+.scale i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--seq-0),var(--seq-1),#cfe5ff)}
+.tbl-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.tbl-head input{flex:1;min-width:160px;background:var(--bg);border:1px solid var(--line-2);border-radius:8px;color:var(--text);padding:7px 10px;font:13px Inter,sans-serif}
+.tbl-head .count{font-size:12px;color:var(--text-3)}
+.tbl{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+th{position:sticky;top:0;background:var(--panel-2);text-align:left;font-weight:700;color:var(--text-2);padding:7px 8px;cursor:pointer;white-space:nowrap;border-bottom:1px solid var(--line-2);font-size:11.5px}
+th:hover{color:var(--text)}
+th.num,td.num{text-align:right}
+td{padding:5px 8px;border-bottom:1px solid #ffffff08;white-space:nowrap}
+tr:hover td{background:#ffffff06}
+td .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.foot{margin-top:18px;color:var(--text-3);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:1280px){.kpis{grid-template-columns:repeat(6,1fr)}.c3{grid-column:span 6}.c4{grid-column:span 6}.c5,.c7{grid-column:span 12}.c8{grid-column:span 12}.r2{grid-row:auto}}
+@media (max-width:760px){.wrap{padding:14px 16px 40px}.kpis{grid-template-columns:repeat(2,1fr)}.c3,.c4,.c5,.c6,.c7,.c8{grid-column:span 12}.mini{grid-template-columns:1fr}.asof{margin-left:0;width:100%}.bullet{grid-template-columns:80px 1fr 96px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <div class="eyebrow">Part 1 · Know the network</div>
+    <h1>Network control <span>tower.</span></h1>
+    <p class="sub">Everything we know about the network on one page. The CEO wants to know if a <b>$30 million</b> distribution center makes sense. Somewhere in here is the answer. Most of it is noise.</p>
+  </div>
+  <div class="actions">
+    <a class="btn" href="https://github.com/FrankRuns/franksprotos/tree/main/making-million-dollar-decisions/data" target="_blank" rel="noopener">Download the data ↗</a>
+    <a class="btn primary" href="activities.html">Open the lab →</a>
+  </div>
+</header>
+
+<div class="filters" role="group" aria-label="Filter stores by region">
+  <span class="lbl">Stores</span>
+  <div class="seg" id="regionSeg">
+    <button type="button" data-r="All" aria-pressed="true">All regions</button>
+    <button type="button" data-r="Midwest" aria-pressed="false"><i class="sw" style="background:var(--mid)"></i>Midwest</button>
+    <button type="button" data-r="West Coast" aria-pressed="false"><i class="sw" style="background:var(--west)"></i>West Coast</button>
+    <button type="button" data-r="East Coast" aria-pressed="false"><i class="sw" style="background:var(--east)"></i>East Coast</button>
+  </div>
+  <span class="lbl" style="margin-left:8px">Freight</span>
+  <div class="seg" id="rateSeg">
+    <button type="button" data-v="2" aria-pressed="false">$2.00/mi</button>
+    <button type="button" data-v="3.05" aria-pressed="true">$3.05/mi</button>
+  </div>
+  <span class="asof" id="asof"></span>
+</div>
+
+<section class="kpis" id="kpis" aria-label="Key numbers"></section>
+
+<div class="grid">
+  <section class="p c8 r2">
+    <div class="ph"><div><h2>The network</h2><p class="note">Stores sized by planned loads. Purple squares are where suppliers ship from. Hover anything.</p></div>
+      <div class="layers" id="layers">
+        <label><input type="checkbox" data-l="flows" checked>Store flows</label>
+        <label><input type="checkbox" data-l="inbound">Inbound flows</label>
+        <label><input type="checkbox" data-l="sup" checked>Suppliers</label>
+        <label><input type="checkbox" data-l="rings">Distance rings</label>
+      </div></div>
+    <div class="map-wrap"><svg id="map" viewBox="0 0 1200 720" role="img" aria-label="Map of stores, suppliers and the Chicago DC"></svg></div>
+    <div class="legend"><span><i class="c" style="background:var(--dc)"></i>Chicago DC</span><span><i class="c" style="background:var(--mid)"></i>Midwest store</span><span><i class="c" style="background:var(--west)"></i>West Coast store</span><span><i class="c" style="background:var(--east)"></i>East Coast store</span><span><i style="background:var(--sup)"></i>Supplier ship-from point</span></div>
+  </section>
+  <section class="p c4">
+    <h2>Chicago DC: weekly outbound vs. capacity</h2><p class="note">Truckloads per week, last 104 weeks. Dashed line = capacity.</p>
+    <svg id="chiWeekly" viewBox="0 0 460 250"></svg>
+  </section>
+  <section class="p c4">
+    <h2>Plan vs. actual, by region</h2><p class="note">Bar = actual loads, last 52 weeks. Tick = plan for the next 12 months.</p>
+    <div id="bullets"></div>
+  </section>
+
+  <section class="p c12">
+    <h2>Weekly loads by region</h2><p class="note">Three regions, three scales. Read the axis before you compare.</p>
+    <div class="mini" id="mini"></div>
+  </section>
+
+  <section class="p c4">
+    <h2>How far is every load going?</h2><p class="note">Planned store loads by road miles from Chicago.</p>
+    <svg id="distHist" viewBox="0 0 460 220"></svg>
+  </section>
+  <section class="p c4">
+    <h2>Store openings by year</h2><p class="note">Number of stores opened.</p>
+    <svg id="opens" viewBox="0 0 460 220"></svg>
+  </section>
+  <section class="p c4">
+    <h2>Freight spend, today</h2><p class="note">Annual cost to serve every store from Chicago at the selected rate.</p>
+    <svg id="spend" viewBox="0 0 460 220"></svg>
+  </section>
+
+  <section class="p c3">
+    <h2>Stores by state</h2><p class="note">Planned loads per year.</p>
+    <div class="hbars" id="storeStates"></div>
+  </section>
+  <section class="p c3">
+    <h2>Suppliers by state</h2><p class="note">Inbound loads per year, by ship-from state.</p>
+    <div class="hbars" id="supStates"></div>
+  </section>
+  <section class="p c3">
+    <h2>Where imports come from</h2><p class="note">Share of imported loads by country.</p>
+    <div class="hbars" id="origins"></div>
+    <h2 style="margin-top:14px">What we buy</h2><p class="note">Share of inbound loads by category.</p>
+    <div class="hbars" id="cats"></div>
+  </section>
+  <section class="p c3">
+    <h2>Supplier concentration</h2><p class="note">Cumulative share of inbound loads, suppliers ranked biggest first.</p>
+    <svg id="pareto" viewBox="0 0 340 230"></svg>
+  </section>
+
+  <section class="p c6">
+    <h2>Supplier lead times</h2><p class="note">Number of suppliers by lead time in days.</p>
+    <svg id="lead" viewBox="0 0 620 220"></svg>
+    <div class="legend"><span><i style="background:var(--sup)"></i>Import</span><span><i style="background:var(--east)"></i>Domestic</span></div>
+  </section>
+  <section class="p c6">
+    <h2>Supplier reliability vs. size</h2><p class="note">Each dot is one supplier. On-time % vs. inbound loads per year (log scale).</p>
+    <svg id="scatter" viewBox="0 0 620 220"></svg>
+    <div class="legend"><span><i class="c" style="background:var(--sup)"></i>Import</span><span><i class="c" style="background:var(--east)"></i>Domestic</span></div>
+  </section>
+
+  <section class="p c12">
+    <div class="ph"><div><h2>Every store, every week</h2><p class="note">Rows are stores (Midwest, then West Coast, then East Coast, biggest first). Columns are weeks. Brightness = loads that week vs. the store's own average week.</p></div><div class="scale">quiet<i></i>busy</div></div>
+    <div class="heat-wrap"><canvas id="heat" width="1040" height="364" aria-label="Heatmap of weekly loads for every store"></canvas></div>
+    <div class="heat-axis" id="heatAxis"></div>
+  </section>
+
+  <section class="p c6">
+    <h2>Stores</h2>
+    <div class="tbl-head"><input id="qStores" type="search" placeholder="Search stores, states, formats…" aria-label="Search stores"><span class="count" id="nStores"></span></div>
+    <div class="tbl"><table id="tStores"></table></div>
+  </section>
+  <section class="p c6">
+    <h2>Suppliers</h2>
+    <div class="tbl-head"><input id="qSup" type="search" placeholder="Search suppliers, categories, countries…" aria-label="Search suppliers"><span class="count" id="nSup"></span></div>
+    <div class="tbl"><table id="tSup"></table></div>
+  </section>
+</div>
+<div class="foot"><span>Synthetic data on real US cities. Built for “Making Million-Dollar Decisions,” University of Hartford, Dec 1, 2026.</span><span>Freight: DAT dry van spot, Nov 2026, $3.05/mi incl. fuel.</span></div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script src="data/network.js"></script>
+<script>
+(function(){
+'use strict';
+const D=window.MMD_DATA;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const num=n=>Math.round(n).toLocaleString('en-US'),pct=n=>Math.round(n*100)+'%',pct1=n=>(n*100).toFixed(1)+'%';
+const money=n=>n>=1e6?'$'+(n/1e6).toFixed(1)+'M':'$'+num(n);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sum=(a,f)=>a.reduce((x,y)=>x+f(y),0);
+const R=Math.PI/180,CHI={lat:41.8781,lon:-87.6298,xy:[770.3,265.2]};
+const miles=(a,b)=>{const dl=(a.lat-b.lat)*R,dn=(a.lon-b.lon)*R;const q=Math.sin(dl/2)**2+Math.cos(a.lat*R)*Math.cos(b.lat*R)*Math.sin(dn/2)**2;return 3959*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))*1.17};
+const COL={Midwest:'var(--mid)','West Coast':'var(--west)','East Coast':'var(--east)'};
+const HEX={Midwest:'#338ced','West Coast':'#e76624','East Coast':'#00a888'};
+const CAP=18400,CAPW=CAP/52;
+const STORES=D.stores.map(s=>({id:s[0],city:s[1],st:s[2],name:s[1]+', '+s[2],region:s[3],format:s[4],lat:s[5],lon:s[6],plan:s[7],act:s[8],growth:s[9],open:s[10],xy:s[11],wk:D.weeklyByStore[s[0]]}));
+STORES.forEach(s=>s.mi=miles(CHI,s));
+const VEN=D.suppliers.map(v=>({id:v[0],name:v[1],cat:v[2],type:v[3],origin:v[4],city:v[5],st:v[6],region:v[7],lat:v[8],lon:v[9],loads:v[10],lead:v[11],ontime:v[12],xy:v[13]}));
+VEN.forEach(v=>v.mi=miles(CHI,v));
+const VT=sum(VEN,v=>v.loads);
+const PTS=(()=>{const m=new Map();VEN.forEach(v=>{const k=v.city+'|'+v.st;if(!m.has(k))m.set(k,{name:/^Port/.test(v.city)?v.city:v.city+', '+v.st,xy:v.xy,lat:v.lat,lon:v.lon,region:v.region,loads:0,n:0,imp:0});const g=m.get(k);g.loads+=v.loads;g.n++;if(v.type==='Import')g.imp++});return [...m.values()].sort((a,b)=>b.loads-a.loads)})();
+const W0=Date.parse(D.week0+'T00:00:00Z'),wkDate=w=>new Date(W0+w*7*864e5),fmtD=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+let REGION='All',RATE=3.05;
+const sel=()=>REGION==='All'?STORES:STORES.filter(s=>s.region===REGION);
+
+// ---------- tooltip ----------
+const tip=$('#tip');
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const x=e.clientX+14,y=e.clientY+14,w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.min(x,innerWidth-w-8)+'px';tip.style.top=(y+h>innerHeight-8?e.clientY-h-12:y)+'px'}
+function hideTip(){tip.style.opacity=0}
+function bindTips(root,fn){root.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(t)showTip(e,fn(t.dataset.tip));else hideTip()});root.addEventListener('mouseleave',hideTip)}
+
+// ---------- KPIs ----------
+function cost(stores,rate){
+  // Chicago-only cost to serve: outbound road miles x rate; inbound at 0.45 loads per outbound load, LTL x1.3
+  const out=sum(stores,s=>s.plan*s.mi*rate);
+  const inbPerTL=sum(VEN,v=>v.loads/VT*v.mi)*rate*1.3*0.45;
+  return {out,inb:sum(stores,s=>s.plan)*inbPerTL};
+}
+function wkTotals(stores){return Array.from({length:104},(_,w)=>sum(stores,s=>s.wk[w]))}
+function kpis(){
+  const ss=sel(),plan=sum(ss,s=>s.plan),act=sum(ss,s=>s.act),all=wkTotals(STORES),last=all.slice(52),peak=Math.max(...last),over=last.filter(v=>v>CAPW).length;
+  const c=cost(ss,RATE),imp=VEN.filter(v=>v.type==='Import'),avgMi=sum(ss,s=>s.plan*s.mi)/plan,far=Math.max(...ss.map(s=>s.mi));
+  const k=[[ss.length,'stores'+(REGION==='All'?'':' · '+REGION)],[num(plan),'planned store loads, next 12 mo'],[num(act),'actual loads, last 52 wks'],[pct(sum(STORES,s=>s.plan)/CAP),'of Chicago capacity, planned',sum(STORES,s=>s.plan)/CAP>.9],[pct(peak/CAPW),'Chicago peak week vs. capacity',1],[over,'weeks over capacity, last year',1],[num(avgMi)+' mi','avg road miles per load'],[num(far)+' mi','farthest store'],[money(c.out+c.inb),'freight a year at $'+RATE.toFixed(2)+'/mi'],[num(VEN.length),'suppliers, '+PTS.length+' ship-from points'],[pct(sum(imp,v=>v.loads)/VT),'of inbound loads are imports'],[Math.round(sum(imp,v=>v.lead)/imp.length)+' days','avg import lead time']];
+  $('#kpis').innerHTML=k.map(x=>`<div class="kpi${x[2]?' hot':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('#asof').textContent='Data through week of '+fmtD(wkDate(103));
+}
+
+// ---------- map ----------
+const arc=(a,b,bend)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return `M${a[0]} ${a[1]}Q${(mx-dy*bend).toFixed(1)} ${(my+dx*bend).toFixed(1)} ${b[0]} ${b[1]}`};
+const sr=p=>(2.2+Math.sqrt(p)*0.36).toFixed(1);
+function map(){
+  const L=Object.fromEntries($$('#layers input').map(i=>[i.dataset.l,i.checked]));const ss=sel();let g='<image class="land" href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>';
+  if(L.rings){[500,1000,1500,2000].forEach(m=>{const r=m*0.392;g+=`<circle cx="${CHI.xy[0]}" cy="${CHI.xy[1]}" r="${r}" fill="none" stroke="#ffffff30" stroke-dasharray="4 6"/><text x="${CHI.xy[0]+4}" y="${CHI.xy[1]-r-4}" style="fill:#ffffff70">${num(m)} mi</text>`})}
+  if(L.inbound)g+=PTS.map(p=>`<path d="${arc(p.xy,CHI.xy,-.1)}" fill="none" stroke="#9887ef" stroke-opacity=".35" stroke-dasharray="4 4" stroke-width="${(0.4+p.loads/180).toFixed(2)}"/>`).join('');
+  if(L.flows)g+=ss.map(s=>s.mi<12?'':`<path d="${arc(CHI.xy,s.xy,.14)}" fill="none" stroke="${HEX[s.region]}" stroke-opacity=".3" stroke-width="${(0.3+s.plan/260).toFixed(2)}"/>`).join('');
+  if(L.sup)g+=PTS.map((p,i)=>{const z=3+Math.sqrt(p.loads)*0.55;return `<rect data-tip="p${i}" x="${(p.xy[0]-z/2).toFixed(1)}" y="${(p.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#9887ef" fill-opacity=".85" stroke="#0b0c10" stroke-width="1"/>`}).join('');
+  g+=ss.map(s=>`<circle data-tip="s${s.id}" cx="${s.xy[0]}" cy="${s.xy[1]}" r="${sr(s.plan)}" fill="${HEX[s.region]}" stroke="#0b0c10" stroke-width="1.2"/>`).join('');
+  g+=`<circle cx="${CHI.xy[0]}" cy="${CHI.xy[1]}" r="22" fill="#ff2d55" opacity=".2"/><circle data-tip="dc" cx="${CHI.xy[0]}" cy="${CHI.xy[1]}" r="11" fill="#ff2d55" stroke="#fff" stroke-width="2.5"/>`;
+  $('#map').innerHTML=g;
+}
+const SBY=Object.fromEntries(STORES.map(s=>[s.id,s]));
+bindTips($('#map'),k=>{
+  if(k==='dc')return `<b>Chicago DC</b><br><span class="k">Capacity</span> ${num(CAP)} loads/yr (${num(CAPW)}/wk)<br><span class="k">Planned</span> ${num(sum(STORES,s=>s.plan))} loads (${pct(sum(STORES,s=>s.plan)/CAP)})`;
+  if(k[0]==='s'){const s=SBY[k.slice(1)];return `<b>${esc(s.name)}</b> · ${s.region}<br><span class="k">Format</span> ${s.format} · opened ${s.open.slice(0,7)}<br><span class="k">Plan</span> ${num(s.plan)} loads/yr · <span class="k">actual</span> ${num(s.act)}<br><span class="k">Road miles from Chicago</span> ${num(s.mi)}<br><span class="k">Growth</span> ${s.growth>0?'+':''}${s.growth}%/yr`}
+  const p=PTS[+k.slice(1)];return `<b>${esc(p.name)}</b> · ${p.region}<br>${num(p.n)} supplier${p.n>1?'s':''}${p.imp?` (${p.imp} import)`:''}<br><span class="k">Inbound</span> ${num(p.loads)} loads/yr (${pct1(p.loads/VT)})<br><span class="k">Road miles to Chicago</span> ${num(miles(CHI,p))}`});
+
+// ---------- chart helpers ----------
+const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v))),f=v/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
+function yAxis(W,H,m,max,fmt,ticks=4){let g='';const step=nice(max/ticks);for(let v=0;v<=max+1e-9;v+=step){const y=H-m.b-(v/max)*(H-m.t-m.b);g+=`<line class="grid-l" x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}"/><text x="${m.l-6}" y="${y+3.5}" text-anchor="end">${fmt(v)}</text>`}return g}
+const yMax=(v,ticks=4)=>{const s=nice(v/ticks);return Math.ceil(v/s)*s};
+function lineChart(svg,series,o){
+  const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.height,m={l:o.l||38,r:10,t:10,b:22},n=series[0].v.length;
+  const max=yMax(Math.max(o.ref||0,...series.flatMap(s=>s.v))*1.04);
+  const X=i=>m.l+i/(n-1)*(W-m.l-m.r),Y=v=>H-m.b-v/max*(H-m.t-m.b);
+  let g=yAxis(W,H,m,max,o.fmt||num);
+  [0,26,52,78,103].forEach(i=>{g+=`<text x="${X(i)}" y="${H-6}" text-anchor="${i===0?'start':i===103?'end':'middle'}">${wkDate(i).toLocaleDateString('en-US',{month:'short',year:'2-digit',timeZone:'UTC'})}</text>`});
+  if(o.ref!=null)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(o.ref)}" y2="${Y(o.ref)}" stroke="#eef0f4" stroke-opacity=".7" stroke-dasharray="5 4" stroke-width="1.5"/><text x="${W-m.r}" y="${Y(o.ref)-5}" text-anchor="end" style="fill:#eef0f4">${o.refLabel}</text>`;
+  series.forEach(s=>{g+=`<path d="${s.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round"/>`;
+    if(o.ref!=null)s.v.forEach((v,i)=>{if(v>o.ref)g+=`<circle cx="${X(i)}" cy="${Y(v)}" r="3.5" fill="#ff2d55" stroke="#14161d" stroke-width="1.5"/>`})});
+  g+=`<line class="xh" x1="0" x2="0" y1="${m.t}" y2="${H-m.b}" stroke="#ffffff55" visibility="hidden"/><rect class="hit" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/>`;
+  svg.innerHTML=g;
+  const hit=svg.querySelector('.hit'),xh=svg.querySelector('.xh');
+  hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*W,i=Math.max(0,Math.min(n-1,Math.round((px-m.l)/(W-m.l-m.r)*(n-1))));xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('visibility','visible');
+    showTip(e,`<b>Week of ${fmtD(wkDate(i))}</b><br>`+series.map(s=>`${series.length>1?`<span style="color:${s.c}">●</span> `:''}${s.name?esc(s.name)+': ':''}${(o.fmt||num)(s.v[i])}${o.ref!=null?` <span class="k">(${pct(s.v[i]/o.ref)} of capacity)</span>`:''}`).join('<br>'))});
+  hit.addEventListener('mouseleave',()=>{xh.setAttribute('visibility','hidden');hideTip()});
+}
+function barChart(svg,rows,o){
+  const W=+svg.viewBox.baseVal.width,H=+svg.viewBox.baseVal.height,m={l:o.l||40,r:8,t:10,b:o.b||24},n=rows.length;
+  const max=yMax(Math.max(...rows.map(r=>o.stack?sum(r.parts,p=>p.v):r.v))*1.05),bw=(W-m.l-m.r)/n,Y=v=>H-m.b-v/max*(H-m.t-m.b);
+  let g=yAxis(W,H,m,max,o.fmt||num);
+  rows.forEach((r,i)=>{const x=m.l+i*bw+1,w=Math.max(2,bw-2);
+    if(o.stack){let base=0;r.parts.forEach((p,k)=>{if(!p.v)return;const y0=Y(base),y1=Y(base+p.v);g+=`<rect x="${x}" y="${y1}" width="${w}" height="${Math.max(0,y0-y1-(base?2:0))}" fill="${p.c}" rx="${k===r.parts.length-1?2:0}"/>`;base+=p.v})}
+    else g+=`<rect x="${x}" y="${Y(r.v)}" width="${w}" height="${H-m.b-Y(r.v)}" fill="${r.c||o.c}" rx="2"/>`;
+    if(!o.every||i%o.every===0||i===n-1)g+=`<text x="${x+w/2}" y="${H-m.b+14}" text-anchor="middle">${esc(r.label)}</text>`;
+    g+=`<rect class="hit" data-tip="${i}" x="${m.l+i*bw}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}"/>`});
+  svg.innerHTML=g;
+  svg.onmousemove=e=>{const t=e.target.closest('[data-tip]');if(t)showTip(e,o.tip(rows[+t.dataset.tip]));else hideTip()};svg.onmouseleave=hideTip;
+}
+function hbars(el,rows,o){const max=Math.max(...rows.map(r=>r.v))||1;el.innerHTML=rows.map(r=>`<div class="hb${r.v?'':' zero'}" title="${esc(r.title||'')}"><span>${esc(r.label)}</span><div class="b"><i style="width:${(r.v/max*100).toFixed(1)}%;background:${r.c||o.c}"></i></div><span class="v">${r.text}</span></div>`).join('')}
+
+// ---------- charts ----------
+function chicago(){lineChart($('#chiWeekly'),[{name:'Outbound',v:wkTotals(STORES),c:'#338ced'}],{ref:CAPW,refLabel:'Capacity '+num(CAPW)+'/wk'})}
+function bullets(){
+  $('#bullets').innerHTML=['Midwest','West Coast','East Coast'].map(r=>{const ss=STORES.filter(s=>s.region===r),p=sum(ss,s=>s.plan),a=sum(ss,s=>s.act),mx=Math.max(p,a)*1.12;
+    return `<div class="bullet"><span class="n"><i class="sw" style="background:${COL[r]};margin-right:6px"></i>${r}</span><div class="bar" title="Plan ${num(p)}, actual ${num(a)}"><i style="width:${(a/mx*100).toFixed(1)}%;background:${COL[r]}"></i><u style="left:${(p/mx*100).toFixed(1)}%"></u></div><span class="v">${num(a)} / ${num(p)} <b style="color:${a<p*0.92?'#ff8197':'var(--text)'}">${a>=p?'+':''}${pct((a-p)/p)}</b></span></div>`}).join('')+`<p class="note" style="margin-top:12px">${STORES.filter(s=>s.open>='2025-01-01').length} stores opened since Jan 2025. Plans assume a full year of mature sales.</p>`;
+}
+function mini(){
+  $('#mini').innerHTML=['Midwest','West Coast','East Coast'].map((r,i)=>{const ss=STORES.filter(s=>s.region===r),v=wkTotals(ss),a=sum(v.slice(0,52),x=>x),b=sum(v.slice(52),x=>x);return `<div><div class="t"><span><i class="sw" style="background:${COL[r]};margin-right:6px"></i><b>${r}</b> · ${ss.length} stores</span><span>Year over year <b>${b>=a?'+':''}${pct((b-a)/a)}</b></span></div><svg id="mini${i}" viewBox="0 0 460 150"></svg></div>`}).join('');
+  ['Midwest','West Coast','East Coast'].forEach((r,i)=>lineChart($('#mini'+i),[{name:r,v:wkTotals(STORES.filter(s=>s.region===r)),c:HEX[r]}],{fmt:v=>num(v)}));
+}
+function dist(){const ss=sel(),B=[];for(let m=0;m<2400;m+=200)B.push({lo:m,hi:m+200,label:m>=1000?(m/1000).toFixed(1)+'k':String(m)});
+  B.forEach(b=>{b.parts=['Midwest','West Coast','East Coast'].map(r=>({r,v:sum(ss.filter(s=>s.region===r&&s.mi>=b.lo&&s.mi<b.hi),s=>s.plan),c:HEX[r]}))});
+  const tot=sum(ss,s=>s.plan);
+  barChart($('#distHist'),B,{stack:1,every:2,tip:b=>`<b>${num(b.lo)}–${num(b.hi)} road miles</b><br>`+b.parts.filter(p=>p.v).map(p=>`<span style="color:${p.c}">●</span> ${p.r}: ${num(p.v)} loads`).join('<br>')+`<br><span class="k">${pct(sum(b.parts,p=>p.v)/tot)} of planned loads</span>`});
+}
+function opens(){const ys=[];for(let y=1994;y<=2026;y++)ys.push(y);const ss=sel();
+  const rows=ys.map(y=>({label:String(y),y,parts:['Midwest','West Coast','East Coast'].map(r=>({r,v:ss.filter(s=>s.region===r&&+s.open.slice(0,4)===y).length,c:HEX[r]}))}));
+  barChart($('#opens'),rows,{stack:1,every:8,l:28,tip:r=>`<b>${r.y}</b><br>`+(r.parts.filter(p=>p.v).map(p=>`<span style="color:${p.c}">●</span> ${p.r}: ${p.v} store${p.v>1?'s':''}`).join('<br>')||'No openings')});
+}
+function spend(){const rows=['Midwest','West Coast','East Coast'].map(r=>{const ss=STORES.filter(s=>s.region===r),c=cost(ss,RATE),p=sum(ss,s=>s.plan);return {label:r,r,v:c.out+c.inb,out:c.out,inb:c.inb,p,c:HEX[r]}});
+  barChart($('#spend'),rows,{l:44,fmt:v=>'$'+(v/1e6).toFixed(0)+'M',tip:r=>`<b>${r.r}</b><br>Store deliveries ${money(r.out)}<br>Inbound share ${money(r.inb)}<br><span class="k">${money((r.out+r.inb)/r.p)} per load</span>`});
+}
+function states(){
+  const st={};STORES.forEach(s=>{(st[s.st]=st[s.st]||{st:s.st,plan:0,n:0,v:0,vn:0,r:s.region});st[s.st].plan+=s.plan;st[s.st].n++});
+  VEN.forEach(v=>{(st[v.st]=st[v.st]||{st:v.st,plan:0,n:0,v:0,vn:0});st[v.st].v+=v.loads;st[v.st].vn++});
+  const all=Object.values(st);
+  hbars($('#storeStates'),all.filter(x=>x.plan).sort((a,b)=>b.plan-a.plan).map(x=>({label:x.st,v:x.plan,text:num(x.plan),c:COL[x.r],title:`${x.n} stores`})),{});
+  hbars($('#supStates'),all.filter(x=>x.v).sort((a,b)=>b.v-a.v).map(x=>({label:x.st,v:x.v,text:num(x.v),title:`${x.vn} suppliers`})),{c:'var(--sup)'});
+  const imp=VEN.filter(v=>v.type==='Import'),it=sum(imp,v=>v.loads),o={};imp.forEach(v=>o[v.origin]=(o[v.origin]||0)+v.loads);
+  hbars($('#origins'),Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({label:k,title:k,v,text:pct(v/it)})),{c:'var(--sup)'});
+  const c={};VEN.forEach(v=>c[v.cat]=(c[v.cat]||0)+v.loads);
+  $('#cats').style.setProperty('--w','1');hbars($('#cats'),Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({label:k,title:k,v,text:pct(v/VT)})),{c:'#6b717d'});
+  $$('#origins .hb, #cats .hb').forEach(h=>{h.style.gridTemplateColumns='112px 1fr 36px'});
+}
+function pareto(){const svg=$('#pareto'),W=340,H=230,m={l:36,r:10,t:10,b:28},s=[...VEN].sort((a,b)=>b.loads-a.loads);let c=0;const cum=s.map(v=>(c+=v.loads)/VT);
+  const X=i=>m.l+i/(s.length-1)*(W-m.l-m.r),Y=v=>H-m.b-v*(H-m.t-m.b);let g=yAxis(W,H,m,1,v=>pct(v));
+  [0,250,500,750,1000,1250,1500].forEach(i=>{g+=`<text x="${X(Math.min(i,s.length-1))}" y="${H-12}" text-anchor="middle">${num(i)}</text>`});g+=`<text x="${(W+m.l)/2}" y="${H}" text-anchor="middle" style="fill:var(--text-3)">suppliers, ranked</text>`;
+  const i80=cum.findIndex(v=>v>=0.8);g+=`<line x1="${X(i80)}" x2="${X(i80)}" y1="${Y(0)}" y2="${Y(.8)}" stroke="#ffffff40" stroke-dasharray="3 3"/><line x1="${m.l}" x2="${X(i80)}" y1="${Y(.8)}" y2="${Y(.8)}" stroke="#ffffff40" stroke-dasharray="3 3"/><text x="${X(i80)+6}" y="${Y(.8)+14}" style="fill:var(--text)">${num(i80+1)} suppliers = 80%</text>`;
+  g+=`<path d="${cum.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="#9887ef" stroke-width="2"/>`;
+  g+=`<line class="xh" y1="${m.t}" y2="${H-m.b}" stroke="#ffffff55" visibility="hidden"/><rect class="hit" x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}"/>`;svg.innerHTML=g;
+  const hit=svg.querySelector('.hit'),xh=svg.querySelector('.xh');hit.addEventListener('mousemove',e=>{const r=svg.getBoundingClientRect(),i=Math.max(0,Math.min(s.length-1,Math.round(((e.clientX-r.left)/r.width*W-m.l)/(W-m.l-m.r)*(s.length-1))));xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('visibility','visible');showTip(e,`<b>Top ${num(i+1)} suppliers</b><br>${pct1(cum[i])} of inbound loads<br><span class="k">#${i+1}: ${esc(s[i].name)} (${num(s[i].loads)} loads)</span>`)});hit.addEventListener('mouseleave',()=>{xh.setAttribute('visibility','hidden');hideTip()});
+}
+function lead(){const B=[];for(let d=0;d<90;d+=5)B.push({label:String(d),lo:d,hi:d+5});B.forEach(b=>{b.parts=[{r:'Domestic',v:VEN.filter(v=>v.type!=='Import'&&v.lead>=b.lo&&v.lead<b.hi).length,c:'#00a888'},{r:'Import',v:VEN.filter(v=>v.type==='Import'&&v.lead>=b.lo&&v.lead<b.hi).length,c:'#9887ef'}]});
+  barChart($('#lead'),B,{stack:1,every:2,l:34,tip:b=>`<b>${b.lo}–${b.hi-1} days</b><br>`+b.parts.map(p=>`<span style="color:${p.c}">●</span> ${p.r}: ${p.v}`).join('<br>')});}
+function scatter(){const svg=$('#scatter'),W=620,H=220,m={l:36,r:10,t:10,b:24};const lx=v=>Math.log10(v),x0=0,x1=lx(Math.max(...VEN.map(v=>v.loads))*1.1),y0=70,y1=100;
+  const X=v=>m.l+(lx(v)-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(Math.max(y0,v)-y0)/(y1-y0)*(H-m.t-m.b);let g='';
+  [70,80,90,100].forEach(v=>{g+=`<line class="grid-l" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${m.l-6}" y="${Y(v)+3.5}" text-anchor="end">${v}%</text>`});
+  [1,10,100,1000].forEach(v=>{if(lx(v)<=x1)g+=`<text x="${X(v)}" y="${H-6}" text-anchor="middle">${num(v)} loads</text>`});
+  g+=VEN.map((v,i)=>`<circle data-tip="${i}" cx="${X(Math.max(1,v.loads+(((i*7919)%100)/100-0.5)*0.8)).toFixed(1)}" cy="${Y(v.ontime).toFixed(1)}" r="${v.loads>100?4:2.6}" fill="${v.type==='Import'?'#9887ef':'#00a888'}" fill-opacity=".55" stroke="#14161d" stroke-width=".6"/>`).join('');svg.innerHTML=g;
+  svg.onmousemove=e=>{const t=e.target.closest('[data-tip]');if(t){const v=VEN[+t.dataset.tip];showTip(e,`<b>${esc(v.name)}</b><br>${v.cat} · ${v.type}${v.type==='Import'?' from '+v.origin:''}<br><span class="k">Ships from</span> ${esc(v.city)}, ${v.st}<br>${num(v.loads)} loads/yr · ${v.ontime}% on time · ${v.lead}-day lead time`)}else hideTip()};svg.onmouseleave=hideTip;}
+function heat(){
+  const cv=$('#heat'),ctx=cv.getContext('2d'),ss=STORES,cw=10,rh=2;cv.width=104*cw;cv.height=ss.length*rh;
+  const lerp=(a,b,t)=>a+(b-a)*t,c0=[20,34,58],c1=[51,140,237],c2=[207,229,255];
+  ss.forEach((s,r)=>{const avg=s.plan/52;s.wk.forEach((v,w)=>{let t=v?Math.max(0,Math.min(1,(v/avg-0.55)/1.0)):0;let c;if(!v)c=[11,12,16];else if(t<.6){const u=t/.6;c=c0.map((x,k)=>lerp(x,c1[k],u))}else{const u=(t-.6)/.4;c=c1.map((x,k)=>lerp(x,c2[k],u))}ctx.fillStyle=`rgb(${c.map(Math.round).join(',')})`;ctx.fillRect(w*cw,r*rh,cw,rh)})});
+  const b1=STORES.findIndex(s=>s.region!=='Midwest'),b2=STORES.findIndex(s=>s.region==='East Coast');ctx.fillStyle='#ff2d55';[b1,b2].forEach(r=>ctx.fillRect(0,r*rh-1,cv.width,1));
+  $('#heatAxis').innerHTML=[0,26,52,78,103].map(i=>`<span>${fmtD(wkDate(i))}</span>`).join('');
+  cv.onmousemove=e=>{const r=cv.getBoundingClientRect(),w=Math.floor((e.clientX-r.left)/r.width*104),row=Math.floor((e.clientY-r.top)/r.height*ss.length),s=ss[row];if(!s||w<0||w>103)return hideTip();const v=s.wk[w];showTip(e,`<b>${esc(s.name)}</b> · ${s.region}<br>Week of ${fmtD(wkDate(w))}<br>${v?`${v.toFixed(1)} loads <span class="k">(${pct(v/(s.plan/52))} of its average week)</span>`:'<span class="k">Not open yet</span>'}`)};cv.onmouseleave=hideTip;
+}
+// ---------- tables ----------
+function table(el,cols,rows,state,countEl,label){
+  const q=state.q.toLowerCase(),f=q?rows.filter(r=>cols.some(c=>String(c.v(r)).toLowerCase().includes(q))):rows;
+  const c=cols[state.sort],sorted=[...f].sort((a,b)=>{const x=c.v(a),y=c.v(b);return (typeof x==='number'?x-y:String(x).localeCompare(String(y)))*state.dir});
+  const shown=sorted.slice(0,state.limit);
+  el.innerHTML=`<thead><tr>${cols.map((c,i)=>`<th class="${c.num?'num':''}" data-i="${i}" aria-sort="${state.sort===i?(state.dir>0?'ascending':'descending'):'none'}">${c.h}${state.sort===i?(state.dir>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>${shown.map(r=>`<tr>${cols.map(c=>`<td class="${c.num?'num':''}">${c.f?c.f(r):esc(c.v(r))}</td>`).join('')}</tr>`).join('')}${sorted.length>shown.length?`<tr><td colspan="${cols.length}" style="text-align:center;padding:10px"><button class="btn" type="button" data-more>Show ${num(Math.min(200,sorted.length-shown.length))} more</button></td></tr>`:''}</tbody>`;
+  countEl.textContent=`${num(f.length)} of ${num(rows.length)} ${label}`;
+  el.querySelectorAll('th').forEach(th=>th.addEventListener('click',()=>{const i=+th.dataset.i;if(state.sort===i)state.dir*=-1;else{state.sort=i;state.dir=cols[i].num?-1:1}state.render()}));
+  const more=el.querySelector('[data-more]');if(more)more.addEventListener('click',()=>{state.limit+=200;state.render()});
+}
+const spark=w=>{const mx=Math.max(...w)||1;return `<svg viewBox="0 0 104 18" style="width:104px;height:18px;display:inline-block;vertical-align:middle"><path d="${w.map((v,i)=>(i?'L':'M')+i+' '+(17-v/mx*16).toFixed(1)).join('')}" fill="none" stroke="#338ced" stroke-width="1.2"/></svg>`};
+const SC=[{h:'Store',v:r=>r.name,f:r=>`<span class="dot" style="background:${HEX[r.region]}"></span>${esc(r.name)}`},{h:'Region',v:r=>r.region},{h:'Format',v:r=>r.format},{h:'Opened',v:r=>r.open.slice(0,7)},{h:'Plan',num:1,v:r=>r.plan,f:r=>num(r.plan)},{h:'Actual 52w',num:1,v:r=>r.act,f:r=>num(r.act)},{h:'Growth',num:1,v:r=>r.growth,f:r=>(r.growth>0?'+':'')+r.growth+'%'},{h:'Miles',num:1,v:r=>Math.round(r.mi),f:r=>num(r.mi)},{h:'104 weeks',v:()=>'',f:r=>spark(r.wk)}];
+const VC=[{h:'Supplier',v:r=>r.name},{h:'Category',v:r=>r.cat},{h:'Type',v:r=>r.type},{h:'Origin',v:r=>r.origin},{h:'Ships from',v:r=>r.city+', '+r.st},{h:'Loads/yr',num:1,v:r=>r.loads,f:r=>num(r.loads)},{h:'Lead days',num:1,v:r=>r.lead},{h:'On time',num:1,v:r=>r.ontime,f:r=>r.ontime+'%'},{h:'Miles',num:1,v:r=>Math.round(r.mi),f:r=>num(r.mi)}];
+const ts={q:'',sort:4,dir:-1,limit:400,render(){table($('#tStores'),SC,sel(),ts,$('#nStores'),'stores')}};
+const vs={q:'',sort:5,dir:-1,limit:200,render(){table($('#tSup'),VC,VEN,vs,$('#nSup'),'suppliers')}};
+$('#qStores').addEventListener('input',e=>{ts.q=e.target.value;ts.render()});
+$('#qSup').addEventListener('input',e=>{vs.q=e.target.value;vs.limit=200;vs.render()});
+
+// ---------- wiring ----------
+function renderFiltered(){kpis();map();dist();opens();ts.render()}
+$$('#regionSeg button').forEach(b=>b.addEventListener('click',()=>{REGION=b.dataset.r;$$('#regionSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderFiltered()}));
+$$('#rateSeg button').forEach(b=>b.addEventListener('click',()=>{RATE=+b.dataset.v;$$('#rateSeg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));kpis();spend()}));
+$$('#layers input').forEach(i=>i.addEventListener('change',map));
+renderFiltered();chicago();bullets();mini();spend();states();pareto();lead();scatter();heat();vs.render();
+})();
+</script>
+</body>
+</html>

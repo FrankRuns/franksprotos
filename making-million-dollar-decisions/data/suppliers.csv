@@ -1,0 +1,1501 @@
+supplier_id,supplier,category,type,origin_country,ship_from_city,ship_from_state,supply_region,lat,lon,road_miles_to_chicago_dc,inbound_loads_per_yr,lead_time_days,on_time_pct,fill_rate_pct
+V0001,Blue Ridge Fitness Inc.,Sporting goods,Domestic,USA,Brentwood,TN,Southeast,36.0331,-86.7828,476,1173,13,85.4,98
+V0002,Willow Household Ltd.,Consumables,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,454,49,87.6,93.2
+V0003,Blue Ridge Brands Corp.,Consumables,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,346,57,76.8,91
+V0004,Harbor Seating International,Furniture,Domestic,USA,Loves Park,IL,Great Lakes,42.32,-89.0582,93,319,6,98.4,93.3
+V0005,Kestrel Décor Co.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,237,64,87.7,95.6
+V0006,Ironwood Furniture Mfg.,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,236,50,91,93.5
+V0007,Summit Hardware Corp.,Hardware & garden,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,204,45,82.9,91.7
+V0008,Orchard Furniture Supply,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,147,8,87.9,96.5
+V0009,Valley Toys Corp.,Toys & seasonal,Import,Bangladesh,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,142,60,88.8,92.5
+V0010,Harbor Furniture International,Furniture,Import,Mexico,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,141,44,82.2,94.3
+V0011,Westbrook Apparel International,Apparel,Import,Taiwan,Port of Oakland,CA,West ports,37.8,-122.32,2164,126,65,82.4,92.6
+V0012,Golden Paper Mfg.,Consumables,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,126,13,91.4,94.9
+V0013,Apex Home International,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,116,48,85.8,94.3
+V0014,Indigo Tech Inc.,Electronics,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,113,13,94.5,99.3
+V0015,Valley Sports Supply,Sporting goods,Domestic,USA,Elyria,OH,Great Lakes,41.3684,-82.1077,336,113,9,93.7,95.9
+V0016,Valley Tableware International,Kitchen,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,101,46,84.1,92.4
+V0017,Brookfield Beauty Ltd.,Health & beauty,Domestic,USA,San Antonio,TX,Gulf,29.4241,-98.4936,1232,95,9,86.9,97.6
+V0018,Bright Personal Care International,Health & beauty,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,86,14,92.6,95.7
+V0019,Driftwood Outfitters LLC,Apparel,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,84,53,77.2,91.7
+V0020,Driftwood Living Ltd.,Home goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,80,11,86.2,93.7
+V0021,Lumen Personal Care Ltd.,Health & beauty,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,77,67,86.7,90.7
+V0022,Highland Play Group,Toys & seasonal,Import,India,Port of Oakland,CA,West ports,37.8,-122.32,2164,75,59,86.1,91.2
+V0023,Pioneer Housewares LLC,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,72,40,78.5,92.7
+V0024,Horizon Garden Group,Hardware & garden,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,71,68,84.2,93.6
+V0025,Juniper Woodworks Ltd.,Furniture,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,68,52,87.5,92.3
+V0026,Elm Toys LLC,Toys & seasonal,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,68,70,84.5,93.8
+V0027,Oakmont Audio Group,Electronics,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,68,60,82.4,93.7
+V0028,Coastal Brands Industries,Consumables,Import,Bangladesh,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,68,77,90.2,94.7
+V0029,Elm Outdoors Inc.,Sporting goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,65,58,88.1,90.7
+V0030,Keystone Paper Supply,Consumables,Domestic,USA,Brooklyn,NY,Northeast,40.6501,-73.9496,836,58,4,94,99.2
+V0031,Vista Tools International,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,58,8,94.9,98.3
+V0032,Pioneer Décor LLC,Home goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,56,12,96.4,97.6
+V0033,Horizon Tech LLC,Electronics,Domestic,USA,Yorba Linda,CA,West ports,33.8886,-117.8131,2019,52,9,86.1,93.2
+V0034,Pacific Brands Corp.,Consumables,Domestic,USA,Abilene,TX,Gulf,32.4487,-99.7331,1088,51,13,91.6,98
+V0035,Ironwood Tools Mfg.,Hardware & garden,Domestic,USA,Yarmouth,MA,Northeast,41.7057,-70.2286,1047,50,18,93.3,96.4
+V0036,Trailhead Apparel Co.,Apparel,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,48,40,80.3,89.8
+V0037,Valley Housewares Mfg.,Kitchen,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,45,41,83.3,92.4
+V0038,Everline Woodworks Corp.,Furniture,Import,Mexico,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,43,52,81.8,92.9
+V0039,Crescent Living Inc.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,43,48,86.5,90.8
+V0040,Golden Foods Supply,Consumables,Import,Taiwan,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,42,38,84.2,94.4
+V0041,Coastal Housewares Ltd.,Kitchen,Domestic,USA,La Porte,IN,Great Lakes,41.6077,-86.7139,59,42,9,90.5,96.7
+V0042,Summit Décor International,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,40,64,85,90.3
+V0043,Sandstone Personal Care International,Health & beauty,Domestic,USA,Canton,MA,Northeast,42.1584,-71.1448,989,38,8,96.4,94
+V0044,Zenith Garden Corp.,Hardware & garden,Domestic,USA,Dayton,OH,Great Lakes,39.7589,-84.1916,271,37,9,94.4,95.4
+V0045,Pacific Casegoods Industries,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,36,64,75.8,94.6
+V0046,Brookfield Personal Care LLC,Health & beauty,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,36,47,81.1,91.4
+V0047,Elm Threads Inc.,Apparel,Domestic,USA,Bethlehem,PA,Northeast,40.6259,-75.3705,751,36,19,96,93
+V0048,Orchard Garden Ltd.,Hardware & garden,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,36,38,81.6,93.8
+V0049,Juniper Housewares Corp.,Kitchen,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,35,66,82.6,92
+V0050,Elm Furniture International,Furniture,Domestic,USA,Columbus,GA,Southeast,32.461,-84.9877,780,34,6,91.3,98.5
+V0051,Apex Audio Corp.,Electronics,Domestic,USA,Los Altos,CA,West ports,37.3852,-122.1141,2163,33,5,84.5,92.2
+V0052,Riverbend Sports LLC,Sporting goods,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,33,44,83.6,93
+V0053,Pacific Furniture Co.,Furniture,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,33,17,89.9,97.2
+V0054,Indigo Tools Co.,Hardware & garden,Import,Mexico,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,32,59,85.4,93.4
+V0055,Orchard Home Corp.,Home goods,Domestic,USA,New York City,NY,Northeast,40.7143,-74.006,832,32,17,92,95.4
+V0056,Tidewater Seating Corp.,Furniture,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,32,11,91.4,96.5
+V0057,Highland Brands Co.,Consumables,Domestic,USA,Newark,OH,Great Lakes,40.0581,-82.4013,351,30,5,81.1,93.8
+V0058,Driftwood Personal Care Corp.,Health & beauty,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,28,76,83.9,95.2
+V0059,Golden Paper LLC,Consumables,Domestic,USA,Mission,TX,Gulf,26.2159,-98.3253,1452,28,7,98.5,97.3
+V0060,Golden Furniture Corp.,Furniture,Domestic,USA,Fort Worth,TX,Gulf,32.7254,-97.3208,966,28,16,93.7,94.6
+V0061,Pioneer Woodworks Ltd.,Furniture,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,28,10,90.6,97.8
+V0062,Summit Home Industries,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,27,67,85.8,91.9
+V0063,Elm Living International,Home goods,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,27,8,99.5,94.8
+V0064,Golden Textiles Industries,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,25,59,84.1,92.2
+V0065,Sterling Play Group,Toys & seasonal,Domestic,USA,Salem,OR,West ports,44.9429,-123.0351,2077,25,10,99.4,94.6
+V0066,Redwood Living Mfg.,Home goods,Import,Vietnam,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,25,49,82.4,92.1
+V0067,Bright Household Group,Consumables,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,25,17,86.6,94.5
+V0068,Keystone Labs Group,Health & beauty,Domestic,USA,Westerville,OH,Great Lakes,40.1262,-82.9291,320,25,4,96.8,96.1
+V0069,Birch Tech Mfg.,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,23,66,73.9,92.6
+V0070,Zenith Textiles Corp.,Apparel,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,23,61,86.5,93.3
+V0071,Cobalt Outfitters Ltd.,Apparel,Domestic,USA,Tempe,AZ,West ports,33.4148,-111.9093,1690,23,18,98.6,95.7
+V0072,Golden Tools Mfg.,Hardware & garden,Domestic,USA,Dothan,AL,Southeast,31.2232,-85.3905,873,22,10,99.5,95.7
+V0073,Atlas Outdoor Inc.,Hardware & garden,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,22,47,83.1,89
+V0074,Harbor Garden Supply,Hardware & garden,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,22,67,84.9,93.9
+V0075,Kestrel Personal Care Ltd.,Health & beauty,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,22,65,87.2,92.4
+V0076,Westbrook Textiles International,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,21,66,86.3,93.4
+V0077,Evergreen Tableware Inc.,Kitchen,Import,India,Port of Oakland,CA,West ports,37.8,-122.32,2164,21,63,78.5,92.7
+V0078,Birch Digital Industries,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,21,43,84,92.6
+V0079,Northline Outfitters Supply,Apparel,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,21,66,77,92.3
+V0080,Birch Brands Mfg.,Consumables,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,21,44,88,94.8
+V0081,Lumen Brands Mfg.,Consumables,Import,Taiwan,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,21,62,85.5,95.6
+V0082,Pioneer Living Corp.,Home goods,Domestic,USA,Flint,MI,Great Lakes,43.0125,-83.6875,252,21,17,89,97.6
+V0083,Oakmont Housewares LLC,Home goods,Domestic,USA,Springfield,IL,Great Lakes,39.8017,-89.6437,208,21,19,86.7,97.6
+V0084,Crescent Tableware International,Kitchen,Import,Vietnam,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,20,49,83.1,96.1
+V0085,Willow Brands LLC,Consumables,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,20,7,91.1,95.3
+V0086,Redwood Seating Corp.,Furniture,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,20,59,80.6,95.1
+V0087,Granite Wellness LLC,Health & beauty,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,20,6,91.2,95.5
+V0088,Ironwood Athletics LLC,Sporting goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,20,16,96.9,95.6
+V0089,Coastal Beauty LLC,Health & beauty,Domestic,USA,East Los Angeles,CA,West ports,34.0239,-118.172,2035,19,18,90.3,96
+V0090,Lumen Paper Co.,Consumables,Domestic,USA,Houston,TX,Gulf,29.7633,-95.3633,1102,19,16,92.2,98.8
+V0091,Willow Sports Supply,Sporting goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,19,7,88.5,92.9
+V0092,Westbrook Toys Mfg.,Toys & seasonal,Domestic,USA,Dana Point,CA,West ports,33.467,-117.6981,2028,18,15,98.4,96.5
+V0093,Silverline Digital Supply,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,18,66,86.4,93.1
+V0094,Elm Home Ltd.,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,18,50,81.9,92.6
+V0095,Fairway Digital Co.,Electronics,Domestic,USA,Lomita,CA,West ports,33.7922,-118.3151,2053,18,12,98.3,95.5
+V0096,Pioneer Textiles Corp.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,18,42,81.8,89.9
+V0097,Vista Digital Industries,Electronics,Domestic,USA,Farmington Hills,MI,Great Lakes,42.4853,-83.3772,259,18,9,87,94.1
+V0098,Mosaic Tech LLC,Electronics,Domestic,USA,Deerfield,IL,Great Lakes,42.1711,-87.8445,27,18,9,99.5,96.3
+V0099,Delta Electronics Group,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,17,49,78.3,90.6
+V0100,Orchard Living Corp.,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,17,52,83.2,90.7
+V0101,Union Labs Supply,Health & beauty,Domestic,USA,Fallbrook,CA,West ports,33.3764,-117.2511,2005,17,11,88.2,97.4
+V0102,Riverbend Woodworks Corp.,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,17,8,94.7,95.6
+V0103,Crescent Casegoods Inc.,Furniture,Import,Bangladesh,Port of Savannah,GA,Southeast,32.08,-81.09,897,17,51,83.1,93.3
+V0104,Foxhall Woodworks LLC,Furniture,Domestic,USA,North Myrtle Beach,SC,Southeast,33.816,-78.68,866,17,16,87.3,93.8
+V0105,Pinnacle Garden International,Hardware & garden,Domestic,USA,Round Rock,TX,Gulf,30.5083,-97.6789,1127,17,16,89.2,98.6
+V0106,Evergreen Athletics International,Sporting goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,17,39,83,91.5
+V0107,Prairie Home Inc.,Home goods,Domestic,USA,Waukesha,WI,Great Lakes,43.0117,-88.2315,98,17,10,87.8,97.1
+V0108,Redwood Housewares International,Home goods,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,17,16,93.1,95.8
+V0109,Cobalt Textiles Mfg.,Apparel,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,16,59,84.9,92.6
+V0110,Keystone Sports Group,Sporting goods,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,16,43,77.5,93
+V0111,Liberty Outdoor Corp.,Hardware & garden,Domestic,USA,Duluth,MN,Great Lakes,46.7833,-92.1066,473,16,12,90.1,96.9
+V0112,Delta Household Supply,Consumables,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,16,13,91.8,95.9
+V0113,Lakeshore Apparel International,Apparel,Import,Indonesia,Port of Oakland,CA,West ports,37.8,-122.32,2164,15,46,86.3,91.9
+V0114,Keystone Holiday Ltd.,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,15,39,80,91.3
+V0115,Granite Décor LLC,Home goods,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,15,67,80.2,97
+V0116,Silverline Threads LLC,Apparel,Domestic,USA,Antioch,CA,West ports,38.0049,-121.8058,2127,15,4,95.2,97
+V0117,Meridian Kitchen Co.,Kitchen,Domestic,USA,Anaheim,CA,West ports,33.8353,-117.9145,2027,15,11,94.1,94.5
+V0118,Blue Ridge Living Co.,Home goods,Domestic,USA,Fort Worth,TX,Gulf,32.7254,-97.3208,966,15,13,89.9,96.3
+V0119,Sandstone Housewares International,Home goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,15,46,89.6,94.1
+V0120,Brookfield Outdoor Supply,Hardware & garden,Domestic,USA,Madison,WI,Great Lakes,43.0731,-89.4012,143,15,8,83.8,95.1
+V0121,Trailhead Apparel Supply,Apparel,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,14,52,75.2,91.1
+V0122,Highland Digital Ltd.,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,14,55,84.2,90.4
+V0123,Atlas Textiles Ltd.,Apparel,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,14,42,84.1,95
+V0124,Heritage Woodworks Industries,Furniture,Import,Indonesia,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,14,52,90.1,91.5
+V0125,Indigo Casegoods Co.,Furniture,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,14,54,80.9,93.2
+V0126,Meridian Seasonal Mfg.,Toys & seasonal,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,14,42,87.6,94.8
+V0127,Keystone Casegoods Ltd.,Furniture,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,14,5,94.1,97.8
+V0128,Maple Furniture Group,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,13,18,98.7,97.7
+V0129,Valley Paper Group,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,13,66,90.4,94.4
+V0130,Trailhead Outfitters Inc.,Apparel,Domestic,USA,West Coon Rapids,MN,Great Lakes,45.1597,-93.3497,427,13,11,92.9,95.6
+V0131,Indigo Casegoods Ltd.,Furniture,Domestic,USA,Sammamish,WA,West ports,47.6418,-122.0804,2014,12,11,98.7,97.9
+V0132,Fairway Tech Group,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,12,48,81.7,91.5
+V0133,Bright Tableware Supply,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,12,48,85.8,92.1
+V0134,Harbor Tech Corp.,Electronics,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,12,42,78.8,91.4
+V0135,Tidewater Seating Supply,Furniture,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,12,14,93.8,97.4
+V0136,Evergreen Toys Supply,Toys & seasonal,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,12,10,89,95.8
+V0137,Lakeshore Cookware Supply,Kitchen,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,12,46,87.8,88.7
+V0138,Sterling Beauty LLC,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,12,39,80,93.6
+V0139,Silverline Apparel Inc.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,12,42,79.7,88.5
+V0140,Pacific Wellness Inc.,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,12,54,84.8,94.5
+V0141,Brookfield Paper Group,Consumables,Domestic,USA,Niles,IL,Great Lakes,42.0189,-87.8028,15,12,7,93.1,96
+V0142,Vista Audio Inc.,Electronics,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,11,54,80,96.3
+V0143,Apex Athletics LLC,Sporting goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,11,64,84.5,92.9
+V0144,Delta Décor LLC,Home goods,Import,Bangladesh,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,11,69,90.1,95.3
+V0145,Maple Threads Co.,Apparel,Domestic,USA,Union City,GA,Southeast,33.5871,-84.5424,699,11,12,86.3,99.5
+V0146,Lakeshore Threads Mfg.,Apparel,Import,Bangladesh,Port of Savannah,GA,Southeast,32.08,-81.09,897,11,68,82.7,91.2
+V0147,Vista Tableware Group,Kitchen,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,11,13,88.8,98.6
+V0148,Coastal Apparel Corp.,Apparel,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,11,64,79.4,95
+V0149,Keystone Brands Supply,Consumables,Import,India,Port of Houston,TX,Gulf,29.73,-95.27,1101,11,74,82.1,95.1
+V0150,Kestrel Seasonal Inc.,Toys & seasonal,Import,India,Port of Houston,TX,Gulf,29.73,-95.27,1101,11,61,85.7,89.3
+V0151,Riverbend Household Group,Consumables,Domestic,USA,Arlington,TX,Gulf,32.7357,-97.1081,957,11,9,95.4,98.6
+V0152,Prairie Home Ltd.,Home goods,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,11,12,93.1,96.7
+V0153,Silverline Audio Group,Electronics,Domestic,USA,Kentwood,MI,Great Lakes,42.8695,-85.6448,143,11,8,93.9,99.3
+V0154,Coastal Foods Industries,Consumables,Domestic,USA,Stow,OH,Great Lakes,41.1595,-81.4404,379,11,15,99.5,96.8
+V0155,Canyon Outdoor Mfg.,Hardware & garden,Domestic,USA,Rosemount,MN,Great Lakes,44.7394,-93.1258,397,11,8,92.3,96.2
+V0156,Delta Living Inc.,Home goods,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,10,41,85.4,93.3
+V0157,Mosaic Labs Supply,Health & beauty,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,10,67,82.1,93.9
+V0158,Sandstone Furniture Ltd.,Furniture,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,10,49,77.2,93.4
+V0159,Birch Housewares Supply,Home goods,Domestic,USA,Rosemead,CA,West ports,34.0806,-118.0729,2027,10,13,89.4,94.5
+V0160,Atlas Outfitters Co.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,10,39,84.5,92.3
+V0161,Indigo Living Industries,Home goods,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,10,17,94,96.7
+V0162,Brookfield Household Corp.,Consumables,Domestic,USA,Roswell,GA,Southeast,34.0232,-84.3616,668,10,10,93.2,95.9
+V0163,Northline Tableware Industries,Kitchen,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,10,38,85.7,92.9
+V0164,Westbrook Paper Corp.,Consumables,Domestic,USA,Dickinson,TX,Gulf,29.4608,-95.0513,1115,10,18,90.1,94.2
+V0165,Granite Paper Co.,Consumables,Domestic,USA,Fall River,MA,Northeast,41.7015,-71.1551,992,10,8,92.4,94.4
+V0166,Crescent Outfitters Inc.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,10,58,78.2,91.2
+V0167,Bright Seating Co.,Furniture,Domestic,USA,Athens,OH,Great Lakes,39.3292,-82.1013,397,10,8,90.5,97.6
+V0168,Brookfield Play Co.,Toys & seasonal,Import,India,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,9,62,84.1,90.2
+V0169,Crescent Furniture Industries,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,9,65,77.9,92.2
+V0170,Liberty Labs Industries,Health & beauty,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,9,66,84.5,93.8
+V0171,Nova Woodworks Ltd.,Furniture,Domestic,USA,Mead Valley,CA,West ports,33.8334,-117.2961,1990,9,7,93.7,93.7
+V0172,Coastal Seasonal Corp.,Toys & seasonal,Domestic,USA,Santee,CA,West ports,32.8384,-116.9739,2010,9,18,95.4,92
+V0173,Highland Décor Group,Home goods,Import,Vietnam,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,9,50,85.6,91
+V0174,Foxhall Toys Inc.,Toys & seasonal,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,9,59,82.8,92.2
+V0175,Vista Electronics Inc.,Electronics,Domestic,USA,San Marcos,CA,West ports,33.1434,-117.1661,2009,9,12,96.4,98.8
+V0176,Juniper Apparel Industries,Apparel,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,9,49,81.5,95.1
+V0177,Pinnacle Threads Corp.,Apparel,Import,Indonesia,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,9,60,91.7,94.5
+V0178,Bright Apparel Mfg.,Apparel,Domestic,USA,Catalina Foothills,AZ,West ports,32.2978,-110.9187,1682,9,12,95.6,98.3
+V0179,Atlas Tableware Mfg.,Kitchen,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,9,18,94.2,98.2
+V0180,Birch Living Co.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,9,62,80.4,92.9
+V0181,Mosaic Toys Group,Toys & seasonal,Domestic,USA,Leland,NC,Southeast,34.2563,-78.0447,866,9,17,97.2,97.6
+V0182,Foxhall Casegoods Inc.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,9,44,87.5,96.2
+V0183,Crescent Play Co.,Toys & seasonal,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,9,50,84.1,93.8
+V0184,Lakeshore Outdoor Inc.,Hardware & garden,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,9,49,79.7,93
+V0185,Crescent Décor Corp.,Home goods,Import,Taiwan,Port of Houston,TX,Gulf,29.73,-95.27,1101,9,64,80.8,94.4
+V0186,Kestrel Electronics Co.,Electronics,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,9,68,88.1,93.8
+V0187,Summit Woodworks LLC,Furniture,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,9,46,87.5,88.4
+V0188,Pacific Wellness Co.,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,9,40,84,96.8
+V0189,Liberty Play Mfg.,Toys & seasonal,Domestic,USA,Bethlehem,PA,Northeast,40.6259,-75.3705,751,9,4,95.3,98.2
+V0190,Bright Décor Group,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,9,58,80.6,94
+V0191,Pinnacle Tools Inc.,Hardware & garden,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,9,62,88.3,95.1
+V0192,Zenith Apparel International,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,8,55,81.2,92.2
+V0193,Silverline Holiday Industries,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,8,41,83,92.6
+V0194,Juniper Apparel Supply,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,8,62,79.4,92.3
+V0195,Heritage Seating Corp.,Furniture,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,8,41,80.1,90.6
+V0196,Union Play Supply,Toys & seasonal,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,8,59,87.5,91.7
+V0197,Orchard Threads Ltd.,Apparel,Domestic,USA,Columbus,GA,Southeast,32.461,-84.9877,780,8,6,91.4,93.4
+V0198,Foxhall Beauty Co.,Health & beauty,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,8,44,90,90.4
+V0199,Lakeshore Décor International,Home goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,8,16,93.8,99.3
+V0200,Kestrel Housewares Ltd.,Home goods,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,8,45,82.1,91.6
+V0201,Juniper Apparel Corp.,Apparel,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,8,13,92.2,94.7
+V0202,Crescent Personal Care International,Health & beauty,Domestic,USA,Oklahoma City,OK,Gulf,35.4676,-97.5164,810,8,10,86.1,95.4
+V0203,Silverline Housewares Mfg.,Home goods,Domestic,USA,Bethlehem,PA,Northeast,40.6259,-75.3705,751,8,18,91.5,95.2
+V0204,Summit Woodworks Co.,Furniture,Domestic,USA,Sheboygan,WI,Great Lakes,43.7508,-87.7145,151,8,16,90.5,93.9
+V0205,Trailhead Hardware Inc.,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,8,5,96.4,96.7
+V0206,Coastal Cookware Co.,Kitchen,Domestic,USA,Gurnee,IL,Great Lakes,42.3703,-87.902,43,8,13,87.5,95
+V0207,Indigo Household International,Consumables,Domestic,USA,Minnetonka,MN,Great Lakes,44.9133,-93.5033,423,8,8,96.2,94.8
+V0208,Blue Ridge Audio International,Electronics,Import,Indonesia,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,7,40,85,92.1
+V0209,Zenith Tech Mfg.,Electronics,Domestic,USA,San Francisco,CA,West ports,37.7749,-122.4194,2170,7,4,94.1,98
+V0210,Westbrook Tech Ltd.,Electronics,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,7,45,87.9,92.3
+V0211,Everline Outfitters Ltd.,Apparel,Import,India,Port of Oakland,CA,West ports,37.8,-122.32,2164,7,63,84.4,91.8
+V0212,Atlas Electronics Mfg.,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,7,43,89.2,94.9
+V0213,Meridian Apparel Group,Apparel,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,7,42,77.6,94.1
+V0214,Pinnacle Outfitters International,Apparel,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,7,66,81.5,91.1
+V0215,Mosaic Audio Supply,Electronics,Domestic,USA,Winter Gardens,CA,West ports,32.8312,-116.9334,2008,7,7,91.5,96
+V0216,Trailhead Play Ltd.,Toys & seasonal,Domestic,USA,Reno,NV,West ports,39.5296,-119.8138,1970,7,17,93,95.6
+V0217,Maple Play Ltd.,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,7,41,86.8,89.5
+V0218,Copper Digital Ltd.,Electronics,Domestic,USA,Savannah,GA,Southeast,32.0835,-81.0998,896,7,11,91.2,97.4
+V0219,Fairway Casegoods Supply,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,7,53,87.2,93.1
+V0220,Trailhead Housewares LLC,Kitchen,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,7,12,95.1,94
+V0221,Summit Beauty Industries,Health & beauty,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,7,14,93,96.2
+V0222,Northline Digital Co.,Electronics,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,7,63,83.1,94
+V0223,Highland Sports International,Sporting goods,Import,India,Port of Houston,TX,Gulf,29.73,-95.27,1101,7,66,81.2,93.2
+V0224,Oakmont Paper Industries,Consumables,Import,Bangladesh,Port of Houston,TX,Gulf,29.73,-95.27,1101,7,75,74.7,90.6
+V0225,Horizon Threads Co.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,7,56,82.4,87
+V0226,Union Holiday Industries,Toys & seasonal,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,7,13,94.1,97.1
+V0227,Granite Outdoor Supply,Hardware & garden,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,7,12,89.2,96.8
+V0228,Willow Athletics LLC,Sporting goods,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,7,15,90.5,99
+V0229,Silverline Casegoods LLC,Furniture,Domestic,USA,Pleasant Prairie,WI,Great Lakes,42.5531,-87.9334,58,7,10,90.4,96.2
+V0230,Orchard Garden Supply,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,7,15,89.4,95.6
+V0231,Foxhall Household Ltd.,Consumables,Domestic,USA,South Bend,IN,Great Lakes,41.6834,-86.25,85,7,5,95.5,93.7
+V0232,Apex Garden Corp.,Hardware & garden,Domestic,USA,Bloomington,IL,Great Lakes,40.4842,-88.9937,140,7,12,90.3,94.9
+V0233,Quarry Housewares LLC,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,6,39,88.3,94.3
+V0234,Tidewater Brands LLC,Consumables,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,6,59,81.7,92.2
+V0235,Silverline Kitchen Inc.,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,6,66,81.7,94.2
+V0236,Crescent Tech Corp.,Electronics,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,6,51,81,92
+V0237,Golden Apparel Supply,Apparel,Import,Bangladesh,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,6,53,85.1,87.1
+V0238,Golden Personal Care Supply,Health & beauty,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,6,43,83.7,94.6
+V0239,Glacier Play Inc.,Toys & seasonal,Domestic,USA,Arcata,CA,West ports,40.8665,-124.0828,2196,6,5,91.2,94.1
+V0240,Meridian Apparel Industries,Apparel,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,6,53,75.1,94.8
+V0241,Prairie Digital Co.,Electronics,Import,Vietnam,Port of Oakland,CA,West ports,37.8,-122.32,2164,6,51,89.7,92.4
+V0242,Vista Housewares Co.,Home goods,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,6,67,83.5,95.3
+V0243,Lumen Housewares International,Home goods,Domestic,USA,Greenfield,CA,West ports,36.3208,-121.2438,2142,6,17,96.8,96.3
+V0244,Evergreen Play International,Toys & seasonal,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,6,60,82.2,92.1
+V0245,Lumen Toys LLC,Toys & seasonal,Import,Indonesia,Port of Oakland,CA,West ports,37.8,-122.32,2164,6,58,80.5,90.1
+V0246,Highland Electronics Inc.,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,6,53,85.1,91.6
+V0247,Golden Household Supply,Consumables,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,6,8,96.1,97.9
+V0248,Pacific Seating LLC,Furniture,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,6,52,73.8,91.1
+V0249,Heritage Seasonal Inc.,Toys & seasonal,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,6,40,76.2,91.7
+V0250,Blue Ridge Housewares Inc.,Home goods,Domestic,USA,Bristol,TN,Southeast,36.5951,-82.1887,546,6,18,93.1,98
+V0251,Indigo Tableware International,Kitchen,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,6,44,84.8,93.3
+V0252,Crescent Seating Industries,Furniture,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,6,17,92.4,95.2
+V0253,Oakmont Athletics Industries,Sporting goods,Domestic,USA,Jonesboro,AR,Gulf,35.8423,-90.7043,525,6,9,94.1,94.8
+V0254,Silverline Foods Industries,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,6,50,86.6,91.9
+V0255,Brookfield Foods International,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,6,43,85.8,94.9
+V0256,Kestrel Foods LLC,Consumables,Domestic,USA,McAllen,TX,Gulf,26.2034,-98.23,1450,6,7,89.5,93.1
+V0257,Keystone Apparel Supply,Apparel,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,6,58,80.3,95.7
+V0258,Apex Beauty Inc.,Health & beauty,Domestic,USA,Waltham,MA,Northeast,42.3765,-71.2356,982,6,6,97,99
+V0259,Cobalt Wellness Corp.,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,6,56,88.3,96.5
+V0260,Pinnacle Textiles Ltd.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,6,61,81,96.6
+V0261,Driftwood Furniture Mfg.,Furniture,Domestic,USA,Lancaster,PA,Northeast,40.0379,-76.3055,707,6,3,96.7,95.8
+V0262,Orchard Play Supply,Toys & seasonal,Domestic,USA,Chambersburg,PA,Northeast,39.9376,-77.6611,629,6,15,92.8,98
+V0263,Oakmont Décor Group,Home goods,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,6,64,84.3,94.4
+V0264,Delta Tech Industries,Electronics,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,6,10,92.9,95.6
+V0265,Nova Seating Corp.,Furniture,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,6,17,88.7,96.2
+V0266,Apex Living Co.,Home goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,6,7,99.3,95.5
+V0267,Summit Tools International,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,6,14,92,97.6
+V0268,Birch Housewares Ltd.,Home goods,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,5,53,85.4,92.7
+V0269,Meridian Digital Corp.,Electronics,Import,Vietnam,Port of Oakland,CA,West ports,37.8,-122.32,2164,5,48,81.7,94.9
+V0270,Ironwood Textiles LLC,Apparel,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,5,65,83.8,91.5
+V0271,Orchard Kitchen Supply,Kitchen,Domestic,USA,San Diego,CA,West ports,32.7157,-117.1647,2026,5,18,88.9,99.4
+V0272,Copper Seating International,Furniture,Domestic,USA,Martinez,CA,West ports,38.0194,-122.1341,2146,5,17,85.7,92.9
+V0273,Oakmont Foods Supply,Consumables,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,66,80.8,91.2
+V0274,Ironwood Threads Industries,Apparel,Domestic,USA,Selma,CA,West ports,36.5708,-119.6121,2036,5,7,89.8,95.1
+V0275,Heritage Play Corp.,Toys & seasonal,Domestic,USA,Santa Paula,CA,West ports,34.3542,-119.0593,2076,5,14,93.2,98.5
+V0276,Driftwood Textiles LLC,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,42,80.7,94.8
+V0277,Maple Housewares Industries,Kitchen,Import,Indonesia,Port of Oakland,CA,West ports,37.8,-122.32,2164,5,55,84,90.2
+V0278,Liberty Kitchen Co.,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,57,80.1,95.3
+V0279,Canyon Housewares Co.,Kitchen,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,54,80.3,90.4
+V0280,Glacier Textiles International,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,45,83.4,95.7
+V0281,Driftwood Digital Industries,Electronics,Domestic,USA,Henderson,NV,West ports,36.0397,-114.9819,1775,5,4,90.3,96.3
+V0282,Prairie Tableware Corp.,Kitchen,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,5,61,79,90.2
+V0283,Driftwood Home Industries,Home goods,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,76,87.6,94.4
+V0284,Foxhall Play Supply,Toys & seasonal,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,67,88.3,94.9
+V0285,Union Threads Supply,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,51,84.4,89.7
+V0286,Quarry Digital Corp.,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,42,88.5,93.7
+V0287,Meridian Living Group,Home goods,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,5,64,89,89.7
+V0288,Heritage Foods Group,Consumables,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,58,91.4,91.9
+V0289,Valley Threads Corp.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,42,84,87.8
+V0290,Juniper Textiles Co.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,68,88.7,94.2
+V0291,Brookfield Décor Industries,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,57,87.9,91.8
+V0292,Quarry Paper Group,Consumables,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,5,39,80.4,93.6
+V0293,Trailhead Toys Inc.,Toys & seasonal,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,5,44,87,94.6
+V0294,Canyon Outdoor Inc.,Hardware & garden,Domestic,USA,Martinez,GA,Southeast,33.5174,-82.0757,763,5,4,91.1,95.1
+V0295,Redwood Outdoors Industries,Sporting goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,5,13,92.1,98.9
+V0296,Northline Cookware Industries,Kitchen,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,5,54,87.5,90.5
+V0297,Redwood Foods Supply,Consumables,Domestic,USA,Eden,NC,Southeast,36.4885,-79.7667,657,5,7,92.7,95.8
+V0298,Canyon Seating Mfg.,Furniture,Domestic,USA,Norcross,GA,Southeast,33.9412,-84.2135,677,5,9,92.6,95.2
+V0299,Copper Home Corp.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,5,49,90.2,92.8
+V0300,Heritage Home Supply,Home goods,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,5,53,82.6,92.7
+V0301,Lakeshore Digital Mfg.,Electronics,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,5,59,84,92.2
+V0302,Valley Hardware Industries,Hardware & garden,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,5,55,90.1,92.4
+V0303,Pacific Casegoods Co.,Furniture,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,5,68,82.1,92.3
+V0304,Coastal Cookware Supply,Kitchen,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,5,15,90.9,97.4
+V0305,Atlas Paper LLC,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,5,57,83.7,91.7
+V0306,Golden Athletics LLC,Sporting goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,5,68,79,91
+V0307,Riverbend Hardware Supply,Hardware & garden,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,5,45,81.6,94.8
+V0308,Cedar Toys Group,Toys & seasonal,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,5,48,82.1,93.1
+V0309,Copper Beauty Supply,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,5,67,83,94.6
+V0310,Golden Outdoor Mfg.,Hardware & garden,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,5,6,89.2,92.7
+V0311,Pioneer Textiles Supply,Apparel,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,5,19,85.3,96.4
+V0312,Kestrel Wellness Inc.,Health & beauty,Domestic,USA,Cincinnati,OH,Great Lakes,39.1271,-84.5144,293,5,17,87.5,98.3
+V0313,Lakeshore Home LLC,Home goods,Domestic,USA,Albert Lea,MN,Great Lakes,43.648,-93.3683,369,5,17,90.9,96.7
+V0314,Copper Home Industries,Home goods,Domestic,USA,New Berlin,WI,Great Lakes,42.9764,-88.1084,93,5,12,92.1,95
+V0315,Cobalt Foods Co.,Consumables,Domestic,USA,Brooklyn Center,MN,Great Lakes,45.0761,-93.3327,423,5,14,90,95.5
+V0316,Harbor Paper LLC,Consumables,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,5,13,99.5,95
+V0317,Sterling Hardware Industries,Hardware & garden,Domestic,USA,Detroit,MI,Great Lakes,42.3314,-83.0457,277,5,11,87.1,98
+V0318,Maple Garden Supply,Hardware & garden,Domestic,USA,Bay Village,OH,Great Lakes,41.4848,-81.9221,346,5,12,92.3,96.6
+V0319,Liberty Woodworks LLC,Furniture,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,5,8,91.1,94.2
+V0320,Vista Décor Industries,Home goods,Domestic,USA,Massillon,OH,Great Lakes,40.7967,-81.5215,381,5,5,90.4,95.2
+V0321,Pioneer Casegoods Mfg.,Furniture,Domestic,USA,Dearborn,MI,Great Lakes,42.3223,-83.1763,270,5,15,92.7,97
+V0322,Pinnacle Tools International,Hardware & garden,Domestic,USA,Anoka,MN,Great Lakes,45.1977,-93.3872,431,5,10,92.5,95.6
+V0323,Mosaic Décor LLC,Home goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,5,15,93.1,95.3
+V0324,Westbrook Garden LLC,Hardware & garden,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,65,80.6,90.9
+V0325,Trailhead Audio Co.,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,4,51,82.9,91.3
+V0326,Riverbend Electronics Co.,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,4,40,82.2,96.5
+V0327,Coastal Wellness Ltd.,Health & beauty,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,64,81.8,97.2
+V0328,Foxhall Digital Mfg.,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,41,84.2,94.6
+V0329,Lakeshore Kitchen Ltd.,Kitchen,Domestic,USA,Hacienda Heights,CA,West ports,33.9931,-117.9687,2024,4,7,87.4,93.9
+V0330,Tidewater Apparel International,Apparel,Domestic,USA,Los Angeles,CA,West ports,34.0522,-118.2437,2039,4,12,85.8,97.5
+V0331,Sandstone Cookware Co.,Kitchen,Import,Indonesia,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,46,84.3,94.2
+V0332,Sandstone Outdoor Supply,Hardware & garden,Domestic,USA,Maryvale,AZ,West ports,33.502,-112.1776,1702,4,8,92.7,97.1
+V0333,Cobalt Housewares International,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,40,82.8,88.5
+V0334,Blue Ridge Digital Corp.,Electronics,Import,Bangladesh,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,4,75,80.7,94.2
+V0335,Indigo Athletics Ltd.,Sporting goods,Import,Mexico,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,59,84.2,95.3
+V0336,Birch Living Inc.,Home goods,Import,Indonesia,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,47,79.3,94.3
+V0337,Keystone Personal Care Mfg.,Health & beauty,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,41,81.7,93.2
+V0338,Summit Textiles LLC,Apparel,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,61,83,94.7
+V0339,Liberty Textiles LLC,Apparel,Domestic,USA,Santa Ana,CA,West ports,33.7456,-117.8678,2028,4,14,85.7,93.5
+V0340,Blue Ridge Tableware LLC,Kitchen,Domestic,USA,Los Angeles,CA,West ports,34.0522,-118.2437,2039,4,13,96.3,95.1
+V0341,Westbrook Textiles Ltd.,Apparel,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,58,84.7,93.6
+V0342,Coastal Tableware Group,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,47,87.6,93.4
+V0343,Pinnacle Tableware Ltd.,Kitchen,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,39,86.3,96.2
+V0344,Heritage Toys Ltd.,Toys & seasonal,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,67,87,93.1
+V0345,Golden Kitchen Supply,Kitchen,Domestic,USA,Everett,WA,West ports,47.979,-122.2021,2021,4,4,87,97.1
+V0346,Ironwood Play Ltd.,Toys & seasonal,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,50,79.4,94.2
+V0347,Pacific Tableware Co.,Kitchen,Domestic,USA,Thousand Oaks,CA,West ports,34.1706,-118.8376,2070,4,5,85.7,95.8
+V0348,Keystone Household Supply,Consumables,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,47,79.3,94.2
+V0349,Silverline Casegoods Co.,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,47,84.2,93.9
+V0350,Kestrel Housewares International,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,50,85.4,92.7
+V0351,Union Housewares International,Home goods,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,4,50,82.2,93
+V0352,Indigo Apparel Mfg.,Apparel,Domestic,USA,Coronado,CA,West ports,32.6859,-117.1831,2029,4,7,96,96.1
+V0353,Crescent Seating Co.,Furniture,Import,Bangladesh,Port of Savannah,GA,Southeast,32.08,-81.09,897,4,62,84.3,92.4
+V0354,Riverbend Housewares Supply,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,4,59,88.4,89.3
+V0355,Prairie Housewares Corp.,Home goods,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,4,15,92,95.5
+V0356,Atlas Décor Mfg.,Home goods,Domestic,USA,Conyers,GA,Southeast,33.6676,-84.0177,703,4,4,97.4,94.6
+V0357,Pinnacle Casegoods Corp.,Furniture,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,4,53,83.8,94.2
+V0358,Everline Seating Mfg.,Furniture,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,4,12,89.7,93.3
+V0359,Mosaic Paper Mfg.,Consumables,Domestic,USA,Wilmington,NC,Southeast,34.2257,-77.9447,872,4,6,92.6,96.3
+V0360,Foxhall Furniture Ltd.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,4,61,91.7,95.2
+V0361,Delta Living Co.,Home goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,4,11,89.8,95.4
+V0362,Nova Seating LLC,Furniture,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,4,16,91.3,98.7
+V0363,Quarry Brands Inc.,Consumables,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,4,65,84.9,92.2
+V0364,Driftwood Foods Group,Consumables,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,4,58,85.6,94.2
+V0365,Vista Textiles Inc.,Apparel,Domestic,USA,Hendersonville,TN,Southeast,36.3048,-86.62,455,4,9,89.5,95.7
+V0366,Pacific Paper Ltd.,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,4,49,85.2,89.3
+V0367,Union Foods Co.,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,4,56,86.2,96.4
+V0368,Orchard Outdoor Co.,Hardware & garden,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,4,42,88.8,91.9
+V0369,Kestrel Décor Mfg.,Home goods,Domestic,USA,New Orleans,LA,Gulf,29.9547,-90.0751,977,4,3,96,98.7
+V0370,Evergreen Paper Corp.,Consumables,Import,India,Port of Houston,TX,Gulf,29.73,-95.27,1101,4,72,83.9,92.4
+V0371,Northline Tools Co.,Hardware & garden,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,4,38,79.7,91.3
+V0372,Lumen Labs Supply,Health & beauty,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,4,53,85.8,93
+V0373,Juniper Home Industries,Home goods,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,4,47,83.8,95.8
+V0374,Juniper Tech Supply,Electronics,Domestic,USA,Cloverleaf,TX,Gulf,29.7783,-95.1719,1095,4,9,91.5,93.3
+V0375,Kestrel Garden LLC,Hardware & garden,Domestic,USA,Fort Worth,TX,Gulf,32.7254,-97.3208,966,4,14,93.5,95.9
+V0376,Redwood Seating LLC,Furniture,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,4,16,91.1,96.6
+V0377,Evergreen Apparel Mfg.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,4,54,79.8,91.6
+V0378,Horizon Personal Care Supply,Health & beauty,Domestic,USA,Princeton,NJ,Northeast,40.3487,-74.659,799,4,4,93.2,95.5
+V0379,Union Textiles Ltd.,Apparel,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,4,76,85.3,92.8
+V0380,Pinnacle Paper Ltd.,Consumables,Domestic,USA,Wilkinsburg,PA,Northeast,40.4417,-79.882,485,4,17,91.2,98.9
+V0381,Heritage Personal Care International,Health & beauty,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,4,72,89.2,91.9
+V0382,Silverline Textiles Mfg.,Apparel,Domestic,USA,Edison,NJ,Northeast,40.5187,-74.4121,811,4,11,95.7,100
+V0383,Evergreen Household Co.,Consumables,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,4,9,87,93.8
+V0384,Heritage Digital LLC,Electronics,Domestic,USA,Watertown,WI,Great Lakes,43.1947,-88.729,125,4,19,91.2,94.4
+V0385,Delta Athletics Ltd.,Sporting goods,Domestic,USA,Wausau,WI,Great Lakes,44.9591,-89.6301,275,4,15,98.2,98.7
+V0386,Mosaic Housewares Supply,Home goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,4,17,90.8,93.9
+V0387,Cobalt Tools Mfg.,Hardware & garden,Domestic,USA,Bloomington,IL,Great Lakes,40.4842,-88.9937,140,4,4,91.2,95
+V0388,Brookfield Outdoors Ltd.,Sporting goods,Domestic,USA,Wilmette,IL,Great Lakes,42.0722,-87.7228,17,4,8,91.1,95.7
+V0389,Highland Home Mfg.,Home goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,4,7,89.5,97.1
+V0390,Kestrel Hardware Inc.,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,4,5,92.9,96.5
+V0391,Driftwood Cookware Co.,Kitchen,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,4,19,89.5,96.3
+V0392,Pinnacle Tools Group,Hardware & garden,Domestic,USA,Terre Haute,IN,Great Lakes,39.4667,-87.4139,195,4,6,89.9,96.6
+V0393,Keystone Living Industries,Home goods,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,3,66,82.4,94.3
+V0394,Meridian Outdoor Group,Hardware & garden,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,68,80.7,94.3
+V0395,Redwood Tech Inc.,Electronics,Import,Mexico,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,3,50,86.4,97.4
+V0396,Liberty Kitchen Mfg.,Kitchen,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,59,75.2,91.1
+V0397,Pacific Tableware Inc.,Kitchen,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,52,79.9,95.1
+V0398,Redwood Casegoods Mfg.,Furniture,Domestic,USA,Walla Walla,WA,West ports,46.0646,-118.343,1807,3,18,86.2,96.9
+V0399,Lumen Seasonal Mfg.,Toys & seasonal,Domestic,USA,Temecula,CA,West ports,33.4936,-117.1484,1995,3,16,93.3,93
+V0400,Bright Electronics Group,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,53,82.3,90.8
+V0401,Ironwood Tech Co.,Electronics,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,63,83.4,97.7
+V0402,Sterling Outdoor Group,Hardware & garden,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,67,81.5,93
+V0403,Lumen Audio Supply,Electronics,Import,Bangladesh,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,3,67,81.2,92.3
+V0404,Fairway Living Industries,Home goods,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,3,63,84,89.3
+V0405,Harbor Threads Group,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,44,83.6,94
+V0406,Sandstone Outfitters Inc.,Apparel,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,3,66,77.8,89.6
+V0407,Kestrel Threads Ltd.,Apparel,Domestic,USA,Vacaville,CA,West ports,38.3566,-121.9877,2129,3,18,89.8,95.9
+V0408,Golden Threads Mfg.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,55,84.4,91.5
+V0409,Pacific Housewares Industries,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,55,77.1,93.8
+V0410,Cedar Housewares Inc.,Kitchen,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,3,63,86.1,92.8
+V0411,Oakmont Home Mfg.,Home goods,Import,Taiwan,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,3,65,83.8,93.9
+V0412,Juniper Tech Inc.,Electronics,Domestic,USA,Puyallup,WA,West ports,47.1854,-122.2929,2026,3,10,91,100
+V0413,Granite Play Inc.,Toys & seasonal,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,3,54,84.4,89.3
+V0414,Delta Seasonal LLC,Toys & seasonal,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,60,82.4,96.2
+V0415,Sandstone Housewares LLC,Home goods,Domestic,USA,Casas Adobes,AZ,West ports,32.3234,-110.9951,1685,3,14,94,95.7
+V0416,Evergreen Toys Mfg.,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,53,80.2,91.8
+V0417,Juniper Kitchen Corp.,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,43,84.8,95
+V0418,Keystone Living Mfg.,Home goods,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,47,81.4,95.5
+V0419,Pioneer Apparel Corp.,Apparel,Import,Taiwan,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,3,65,83.9,93.8
+V0420,Quarry Décor Supply,Home goods,Domestic,USA,Tulare,CA,West ports,36.2077,-119.3473,2031,3,9,93,96.9
+V0421,Sandstone Electronics Inc.,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,3,48,88.4,92.9
+V0422,Willow Threads Group,Apparel,Import,Mexico,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,58,81,93.8
+V0423,Pioneer Toys Inc.,Toys & seasonal,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,47,88.8,91.3
+V0424,Brookfield Threads Co.,Apparel,Domestic,USA,Draper,UT,West ports,40.5247,-111.8638,1473,3,5,86.6,96.5
+V0425,Pioneer Play Mfg.,Toys & seasonal,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,44,84.2,98.9
+V0426,Bright Seasonal LLC,Toys & seasonal,Import,Bangladesh,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,53,86.1,90.1
+V0427,Tidewater Outfitters Industries,Apparel,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,46,84.2,98.6
+V0428,Orchard Toys Corp.,Toys & seasonal,Domestic,USA,West Jordan,UT,West ports,40.6097,-111.9391,1476,3,11,99.5,95.5
+V0429,Tidewater Décor Corp.,Home goods,Domestic,USA,San Diego,CA,West ports,32.7157,-117.1647,2026,3,11,91.9,93.4
+V0430,Juniper Threads Co.,Apparel,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,67,88,91
+V0431,Pinnacle Tech Co.,Electronics,Domestic,USA,Menlo Park,CA,West ports,37.4538,-122.1822,2165,3,15,87.9,97.7
+V0432,Quarry Threads LLC,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,45,81.1,92.2
+V0433,Trailhead Labs Inc.,Health & beauty,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,49,82.2,91.1
+V0434,Foxhall Digital Co.,Electronics,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,54,79.9,93.4
+V0435,Liberty Casegoods Inc.,Furniture,Import,Bangladesh,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,74,86.7,91.1
+V0436,Bright Toys LLC,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,51,90,94.1
+V0437,Apex Threads Corp.,Apparel,Domestic,USA,Corona,CA,West ports,33.8753,-117.5664,2005,3,19,91.5,98.6
+V0438,Indigo Décor Group,Home goods,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,3,39,88.2,91.9
+V0439,Apex Hardware Industries,Hardware & garden,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,3,57,83.5,92.7
+V0440,Everline Hardware Corp.,Hardware & garden,Domestic,USA,Covina,CA,West ports,34.09,-117.8903,2016,3,18,91.8,96.4
+V0441,Vista Holiday LLC,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,64,81.7,93.1
+V0442,Mosaic Casegoods Group,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,43,86,94.9
+V0443,Coastal Décor Inc.,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,49,85.3,93.1
+V0444,Orchard Apparel Supply,Apparel,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,52,88.2,91.7
+V0445,Highland Décor LLC,Home goods,Domestic,USA,Los Angeles,CA,West ports,34.0522,-118.2437,2039,3,9,96.4,97.6
+V0446,Meridian Casegoods Group,Furniture,Domestic,USA,Bayside,CA,West ports,40.8424,-124.0637,2196,3,12,86.8,94.1
+V0447,Birch Outfitters International,Apparel,Domestic,USA,El Segundo,CA,West ports,33.9192,-118.4165,2054,3,15,91,97.5
+V0448,Prairie Electronics Group,Electronics,Domestic,USA,Willowbrook,CA,West ports,33.917,-118.2551,2044,3,14,92.3,96.4
+V0449,Vista Housewares Mfg.,Home goods,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,68,86.4,89.8
+V0450,Northline Outfitters Co.,Apparel,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,64,83.1,94.8
+V0451,Cedar Housewares Corp.,Kitchen,Domestic,USA,Klamath Falls,OR,West ports,42.2249,-121.7817,2036,3,19,95.8,98.3
+V0452,Sandstone Electronics International,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,55,87,94.5
+V0453,Elm Décor Mfg.,Home goods,Domestic,USA,San Marcos,CA,West ports,33.1434,-117.1661,2009,3,17,97.7,96.9
+V0454,Northline Electronics LLC,Electronics,Domestic,USA,Antelope,CA,West ports,38.7082,-121.3299,2080,3,14,90.3,97.5
+V0455,Nova Housewares Ltd.,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,56,79,94.6
+V0456,Juniper Foods Industries,Consumables,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,49,78.7,90
+V0457,Driftwood Digital Mfg.,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,3,59,78.4,95.3
+V0458,Glacier Décor Mfg.,Home goods,Domestic,USA,Hesperia,CA,West ports,34.4264,-117.3009,1969,3,15,91.3,95.5
+V0459,Heritage Apparel Group,Apparel,Import,Bangladesh,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,3,68,83.7,92.1
+V0460,Delta Threads International,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,67,84.1,94.7
+V0461,Granite Holiday Group,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,57,77.3,90.9
+V0462,Cobalt Electronics Mfg.,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,3,52,79.8,93.8
+V0463,Lumen Threads Mfg.,Apparel,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,3,50,88.2,92.7
+V0464,Orchard Paper Group,Consumables,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,3,39,83.2,91.2
+V0465,Highland Electronics Industries,Electronics,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,63,81.7,94.1
+V0466,Indigo Home Corp.,Home goods,Domestic,USA,Milledgeville,GA,Southeast,33.0801,-83.2321,765,3,4,86.6,93.5
+V0467,Summit Housewares Corp.,Home goods,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,75,86.6,90.8
+V0468,Blue Ridge Outfitters International,Apparel,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,3,11,94,94.5
+V0469,Willow Outdoors Corp.,Sporting goods,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,3,8,90.9,93.5
+V0470,Pacific Cookware Corp.,Kitchen,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,3,6,94.5,96.5
+V0471,Prairie Woodworks Group,Furniture,Domestic,USA,Newnan,GA,Southeast,33.3807,-84.7997,710,3,11,90.9,94.8
+V0472,Lakeshore Beauty Mfg.,Health & beauty,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,3,4,91.3,96.4
+V0473,Northline Brands Group,Consumables,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,58,85,93.6
+V0474,Tidewater Woodworks International,Furniture,Domestic,USA,Smyrna,GA,Southeast,33.884,-84.5144,676,3,8,92,96.1
+V0475,Westbrook Electronics Industries,Electronics,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,59,84.8,91.9
+V0476,Tidewater Housewares Group,Home goods,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,3,11,85.6,97.7
+V0477,Trailhead Furniture Supply,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,49,85.4,93.3
+V0478,Driftwood Personal Care Mfg.,Health & beauty,Import,Mexico,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,57,84.7,91.6
+V0479,Willow Apparel Corp.,Apparel,Domestic,USA,Americus,GA,Southeast,32.0724,-84.2327,822,3,17,91.7,97.4
+V0480,Maple Threads Ltd.,Apparel,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,49,81.2,92.7
+V0481,Oakmont Seating Ltd.,Furniture,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,52,86.5,94.1
+V0482,Liberty Textiles Corp.,Apparel,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,62,79.6,95.1
+V0483,Zenith Personal Care Supply,Health & beauty,Domestic,USA,Sumter,SC,Southeast,33.9204,-80.3415,793,3,7,92.6,96.4
+V0484,Highland Casegoods Supply,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,47,87.6,95.2
+V0485,Evergreen Outdoor International,Hardware & garden,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,3,15,86.6,94.8
+V0486,Quarry Casegoods Ltd.,Furniture,Domestic,USA,Suwanee,GA,Southeast,34.0515,-84.0713,672,3,9,86,95.1
+V0487,Cobalt Foods Supply,Consumables,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,3,4,93.9,96.1
+V0488,Prairie Outfitters Ltd.,Apparel,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,60,84,92.2
+V0489,Willow Furniture Co.,Furniture,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,3,62,81.7,93.4
+V0490,Coastal Sports LLC,Sporting goods,Import,India,Port of Houston,TX,Gulf,29.73,-95.27,1101,3,60,87.9,93
+V0491,Canyon Tools Mfg.,Hardware & garden,Import,Taiwan,Port of Houston,TX,Gulf,29.73,-95.27,1101,3,43,85.2,93
+V0492,Apex Digital Ltd.,Electronics,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,3,64,80.5,90.8
+V0493,Copper Household Corp.,Consumables,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,3,52,87,93.9
+V0494,Oakmont Audio LLC,Electronics,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,3,60,82.6,95.8
+V0495,Foxhall Foods Corp.,Consumables,Domestic,USA,New Orleans,LA,Gulf,29.9547,-90.0751,977,3,12,86.2,95.8
+V0496,Crescent Foods Ltd.,Consumables,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,3,62,86.2,97.1
+V0497,Atlas Labs Inc.,Health & beauty,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,3,62,81.4,94.2
+V0498,Blue Ridge Paper Group,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,3,64,84.2,91.4
+V0499,Bright Garden International,Hardware & garden,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,3,59,84.2,92.4
+V0500,Pinnacle Casegoods International,Furniture,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,3,12,85.7,96.8
+V0501,Trailhead Paper Supply,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,3,49,84.7,94.1
+V0502,Trailhead Threads Supply,Apparel,Domestic,USA,Channelview,TX,Gulf,29.7761,-95.1146,1093,3,6,91.6,96.3
+V0503,Copper Paper Ltd.,Consumables,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,3,11,89.4,92.9
+V0504,Meridian Brands Ltd.,Consumables,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,3,12,91.1,97.1
+V0505,Fairway Digital Mfg.,Electronics,Domestic,USA,Secaucus,NJ,Northeast,40.7895,-74.0565,828,3,6,90.7,95.7
+V0506,Evergreen Living Industries,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,3,58,91.4,93.3
+V0507,Zenith Tools Co.,Hardware & garden,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,3,59,82.9,93.1
+V0508,Canyon Textiles Inc.,Apparel,Import,Bangladesh,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,3,68,84.8,93.4
+V0509,Harbor Play Group,Toys & seasonal,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,3,15,90.9,95.1
+V0510,Meridian Sports International,Sporting goods,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,3,13,90.3,96.9
+V0511,Nova Living Mfg.,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,3,52,76.1,88.4
+V0512,Zenith Cookware Supply,Kitchen,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,3,46,81.3,94.2
+V0513,Everline Threads Mfg.,Apparel,Domestic,USA,New York City,NY,Northeast,40.7143,-74.006,832,3,17,90.4,97.1
+V0514,Bright Décor International,Home goods,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,3,61,82.5,90.5
+V0515,Granite Furniture Mfg.,Furniture,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,3,50,71.1,93.3
+V0516,Willow Outfitters Supply,Apparel,Domestic,USA,Acton,MA,Northeast,42.4851,-71.4328,970,3,4,95.1,97
+V0517,Zenith Athletics Industries,Sporting goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,3,39,85.3,93.4
+V0518,Granite Play LLC,Toys & seasonal,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,3,4,90.6,97.2
+V0519,Coastal Athletics Group,Sporting goods,Domestic,USA,Syosset,NY,Northeast,40.8262,-73.5021,861,3,16,91.3,94.4
+V0520,Coastal Living Ltd.,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,3,52,82.9,95.8
+V0521,Mosaic Textiles Supply,Apparel,Domestic,USA,Edison,NJ,Northeast,40.5187,-74.4121,811,3,8,95.1,97.3
+V0522,Maple Beauty LLC,Health & beauty,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,3,52,81.2,90.9
+V0523,Blue Ridge Tech Industries,Electronics,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,3,8,89.3,94.4
+V0524,Summit Textiles Supply,Apparel,Domestic,USA,Spring Valley,NY,Northeast,41.1131,-74.0438,824,3,18,91.2,99.5
+V0525,Fairway Tech Corp.,Electronics,Domestic,USA,Bethlehem,PA,Northeast,40.6259,-75.3705,751,3,13,92.6,94.4
+V0526,Copper Home Co.,Home goods,Domestic,USA,Iselin,NJ,Northeast,40.5754,-74.3224,815,3,14,90.9,98.8
+V0527,Kestrel Hardware LLC,Hardware & garden,Domestic,USA,Westland,MI,Great Lakes,42.3242,-83.4002,256,3,12,93.4,95.1
+V0528,Lakeshore Household Corp.,Consumables,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,3,4,91.9,96.2
+V0529,Cobalt Wellness International,Health & beauty,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,3,10,84.3,93.6
+V0530,Evergreen Foods Inc.,Consumables,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,3,11,90,96.6
+V0531,Willow Seating Co.,Furniture,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,3,12,95.3,93.6
+V0532,Sterling Fitness International,Sporting goods,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,3,8,86.7,94.9
+V0533,Sterling Garden Group,Hardware & garden,Domestic,USA,Royal Oak,MI,Great Lakes,42.4895,-83.1446,273,3,17,95.5,96.6
+V0534,Fairway Furniture Corp.,Furniture,Domestic,USA,Blaine,MN,Great Lakes,45.1608,-93.2349,422,3,9,96.3,97
+V0535,Everline Woodworks LLC,Furniture,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,3,6,97.9,96.5
+V0536,Lumen Hardware Ltd.,Hardware & garden,Domestic,USA,Mount Pleasant,WI,Great Lakes,42.6974,-87.8558,68,3,19,97.8,93.9
+V0537,Delta Cookware Mfg.,Kitchen,Domestic,USA,Prior Lake,MN,Great Lakes,44.7133,-93.4227,411,3,5,92.4,93.2
+V0538,Granite Hardware Ltd.,Hardware & garden,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,3,3,90.9,98.7
+V0539,Ironwood Housewares Group,Home goods,Domestic,USA,Kankakee,IL,Great Lakes,41.12,-87.8611,63,3,14,90.1,94.8
+V0540,Sterling Toys Mfg.,Toys & seasonal,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,3,5,87.5,93.9
+V0541,Silverline Brands LLC,Consumables,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,3,11,97.4,99.2
+V0542,Lakeshore Outdoor Industries,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,3,16,93.5,93
+V0543,Ironwood Labs Ltd.,Health & beauty,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,3,15,86.6,94.3
+V0544,Golden Labs Group,Health & beauty,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,3,10,86.4,96.7
+V0545,Harbor Wellness International,Health & beauty,Domestic,USA,New Philadelphia,OH,Great Lakes,40.4898,-81.4457,393,3,17,90.2,97.7
+V0546,Canyon Tools Corp.,Hardware & garden,Domestic,USA,Duluth,MN,Great Lakes,46.7833,-92.1066,473,3,15,96.6,97.8
+V0547,Atlas Home Supply,Home goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,3,6,88.4,98
+V0548,Redwood Athletics LLC,Sporting goods,Domestic,USA,Cincinnati,OH,Great Lakes,39.1271,-84.5144,293,3,17,98,92.8
+V0549,Atlas Garden Co.,Hardware & garden,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,3,12,89.3,97
+V0550,Delta Cookware LLC,Kitchen,Domestic,USA,Pekin,IL,Great Lakes,40.5675,-89.6407,162,3,4,92.1,95.7
+V0551,Golden Outdoors Group,Sporting goods,Domestic,USA,Wauwatosa,WI,Great Lakes,43.0495,-88.0076,97,3,11,91.8,97.7
+V0552,Cobalt Household Inc.,Consumables,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,3,13,95.4,95.2
+V0553,Bright Home LLC,Home goods,Domestic,USA,Dayton,OH,Great Lakes,39.7589,-84.1916,271,3,16,93.6,97.4
+V0554,Riverbend Furniture International,Furniture,Domestic,USA,Gilbert,AZ,West ports,33.3528,-111.789,1686,2,16,96.2,93
+V0555,Glacier Electronics Co.,Electronics,Import,India,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,54,83.5,93.3
+V0556,Delta Textiles LLC,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,47,85,92.6
+V0557,Foxhall Home Industries,Home goods,Import,Vietnam,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,49,83.2,91.3
+V0558,Granite Electronics Industries,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,57,82.7,91.6
+V0559,Harbor Electronics Group,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,50,83.4,91.4
+V0560,Pioneer Holiday Supply,Toys & seasonal,Domestic,USA,Lincoln,CA,West ports,38.8916,-121.293,2074,2,10,87.9,95
+V0561,Apex Toys Industries,Toys & seasonal,Import,Vietnam,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,55,82.4,95.1
+V0562,Foxhall Apparel Inc.,Apparel,Import,Bangladesh,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,73,86.2,94.8
+V0563,Crescent Holiday Supply,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,63,74.9,93.5
+V0564,Apex Holiday Mfg.,Toys & seasonal,Import,India,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,67,77.4,93.3
+V0565,Zenith Seating Ltd.,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,46,88,91.4
+V0566,Summit Athletics Group,Sporting goods,Import,Indonesia,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,45,83.4,92.8
+V0567,Birch Play Mfg.,Toys & seasonal,Domestic,USA,Holladay,UT,West ports,40.6688,-111.8247,1468,2,9,86.2,98
+V0568,Birch Personal Care Supply,Health & beauty,Import,Vietnam,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,45,89.2,94.7
+V0569,Evergreen Electronics International,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,50,87.1,94.1
+V0570,Mosaic Hardware Group,Hardware & garden,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,60,81.2,90.9
+V0571,Pacific Outdoor Corp.,Hardware & garden,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,43,85.2,92.9
+V0572,Granite Sports Co.,Sporting goods,Import,Bangladesh,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,55,82.3,95
+V0573,Golden Threads Corp.,Apparel,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,44,85.6,90.1
+V0574,Granite Electronics Supply,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,60,82.3,93
+V0575,Coastal Play Group,Toys & seasonal,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,43,85.3,94.4
+V0576,Tidewater Kitchen LLC,Kitchen,Import,Indonesia,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,46,79.9,91.2
+V0577,Willow Outdoor Supply,Hardware & garden,Domestic,USA,Valencia,CA,West ports,34.4436,-118.6095,2046,2,8,93.8,96.6
+V0578,Summit Woodworks Inc.,Furniture,Import,Bangladesh,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,56,77.5,92.7
+V0579,Golden Wellness Corp.,Health & beauty,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,68,85.7,96.2
+V0580,Pioneer Outfitters Inc.,Apparel,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,42,86.9,91.9
+V0581,Atlas Kitchen Corp.,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,53,88.4,93.9
+V0582,Liberty Electronics Corp.,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,58,77.3,92.8
+V0583,Brookfield Cookware Co.,Kitchen,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,59,86.8,92.9
+V0584,Horizon Toys Industries,Toys & seasonal,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,49,84.9,94.6
+V0585,Keystone Housewares Group,Kitchen,Import,Vietnam,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,51,83.1,96.5
+V0586,Keystone Home Ltd.,Home goods,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,64,83.8,91
+V0587,Riverbend Housewares International,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,60,82.1,91.7
+V0588,Elm Play Industries,Toys & seasonal,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,60,89,90.5
+V0589,Copper Digital Corp.,Electronics,Domestic,USA,Clearlake,CA,West ports,38.9582,-122.6264,2152,2,4,86.1,92.7
+V0590,Lakeshore Audio Supply,Electronics,Domestic,USA,Wenatchee,WA,West ports,47.4235,-120.3103,1917,2,16,95,95.9
+V0591,Meridian Toys Ltd.,Toys & seasonal,Domestic,USA,Saint George,UT,West ports,37.1041,-113.5841,1658,2,8,95.1,95
+V0592,Sandstone Audio International,Electronics,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,52,84.2,93.5
+V0593,Delta Home Industries,Home goods,Domestic,USA,Pasadena,CA,West ports,34.1478,-118.1445,2029,2,14,86.9,94.9
+V0594,Atlas Audio Ltd.,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,44,81.6,92.5
+V0595,Trailhead Housewares Supply,Home goods,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,51,81.1,94.3
+V0596,Coastal Threads Group,Apparel,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,63,83,89.1
+V0597,Sandstone Holiday LLC,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,54,84.1,94
+V0598,Westbrook Tech Co.,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,53,86,93.7
+V0599,Cedar Audio Supply,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,64,85.2,93.4
+V0600,Zenith Labs Inc.,Health & beauty,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,45,83.7,92.6
+V0601,Birch Toys Industries,Toys & seasonal,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,68,84.5,92.2
+V0602,Canyon Holiday Supply,Toys & seasonal,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,38,85.8,95.6
+V0603,Granite Tools International,Hardware & garden,Import,Mexico,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,59,82.7,93.8
+V0604,Orchard Housewares Supply,Home goods,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,44,74.5,94.6
+V0605,Orchard Cookware LLC,Kitchen,Domestic,USA,Thousand Oaks,CA,West ports,34.1706,-118.8376,2070,2,11,93,97.1
+V0606,Indigo Kitchen Industries,Kitchen,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,68,82.9,93.7
+V0607,Willow Personal Care Industries,Health & beauty,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,63,79.8,92.3
+V0608,Elm Woodworks LLC,Furniture,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,52,83.5,93.2
+V0609,Highland Beauty LLC,Health & beauty,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,62,79.7,94.5
+V0610,Evergreen Outdoor Ltd.,Hardware & garden,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,49,84.1,92.7
+V0611,Foxhall Electronics International,Electronics,Domestic,USA,El Cajon,CA,West ports,32.7948,-116.9625,2011,2,8,90.8,95.3
+V0612,Riverbend Home Mfg.,Home goods,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,53,79.8,95.7
+V0613,Golden Home Ltd.,Home goods,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,55,79.4,91.3
+V0614,Willow Threads Corp.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,49,84,96
+V0615,Highland Digital Industries,Electronics,Domestic,USA,Woodland,CA,West ports,38.6785,-121.7733,2108,2,4,87.6,94.8
+V0616,Coastal Apparel Industries,Apparel,Import,Vietnam,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,66,80.4,89.5
+V0617,Liberty Foods Mfg.,Consumables,Domestic,USA,Paradise,NV,West ports,36.0972,-115.1467,1783,2,8,92.5,96.3
+V0618,Prairie Threads Mfg.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,40,84.8,95.8
+V0619,Pinnacle Fitness LLC,Sporting goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,42,83.4,93.5
+V0620,Blue Ridge Digital International,Electronics,Import,Taiwan,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,38,84.4,94.4
+V0621,Brookfield Threads Industries,Apparel,Domestic,USA,Vista,CA,West ports,33.2,-117.2425,2012,2,10,91.4,96.1
+V0622,Lumen Wellness International,Health & beauty,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,41,78.5,93.6
+V0623,Oakmont Threads Co.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,67,86.3,93.6
+V0624,Delta Beauty Industries,Health & beauty,Import,Mexico,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,67,86.7,92.8
+V0625,Bright Apparel Inc.,Apparel,Domestic,USA,Merced,CA,West ports,37.3022,-120.483,2067,2,7,87.3,98.2
+V0626,Everline Seating Supply,Furniture,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,65,83,94.6
+V0627,Westbrook Threads Industries,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,65,83,92.9
+V0628,Meridian Play Industries,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,41,78.3,93.6
+V0629,Atlas Outdoors LLC,Sporting goods,Domestic,USA,Dixon,CA,West ports,38.4455,-121.8233,2117,2,3,89.9,94.1
+V0630,Mosaic Living Mfg.,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,59,90.1,95.4
+V0631,Pacific Tech Industries,Electronics,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,59,77.4,93.7
+V0632,Crescent Apparel International,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,42,81.2,93.2
+V0633,Everline Toys Ltd.,Toys & seasonal,Domestic,USA,Apple Valley,CA,West ports,34.5008,-117.1859,1959,2,14,87.7,93.7
+V0634,Valley Holiday Industries,Toys & seasonal,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,60,90.1,93.1
+V0635,Juniper Outfitters International,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,52,81.8,95.1
+V0636,Valley Outfitters LLC,Apparel,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,61,83,92.9
+V0637,Ironwood Digital LLC,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,58,82,90.4
+V0638,Atlas Living Industries,Home goods,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,66,88.4,91.3
+V0639,Coastal Casegoods Group,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,52,81.1,95.1
+V0640,Maple Play Supply,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,62,74.3,94.5
+V0641,Harbor Tech Industries,Electronics,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,66,90.3,94.8
+V0642,Meridian Housewares International,Home goods,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,57,80.6,91.7
+V0643,Apex Seating Group,Furniture,Domestic,USA,La Puente,CA,West ports,34.02,-117.9495,2022,2,14,91.9,96.3
+V0644,Apex Furniture Co.,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,66,87,93.7
+V0645,Westbrook Audio Supply,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,64,90.5,95.7
+V0646,Evergreen Audio International,Electronics,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,67,81.6,97.3
+V0647,Northline Audio LLC,Electronics,Import,Vietnam,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,39,81.1,93.6
+V0648,Nova Housewares Corp.,Kitchen,Domestic,USA,Queen Creek,AZ,West ports,33.2487,-111.6343,1682,2,9,88,93.9
+V0649,Brookfield Textiles Ltd.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,42,82,93
+V0650,Fairway Housewares Corp.,Home goods,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,52,85.8,92.8
+V0651,Indigo Home Supply,Home goods,Import,Taiwan,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,39,83.6,93.3
+V0652,Tidewater Tech Co.,Electronics,Domestic,USA,Issaquah,WA,West ports,47.5301,-122.0326,2011,2,7,99.2,96.9
+V0653,Crescent Threads Co.,Apparel,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,65,78.3,93.4
+V0654,Atlas Threads Inc.,Apparel,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,49,79.6,96.4
+V0655,Evergreen Woodworks Co.,Furniture,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,38,79.5,93.7
+V0656,Bright Beauty Mfg.,Health & beauty,Domestic,USA,Sunnyvale,CA,West ports,37.3688,-122.0363,2158,2,11,92.2,95.1
+V0657,Keystone Living Group,Home goods,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,60,84.9,90.8
+V0658,Lumen Audio Industries,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,53,81.9,94.7
+V0659,Canyon Cookware Ltd.,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,52,89.9,94.3
+V0660,Kestrel Paper Corp.,Consumables,Domestic,USA,Kent,WA,West ports,47.3809,-122.2348,2022,2,10,90.8,97.8
+V0661,Westbrook Seasonal Group,Toys & seasonal,Domestic,USA,Costa Mesa,CA,West ports,33.6411,-117.9187,2035,2,17,95.9,98
+V0662,Everline Textiles LLC,Apparel,Domestic,USA,Palm Desert,CA,West ports,33.7225,-116.377,1940,2,17,97.6,99.9
+V0663,Glacier Living Co.,Home goods,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,39,81.5,94.2
+V0664,Everline Tech Group,Electronics,Import,Indonesia,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,2,54,85.6,94.2
+V0665,Canyon Furniture Inc.,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,61,82.2,93.5
+V0666,Copper Electronics Industries,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,2,58,85.5,92.4
+V0667,Oakmont Living Mfg.,Home goods,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,2,40,80.4,91.4
+V0668,Prairie Décor Co.,Home goods,Import,Bangladesh,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,52,85.2,91.5
+V0669,Foxhall Living International,Home goods,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,2,18,91.2,95.2
+V0670,Driftwood Outdoors Industries,Sporting goods,Domestic,USA,Sanford,NC,Southeast,35.4799,-79.1803,742,2,5,99.5,94.4
+V0671,Brookfield Outdoors Supply,Sporting goods,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,43,91,94.1
+V0672,Trailhead Furniture Ltd.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,60,80.7,92.9
+V0673,Kestrel Apparel LLC,Apparel,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,2,11,87.4,96.3
+V0674,Birch Personal Care Inc.,Health & beauty,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,44,79.5,92.6
+V0675,Granite Threads LLC,Apparel,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,2,11,86.2,99.8
+V0676,Nova Home Corp.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,65,84.8,93.6
+V0677,Pinnacle Tools Corp.,Hardware & garden,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,55,78.6,93
+V0678,Vista Housewares Industries,Home goods,Domestic,USA,Winston-Salem,NC,Southeast,36.0999,-80.2442,658,2,4,94.7,97.1
+V0679,Canyon Woodworks Ltd.,Furniture,Domestic,USA,Douglasville,GA,Southeast,33.7515,-84.7477,682,2,14,94.3,98.1
+V0680,Keystone Home International,Home goods,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,2,9,88,96.1
+V0681,Meridian Casegoods Corp.,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,2,12,92.2,95.9
+V0682,Valley Foods Co.,Consumables,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,2,10,92.8,94.7
+V0683,Everline Outdoor Group,Hardware & garden,Domestic,USA,Spartanburg,SC,Southeast,34.9496,-81.9321,666,2,18,88.8,93.9
+V0684,Summit Décor Mfg.,Home goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,2,16,95.5,94.6
+V0685,Granite Décor Supply,Home goods,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,2,10,99.5,97.9
+V0686,Fairway Hardware Group,Hardware & garden,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,59,84.1,90.9
+V0687,Crescent Play Group,Toys & seasonal,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,67,81.5,95.1
+V0688,Apex Décor Co.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,46,83.2,89.9
+V0689,Highland Living Inc.,Home goods,Domestic,USA,Mobile,AL,Southeast,30.6944,-88.043,905,2,19,87.8,95.7
+V0690,Cobalt Living LLC,Home goods,Domestic,USA,Enterprise,AL,Southeast,31.3152,-85.8552,862,2,7,90.3,93.9
+V0691,Foxhall Household Industries,Consumables,Domestic,USA,Winston-Salem,NC,Southeast,36.0999,-80.2442,658,2,17,95.5,98.5
+V0692,Maple Home Mfg.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,66,80.1,93.9
+V0693,Foxhall Labs Group,Health & beauty,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,2,7,95.9,94
+V0694,Foxhall Woodworks Inc.,Furniture,Domestic,USA,Mountain Brook,AL,Southeast,33.5009,-86.7522,680,2,6,94.3,96.5
+V0695,Orchard Furniture Co.,Furniture,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,2,19,92.2,95.3
+V0696,Granite Living LLC,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,57,79.9,93.5
+V0697,Zenith Furniture Group,Furniture,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,2,7,96.1,95.1
+V0698,Union Household Group,Consumables,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,2,6,89.8,94.6
+V0699,Highland Seating Corp.,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,2,15,92.2,97.9
+V0700,Foxhall Décor Group,Home goods,Import,Bangladesh,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,60,85.4,93.5
+V0701,Cedar Living Corp.,Home goods,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,58,85.9,90.7
+V0702,Apex Casegoods Corp.,Furniture,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,66,85.7,89.4
+V0703,Foxhall Home Mfg.,Home goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,2,9,96.8,97.8
+V0704,Lakeshore Casegoods Inc.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,38,84.6,93.7
+V0705,Cobalt Woodworks Mfg.,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,2,13,88.7,94.7
+V0706,Tidewater Woodworks LLC,Furniture,Domestic,USA,Durham,NC,Southeast,35.994,-78.8986,726,2,18,95.7,98.6
+V0707,Heritage Décor Group,Home goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,2,6,92.6,95.7
+V0708,Kestrel Décor International,Home goods,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,47,87.8,93.8
+V0709,Pioneer Woodworks Industries,Furniture,Domestic,USA,North Augusta,SC,Southeast,33.5018,-81.9651,768,2,17,85.5,91.6
+V0710,Pacific Outdoors Ltd.,Sporting goods,Domestic,USA,Greensboro,NC,Southeast,36.0726,-79.792,680,2,13,92.1,100
+V0711,Liberty Décor Co.,Home goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,2,17,93.5,100
+V0712,Apex Textiles Co.,Apparel,Domestic,USA,Lumberton,NC,Southeast,34.6183,-79.0105,802,2,8,91.3,93.7
+V0713,Delta Beauty Mfg.,Health & beauty,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,51,79.8,94.9
+V0714,Highland Cookware Co.,Kitchen,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,45,85.6,94.8
+V0715,Tidewater Hardware Group,Hardware & garden,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,44,83.2,90.9
+V0716,Copper Athletics Inc.,Sporting goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,63,84.1,93
+V0717,Coastal Seating Inc.,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,2,11,90.9,94.2
+V0718,Kestrel Furniture Supply,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,52,94.5,92.4
+V0719,Liberty Paper Supply,Consumables,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,2,11,90,97.6
+V0720,Pacific Casegoods Supply,Furniture,Domestic,USA,Sumter,SC,Southeast,33.9204,-80.3415,793,2,3,89.2,96.2
+V0721,Westbrook Seating Supply,Furniture,Import,Bangladesh,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,76,85.1,93
+V0722,Horizon Furniture Industries,Furniture,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,2,14,87,95.2
+V0723,Vista Woodworks Co.,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,2,17,88.3,94.5
+V0724,Oakmont Paper International,Consumables,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,2,68,89.2,92.6
+V0725,Granite Casegoods Mfg.,Furniture,Domestic,USA,Thomasville,NC,Southeast,35.8826,-80.082,678,2,19,90.7,97.9
+V0726,Prairie Furniture Supply,Furniture,Domestic,USA,Jackson,TN,Southeast,35.6145,-88.814,512,2,6,93.2,97
+V0727,Crescent Digital Group,Electronics,Domestic,USA,Amarillo,TX,Gulf,35.222,-101.8313,1045,2,8,97.3,95.9
+V0728,Oakmont Fitness Ltd.,Sporting goods,Import,India,Port of Houston,TX,Gulf,29.73,-95.27,1101,2,70,80.7,95
+V0729,Indigo Foods Ltd.,Consumables,Domestic,USA,San Antonio,TX,Gulf,29.4241,-98.4936,1232,2,9,92.5,96.7
+V0730,Cobalt Toys Mfg.,Toys & seasonal,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,2,42,83,97.4
+V0731,Westbrook Kitchen Inc.,Kitchen,Import,Indonesia,Port of Houston,TX,Gulf,29.73,-95.27,1101,2,56,78,92.9
+V0732,Orchard Seasonal Corp.,Toys & seasonal,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,2,19,88,95
+V0733,Juniper Tech Mfg.,Electronics,Domestic,USA,Cedar Hill,TX,Gulf,32.5885,-96.9561,960,2,19,91.3,96.1
+V0734,Atlas Play Industries,Toys & seasonal,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,2,64,81.8,92.1
+V0735,Brookfield Paper Ltd.,Consumables,Domestic,USA,Victoria,TX,Gulf,28.8053,-97.0036,1223,2,14,91.4,95.9
+V0736,Heritage Electronics International,Electronics,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,2,54,79.7,92.8
+V0737,Quarry Household International,Consumables,Import,Taiwan,Port of Houston,TX,Gulf,29.73,-95.27,1101,2,60,81.8,94.4
+V0738,Valley Foods Supply,Consumables,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,2,52,82.9,89.7
+V0739,Glacier Textiles Inc.,Apparel,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,2,15,87,98.1
+V0740,Atlas Toys International,Toys & seasonal,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,2,13,94.8,95.5
+V0741,Northline Brands Co.,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,2,60,87.5,92.6
+V0742,Northline Garden Corp.,Hardware & garden,Domestic,USA,Springdale,AR,Gulf,36.1867,-94.1288,615,2,5,99.5,96
+V0743,Zenith Foods International,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,2,64,91,97.8
+V0744,Orchard Apparel Ltd.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,66,78.4,88.8
+V0745,Granite Brands International,Consumables,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,53,89.9,92.7
+V0746,Redwood Beauty International,Health & beauty,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,62,84.4,90.9
+V0747,Ironwood Personal Care Group,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,50,88,90.4
+V0748,Cobalt Toys Industries,Toys & seasonal,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,64,86.3,94.8
+V0749,Granite Threads International,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,66,82.4,94.2
+V0750,Valley Tech Industries,Electronics,Domestic,USA,Shrewsbury,MA,Northeast,42.2959,-71.7129,954,2,13,88.2,96.8
+V0751,Evergreen Home Ltd.,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,66,83.1,93.8
+V0752,Quarry Toys Ltd.,Toys & seasonal,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,64,81.9,95.1
+V0753,Pacific Garden Inc.,Hardware & garden,Domestic,USA,New York City,NY,Northeast,40.7143,-74.006,832,2,16,94,92.7
+V0754,Birch Electronics Mfg.,Electronics,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,2,15,88.5,93.2
+V0755,Sandstone Brands International,Consumables,Domestic,USA,East Harlem,NY,Northeast,40.7947,-73.9425,835,2,8,89.7,95.6
+V0756,Driftwood Paper Group,Consumables,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,2,18,92.9,93.4
+V0757,Valley Electronics International,Electronics,Domestic,USA,Rutherford,NJ,Northeast,40.8265,-74.1068,824,2,12,96.6,96.6
+V0758,Silverline Paper Supply,Consumables,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,39,81.1,93.2
+V0759,Harbor Décor Co.,Home goods,Domestic,USA,Braintree,MA,Northeast,42.2038,-71.0022,997,2,17,88.4,96.7
+V0760,Pinnacle Outfitters Co.,Apparel,Domestic,USA,Bethlehem,PA,Northeast,40.6259,-75.3705,751,2,15,92.8,93.2
+V0761,Lumen Play Ltd.,Toys & seasonal,Domestic,USA,Livingston,NJ,Northeast,40.7959,-74.3149,812,2,8,89.9,98
+V0762,Harbor Textiles Industries,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,40,84.4,92.9
+V0763,Fairway Paper Co.,Consumables,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,38,78.4,91.6
+V0764,Pinnacle Seasonal Inc.,Toys & seasonal,Import,Bangladesh,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,68,82.9,92.5
+V0765,Tidewater Décor International,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,41,82.4,97.2
+V0766,Foxhall Tech Industries,Electronics,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,54,80.4,91.9
+V0767,Tidewater Play Ltd.,Toys & seasonal,Import,Taiwan,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,65,82.6,90.3
+V0768,Everline Electronics Supply,Electronics,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,53,84.9,93.9
+V0769,Prairie Brands Ltd.,Consumables,Domestic,USA,Utica,NY,Northeast,43.1009,-75.2327,745,2,17,91.9,94.6
+V0770,Prairie Textiles LLC,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,59,86.9,93.5
+V0771,Sandstone Labs Group,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,55,87,93.9
+V0772,Vista Beauty Inc.,Health & beauty,Domestic,USA,Bethlehem,PA,Northeast,40.6259,-75.3705,751,2,6,96.7,95.4
+V0773,Prairie Apparel Mfg.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,67,82.7,93.1
+V0774,Golden Textiles LLC,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,66,82.2,96.7
+V0775,Birch Woodworks Group,Furniture,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,2,7,91.1,94.5
+V0776,Evergreen Wellness Corp.,Health & beauty,Domestic,USA,Edison,NJ,Northeast,40.5187,-74.4121,811,2,15,87.9,94.1
+V0777,Pacific Beauty Inc.,Health & beauty,Domestic,USA,Newton,MA,Northeast,42.337,-71.2092,984,2,12,97.3,94.8
+V0778,Heritage Threads Supply,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,49,79.5,90.4
+V0779,Glacier Beauty LLC,Health & beauty,Domestic,USA,Millville,NJ,Northeast,39.4021,-75.0393,797,2,8,98.4,96.1
+V0780,Quarry Personal Care Corp.,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,61,86.1,92.6
+V0781,Lakeshore Wellness Ltd.,Health & beauty,Domestic,USA,Framingham Center,MA,Northeast,42.2973,-71.437,971,2,7,95,97
+V0782,Elm Household International,Consumables,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,2,12,92.4,93.7
+V0783,Valley Tech Corp.,Electronics,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,59,82.6,93.4
+V0784,Evergreen Labs International,Health & beauty,Import,Indonesia,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,49,85,90.4
+V0785,Evergreen Apparel Inc.,Apparel,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,56,89.3,92
+V0786,Prairie Beauty International,Health & beauty,Import,Mexico,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,2,64,88.9,93.7
+V0787,Nova Tools Supply,Hardware & garden,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,2,19,85.6,96.4
+V0788,Foxhall Textiles Supply,Apparel,Domestic,USA,Lombard,IL,Great Lakes,41.88,-88.0078,23,2,6,91.2,96.8
+V0789,Orchard Apparel Corp.,Apparel,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,2,14,93.7,96.6
+V0790,Valley Cookware Industries,Kitchen,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,2,10,97.6,95.6
+V0791,Maple Paper Mfg.,Consumables,Domestic,USA,Wyoming,MI,Great Lakes,42.9134,-85.7053,142,2,8,90.9,96.9
+V0792,Quarry Labs Inc.,Health & beauty,Domestic,USA,Decatur,IL,Great Lakes,39.8403,-88.9548,184,2,8,92.5,98.3
+V0793,Indigo Décor Mfg.,Home goods,Domestic,USA,Bloomington,IL,Great Lakes,40.4842,-88.9937,140,2,10,92.4,97.9
+V0794,Lumen Beauty Ltd.,Health & beauty,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,14,95.4,93.9
+V0795,Willow Hardware LLC,Hardware & garden,Domestic,USA,West Bend,WI,Great Lakes,43.4253,-88.1834,129,2,4,84.5,100
+V0796,Coastal Woodworks Industries,Furniture,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,5,86.7,97.1
+V0797,Prairie Furniture Mfg.,Furniture,Domestic,USA,Glenview,IL,Great Lakes,42.0697,-87.7878,18,2,4,91.6,95.4
+V0798,Meridian Outdoor International,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,2,13,95.6,98.1
+V0799,Granite Personal Care Industries,Health & beauty,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,2,16,91.3,95.2
+V0800,Prairie Décor LLC,Home goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,2,4,91.5,92.2
+V0801,Pioneer Housewares International,Kitchen,Domestic,USA,Fairfield,OH,Great Lakes,39.3459,-84.5605,278,2,16,91,96
+V0802,Atlas Play Ltd.,Toys & seasonal,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,2,4,96.3,96.7
+V0803,Prairie Tools Group,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,17,89,95.2
+V0804,Fairway Outdoor Ltd.,Hardware & garden,Domestic,USA,Plymouth,MN,Great Lakes,45.0105,-93.4555,425,2,16,90.4,93.7
+V0805,Golden Décor Group,Home goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,2,9,92.3,99.3
+V0806,Liberty Casegoods Group,Furniture,Domestic,USA,Eastpointe,MI,Great Lakes,42.4684,-82.9555,284,2,16,90.7,96.8
+V0807,Delta Tools Co.,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,17,95.6,95.7
+V0808,Canyon Casegoods Group,Furniture,Domestic,USA,Zion,IL,Great Lakes,42.4461,-87.8328,48,2,8,92.5,96.2
+V0809,Golden Wellness LLC,Health & beauty,Domestic,USA,Skokie,IL,Great Lakes,42.0334,-87.7334,14,2,9,92.1,97.7
+V0810,Summit Personal Care Inc.,Health & beauty,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,2,12,95.1,94.1
+V0811,Keystone Décor Group,Home goods,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,2,6,90.6,95.3
+V0812,Liberty Outdoors Ltd.,Sporting goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,2,9,93.9,93.1
+V0813,Quarry Foods Supply,Consumables,Domestic,USA,Zionsville,IN,Great Lakes,39.9509,-86.2619,177,2,4,94.3,97.1
+V0814,Copper Home Supply,Home goods,Domestic,USA,New Haven,IN,Great Lakes,41.0706,-85.0144,171,2,9,94.9,96.7
+V0815,Coastal Casegoods Mfg.,Furniture,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,9,97.2,97.5
+V0816,Orchard Hardware Supply,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,2,7,94.4,92.8
+V0817,Nova Outdoor Supply,Hardware & garden,Domestic,USA,La Crosse,WI,Great Lakes,43.8014,-91.2396,264,2,15,84.9,97.2
+V0818,Canyon Foods Group,Consumables,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,10,99.5,97.8
+V0819,Orchard Garden International,Hardware & garden,Domestic,USA,Marion,OH,Great Lakes,40.5887,-83.1285,293,2,7,91.5,99.5
+V0820,Atlas Housewares Mfg.,Home goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,8,92.2,94.6
+V0821,Fairway Décor Co.,Home goods,Domestic,USA,Newark,OH,Great Lakes,40.0581,-82.4013,351,2,10,93.4,96.1
+V0822,Cobalt Seating Group,Furniture,Domestic,USA,Menasha,WI,Great Lakes,44.2022,-88.4465,194,2,11,95.7,92.3
+V0823,Everline Casegoods Group,Furniture,Domestic,USA,Chicago,IL,Great Lakes,41.85,-87.65,3,2,11,96.7,93.8
+V0824,Copper Digital Co.,Electronics,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,18,99.1,94.4
+V0825,Blue Ridge Household Corp.,Consumables,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,2,18,90.1,95.4
+V0826,Coastal Casegoods Corp.,Furniture,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,2,6,95.5,95
+V0827,Riverbend Living Inc.,Home goods,Domestic,USA,Michigan City,IN,Great Lakes,41.7075,-86.895,46,2,9,92.3,96.3
+V0828,Cedar Sports Supply,Sporting goods,Domestic,USA,Kalamazoo,MI,Great Lakes,42.2917,-85.5872,127,2,9,92.2,94.9
+V0829,Driftwood Tech LLC,Electronics,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,2,6,94.7,97
+V0830,Blue Ridge Foods Industries,Consumables,Domestic,USA,De Pere,WI,Great Lakes,44.4489,-88.0604,209,2,6,89.1,96.1
+V0831,Highland Threads International,Apparel,Domestic,USA,Solon,OH,Great Lakes,41.3898,-81.4412,376,2,13,91,94.2
+V0832,Kestrel Foods Corp.,Consumables,Domestic,USA,Chicago,IL,Great Lakes,41.85,-87.65,3,2,12,89.8,100
+V0833,Vista Furniture Supply,Furniture,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,2,15,92.8,97.1
+V0834,Trailhead Household Corp.,Consumables,Domestic,USA,DeKalb,IL,Great Lakes,41.9295,-88.7504,68,2,19,93.2,96
+V0835,Apex Housewares Co.,Home goods,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,2,7,95.3,93.8
+V0836,Prairie Seating LLC,Furniture,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,4,94.8,95
+V0837,Vista Garden Ltd.,Hardware & garden,Domestic,USA,Saint Paul,MN,Great Lakes,44.9444,-93.0933,405,2,15,98.9,97.9
+V0838,Harbor Brands Ltd.,Consumables,Domestic,USA,Hudson,OH,Great Lakes,41.2401,-81.4407,378,2,11,86.7,95.2
+V0839,Coastal Décor Group,Home goods,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,2,18,91.4,97.2
+V0840,Fairway Tools Industries,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,13,94.6,95.2
+V0841,Zenith Furniture Corp.,Furniture,Domestic,USA,Frankfort,IL,Great Lakes,41.4959,-87.8487,34,2,13,95.2,96
+V0842,Atlas Foods Supply,Consumables,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,9,91.8,93.1
+V0843,Indigo Woodworks LLC,Furniture,Domestic,USA,Taylor,MI,Great Lakes,42.2409,-83.2696,263,2,7,91.2,95.1
+V0844,Kestrel Outfitters Corp.,Apparel,Domestic,USA,Stow,OH,Great Lakes,41.1595,-81.4404,379,2,8,89.8,97.1
+V0845,Blue Ridge Toys Supply,Toys & seasonal,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,2,9,92.4,96.3
+V0846,Bright Outdoor Co.,Hardware & garden,Domestic,USA,Shelby,MI,Great Lakes,42.6709,-83.033,282,2,8,91.2,95.9
+V0847,Glacier Garden Supply,Hardware & garden,Domestic,USA,Round Lake Beach,IL,Great Lakes,42.3717,-88.0901,49,2,7,86.9,95.8
+V0848,Meridian Beauty Inc.,Health & beauty,Domestic,USA,Red Wing,MN,Great Lakes,44.5625,-92.5338,361,2,14,90.3,96.7
+V0849,Atlas Housewares Corp.,Kitchen,Domestic,USA,Milwaukee,WI,Great Lakes,43.0389,-87.9065,95,2,18,95.3,96.2
+V0850,Foxhall Electronics Ltd.,Electronics,Domestic,USA,New Hope,MN,Great Lakes,45.038,-93.3866,423,2,8,92.3,97.1
+V0851,Orchard Apparel International,Apparel,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,2,12,89,100
+V0852,Union Hardware Inc.,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,2,9,91.9,91.3
+V0853,Vista Garden Industries,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,2,14,86.2,97.1
+V0854,Meridian Beauty Co.,Health & beauty,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,2,8,96.6,97.6
+V0855,Keystone Brands LLC,Consumables,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,2,5,96.7,95.3
+V0856,Union Digital Supply,Electronics,Domestic,USA,Spring Valley,NV,West ports,36.108,-115.245,1788,1,18,91,96.9
+V0857,Everline Tech LLC,Electronics,Domestic,USA,Atwater,CA,West ports,37.3477,-120.6091,2073,1,7,93.4,99
+V0858,Delta Housewares Corp.,Kitchen,Import,Vietnam,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,42,81.4,95.5
+V0859,Lumen Tech Inc.,Electronics,Import,Mexico,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,42,84.9,91.4
+V0860,Foxhall Audio Co.,Electronics,Domestic,USA,Las Vegas,NV,West ports,36.175,-115.1372,1780,1,12,87.5,98.9
+V0861,Willow Housewares Group,Home goods,Domestic,USA,Pittsburg,CA,West ports,38.028,-121.8847,2131,1,17,89.8,95.3
+V0862,Oakmont Housewares Supply,Home goods,Domestic,USA,Olympia,WA,West ports,47.0379,-122.9007,2059,1,7,90.1,94.8
+V0863,Kestrel Audio International,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,40,84.7,91
+V0864,Atlas Brands Corp.,Consumables,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,44,86.7,92.7
+V0865,Sterling Cookware LLC,Kitchen,Import,Taiwan,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,49,91.3,96.8
+V0866,Valley Textiles Industries,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,49,78.2,94.1
+V0867,Zenith Kitchen Inc.,Kitchen,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,57,86.7,94.8
+V0868,Brookfield Apparel Inc.,Apparel,Domestic,USA,Federal Way,WA,West ports,47.3223,-122.3126,2027,1,6,89,97.9
+V0869,Lakeshore Kitchen Supply,Kitchen,Domestic,USA,Payson,AZ,West ports,34.2309,-111.3251,1623,1,8,93.2,96.6
+V0870,Harbor Toys Supply,Toys & seasonal,Domestic,USA,Logan,UT,West ports,41.7355,-111.8344,1454,1,11,94.4,93.9
+V0871,Keystone Foods Co.,Consumables,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,50,80.5,94.1
+V0872,Indigo Textiles Supply,Apparel,Domestic,USA,Bremerton,WA,West ports,47.5673,-122.6326,2044,1,4,90.1,96.6
+V0873,Foxhall Toys Corp.,Toys & seasonal,Domestic,USA,Downey,CA,West ports,33.94,-118.1326,2036,1,5,97.1,96.6
+V0874,Cedar Personal Care Ltd.,Health & beauty,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,43,87.1,91.3
+V0875,Atlas Tableware Industries,Kitchen,Import,Indonesia,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,50,79.1,94.5
+V0876,Crescent Audio Supply,Electronics,Import,Vietnam,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,67,82.6,94.8
+V0877,Oakmont Housewares Inc.,Kitchen,Import,Bangladesh,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,59,80.6,92.4
+V0878,Atlas Tech Industries,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,56,82.3,94
+V0879,Trailhead Woodworks Supply,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,59,87.1,94.6
+V0880,Bright Play Co.,Toys & seasonal,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,45,86.2,92.1
+V0881,Heritage Digital Inc.,Electronics,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,52,86.2,88.9
+V0882,Elm Kitchen Supply,Kitchen,Domestic,USA,Paramount,CA,West ports,33.8895,-118.1598,2040,1,13,94.1,92.6
+V0883,Juniper Athletics Corp.,Sporting goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,62,83.5,93.9
+V0884,Orchard Housewares Corp.,Home goods,Domestic,USA,Hayward,CA,West ports,37.6688,-122.0808,2153,1,12,93.1,97.1
+V0885,Indigo Sports Inc.,Sporting goods,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,64,89.7,91.9
+V0886,Lumen Electronics International,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,61,86.9,92.7
+V0887,Indigo Living Supply,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,39,84.8,91.4
+V0888,Northline Audio Ltd.,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,40,84.4,94.9
+V0889,Brookfield Garden Co.,Hardware & garden,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,44,85.5,94.7
+V0890,Cobalt Athletics Corp.,Sporting goods,Import,Bangladesh,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,69,81.6,90.6
+V0891,Tidewater Holiday Supply,Toys & seasonal,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,62,80.1,95.2
+V0892,Coastal Digital Corp.,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,49,85.1,93.4
+V0893,Blue Ridge Tech Co.,Electronics,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,59,84.1,91.3
+V0894,Birch Apparel Mfg.,Apparel,Domestic,USA,Pleasant Grove,UT,West ports,40.3641,-111.7385,1469,1,17,90.7,96.7
+V0895,Evergreen Casegoods LLC,Furniture,Import,Vietnam,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,43,85.8,92.9
+V0896,Blue Ridge Play Corp.,Toys & seasonal,Import,Indonesia,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,55,77.2,93.7
+V0897,Birch Household Co.,Consumables,Import,Mexico,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,47,81.2,95.8
+V0898,Sterling Wellness Industries,Health & beauty,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,60,85.3,91.9
+V0899,Lakeshore Beauty Industries,Health & beauty,Import,India,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,71,79.7,93.6
+V0900,Pioneer Play Inc.,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,58,80.2,93.4
+V0901,Harbor Audio Industries,Electronics,Domestic,USA,Apache Junction,AZ,West ports,33.4151,-111.5496,1670,1,9,96.1,95.3
+V0902,Highland Electronics Group,Electronics,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,70,81.9,96.6
+V0903,Evergreen Apparel International,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,43,81.4,94.8
+V0904,Lakeshore Audio Corp.,Electronics,Domestic,USA,Altadena,CA,West ports,34.1897,-118.1312,2027,1,13,87.4,95.4
+V0905,Nova Threads Co.,Apparel,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,66,76.6,94.6
+V0906,Apex Décor Group,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,55,83.7,93.5
+V0907,Foxhall Play International,Toys & seasonal,Import,Indonesia,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,48,79.6,91.4
+V0908,Westbrook Wellness Supply,Health & beauty,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,39,82.5,91.5
+V0909,Cedar Décor International,Home goods,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,50,81,92.2
+V0910,Foxhall Seasonal Ltd.,Toys & seasonal,Import,India,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,74,83.6,97.4
+V0911,Highland Labs Ltd.,Health & beauty,Import,Bangladesh,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,74,82.3,92
+V0912,Cedar Décor Mfg.,Home goods,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,45,82.3,92.7
+V0913,Valley Seasonal LLC,Toys & seasonal,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,59,88.4,91.8
+V0914,Summit Electronics Group,Electronics,Import,India,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,68,88.1,90.2
+V0915,Tidewater Labs Industries,Health & beauty,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,65,79.4,94
+V0916,Pioneer Toys Industries,Toys & seasonal,Domestic,USA,Centerville,UT,West ports,40.918,-111.8722,1467,1,15,90.7,99.5
+V0917,Zenith Seasonal Inc.,Toys & seasonal,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,53,86.2,90.1
+V0918,Prairie Apparel Inc.,Apparel,Domestic,USA,Glendale,AZ,West ports,33.5386,-112.186,1701,1,17,88,92.3
+V0919,Canyon Digital Ltd.,Electronics,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,54,79.5,92.3
+V0920,Union Outfitters Group,Apparel,Import,Vietnam,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,57,90.4,89.7
+V0921,Mosaic Play LLC,Toys & seasonal,Import,Taiwan,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,61,77.6,92.5
+V0922,Granite Play Co.,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,45,79.7,93.4
+V0923,Valley Apparel Industries,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,39,80.5,94.6
+V0924,Pinnacle Home Mfg.,Home goods,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,60,78.5,90.1
+V0925,Westbrook Kitchen Co.,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,67,80.9,90.6
+V0926,Foxhall Seasonal Industries,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,56,87.2,93.6
+V0927,Heritage Household LLC,Consumables,Import,Mexico,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,43,82.2,95.2
+V0928,Prairie Textiles Supply,Apparel,Domestic,USA,Hillsboro,OR,West ports,45.5229,-122.9898,2071,1,6,90.1,96.4
+V0929,Zenith Outdoor Corp.,Hardware & garden,Import,Bangladesh,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,54,86.8,92.2
+V0930,Summit Home Co.,Home goods,Import,Vietnam,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,45,82.5,92.7
+V0931,Harbor Audio Ltd.,Electronics,Domestic,USA,Deer Valley,AZ,West ports,33.6839,-112.1349,1693,1,6,87.1,92
+V0932,Mosaic Play Mfg.,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,42,84.3,93.7
+V0933,Copper Textiles LLC,Apparel,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,68,80.5,90.3
+V0934,Mosaic Living Industries,Home goods,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,56,84.5,92.1
+V0935,Union Tech Inc.,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,58,79.4,93.2
+V0936,Riverbend Digital LLC,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,67,87.1,94.2
+V0937,Horizon Brands LLC,Consumables,Import,India,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,65,81.1,93.3
+V0938,Cedar Textiles Co.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,63,84.5,93.7
+V0939,Union Holiday LLC,Toys & seasonal,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,48,78.4,93.5
+V0940,Summit Play Group,Toys & seasonal,Import,Indonesia,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,62,84.7,93.4
+V0941,Bright Toys Ltd.,Toys & seasonal,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,67,86,93.7
+V0942,Orchard Audio Inc.,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,54,85.7,94.2
+V0943,Ironwood Beauty Industries,Health & beauty,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,47,87.1,95.8
+V0944,Driftwood Holiday Inc.,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,62,82,95.2
+V0945,Highland Personal Care Inc.,Health & beauty,Domestic,USA,Chico,CA,West ports,39.7285,-121.8375,2087,1,9,91.4,94.1
+V0946,Delta Electronics International,Electronics,Import,Indonesia,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,48,85.4,93.8
+V0947,Lumen Electronics LLC,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,53,82.4,93
+V0948,Northline Seasonal Ltd.,Toys & seasonal,Domestic,USA,Casas Adobes,AZ,West ports,32.3234,-110.9951,1685,1,13,83.1,94.9
+V0949,Blue Ridge Threads International,Apparel,Domestic,USA,Woodburn,OR,West ports,45.1437,-122.8554,2066,1,10,91,93.5
+V0950,Birch Home International,Home goods,Import,Vietnam,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,52,79.7,94.4
+V0951,Meridian Fitness Ltd.,Sporting goods,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,64,83,92.6
+V0952,Keystone Apparel Inc.,Apparel,Domestic,USA,Santa Maria,CA,West ports,34.953,-120.4357,2138,1,16,92.1,99.6
+V0953,Zenith Home Group,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,51,84.5,92.2
+V0954,Driftwood Seating Industries,Furniture,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,66,88.3,94
+V0955,Horizon Furniture Corp.,Furniture,Domestic,USA,Maple Valley,WA,West ports,47.3927,-122.0464,2012,1,17,91.6,94.9
+V0956,Golden Home Group,Home goods,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,63,79.8,93
+V0957,Silverline Audio LLC,Electronics,Import,Bangladesh,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,60,79.5,95.8
+V0958,Heritage Décor Co.,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,48,87.5,94.3
+V0959,Golden Electronics Ltd.,Electronics,Domestic,USA,Lynwood,CA,West ports,33.9303,-118.2115,2041,1,10,87.5,98.4
+V0960,Riverbend Garden Supply,Hardware & garden,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,53,83.1,90.9
+V0961,Quarry Apparel Supply,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,44,76.9,91.4
+V0962,Crescent Décor Mfg.,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,50,82.3,94.2
+V0963,Northline Labs Mfg.,Health & beauty,Domestic,USA,Fairwood,WA,West ports,47.4484,-122.1573,2018,1,13,93.6,95.4
+V0964,Lumen Cookware Ltd.,Kitchen,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,54,87.1,88.4
+V0965,Indigo Toys International,Toys & seasonal,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,44,81,92.7
+V0966,Silverline Seasonal Inc.,Toys & seasonal,Import,China,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,62,84.4,90.4
+V0967,Heritage Audio Group,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,44,87.9,91.4
+V0968,Ironwood Audio Corp.,Electronics,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,39,92.1,95.4
+V0969,Kestrel Electronics International,Electronics,Import,China,Port of Oakland,CA,West ports,37.8,-122.32,2164,1,42,83.6,92
+V0970,Trailhead Living International,Home goods,Domestic,USA,Ahwatukee Foothills,AZ,West ports,33.3417,-111.984,1698,1,8,86.9,97.2
+V0971,Prairie Décor Industries,Home goods,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,67,88.6,94.9
+V0972,Willow Cookware Ltd.,Kitchen,Domestic,USA,San Bruno,CA,West ports,37.6305,-122.4111,2174,1,13,90,94.7
+V0973,Riverbend Toys Ltd.,Toys & seasonal,Import,Vietnam,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,53,83.8,92.2
+V0974,Blue Ridge Tech Inc.,Electronics,Domestic,USA,Las Vegas,NV,West ports,36.175,-115.1372,1780,1,3,92.1,95.2
+V0975,Sterling Audio Inc.,Electronics,Import,India,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,56,82.7,94.3
+V0976,Sterling Outfitters Co.,Apparel,Import,China,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,57,78.1,95.4
+V0977,Mosaic Tech Inc.,Electronics,Import,Vietnam,Port of Tacoma/Seattle,WA,West ports,47.27,-122.41,2032,1,41,87.7,93.1
+V0978,Kestrel Holiday Supply,Toys & seasonal,Import,Taiwan,Port of Los Angeles/Long Beach,CA,West ports,33.74,-118.26,2051,1,54,89.9,94
+V0979,Bright Woodworks Mfg.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,54,73.1,94.2
+V0980,Pinnacle Outdoor Ltd.,Hardware & garden,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,1,13,90.4,92.7
+V0981,Brookfield Outdoors Inc.,Sporting goods,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,1,16,91.1,96.1
+V0982,Bright Labs Industries,Health & beauty,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,62,83.9,92.7
+V0983,Willow Housewares Supply,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,61,81.6,94.2
+V0984,Silverline Audio Co.,Electronics,Import,Taiwan,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,64,90.2,94.4
+V0985,Copper Living Group,Home goods,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,1,16,93.4,95.9
+V0986,Vista Casegoods Group,Furniture,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,1,6,84.2,97.8
+V0987,Quarry Paper Supply,Consumables,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,43,85.2,92.8
+V0988,Vista Seating International,Furniture,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,69,91.4,94.2
+V0989,Apex Audio Ltd.,Electronics,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,40,83.8,91.6
+V0990,Highland Seating Supply,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,18,93.3,96.7
+V0991,Crescent Digital Co.,Electronics,Domestic,USA,Lebanon,TN,Southeast,36.2081,-86.2911,466,1,9,91.4,95.5
+V0992,Redwood Athletics Mfg.,Sporting goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,56,85.5,91.3
+V0993,Apex Tools LLC,Hardware & garden,Import,Taiwan,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,44,80.9,92.8
+V0994,Sandstone Décor Industries,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,65,83.1,89.1
+V0995,Mosaic Household International,Consumables,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,44,81.3,93.2
+V0996,Harbor Furniture Co.,Furniture,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,67,83.5,97
+V0997,Westbrook Tableware Corp.,Kitchen,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,56,83.5,93.2
+V0998,Elm Brands Group,Consumables,Domestic,USA,Germantown,TN,Southeast,35.0868,-89.8101,566,1,6,86.1,91
+V0999,Trailhead Personal Care Corp.,Health & beauty,Domestic,USA,Griffin,GA,Southeast,33.2468,-84.2641,730,1,6,94.4,94
+V1000,Sterling Kitchen Mfg.,Kitchen,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,64,86.1,93
+V1001,Sandstone Furniture Mfg.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,51,90,95.6
+V1002,Heritage Digital Ltd.,Electronics,Domestic,USA,Lexington,NC,Southeast,35.824,-80.2534,674,1,13,94.4,96.2
+V1003,Cedar Housewares Industries,Home goods,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,16,86.8,94.5
+V1004,Cobalt Furniture Industries,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,49,81.2,94.8
+V1005,Meridian Décor Corp.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,67,83,88.9
+V1006,Canyon Woodworks Industries,Furniture,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,14,97.2,93
+V1007,Fairway Holiday Corp.,Toys & seasonal,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,1,16,90.9,96.7
+V1008,Everline Woodworks Group,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,17,90.6,96.2
+V1009,Quarry Furniture Group,Furniture,Import,Taiwan,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,65,87.5,92.6
+V1010,Union Outfitters Supply,Apparel,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,58,91.3,92.8
+V1011,Delta Furniture Co.,Furniture,Domestic,USA,Matthews,NC,Southeast,35.1168,-80.7237,699,1,9,95.2,96.3
+V1012,Vista Wellness LLC,Health & beauty,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,62,81.5,93.3
+V1013,Delta Play Corp.,Toys & seasonal,Domestic,USA,Asheville,NC,Southeast,35.6009,-82.554,600,1,12,94.9,98.9
+V1014,Kestrel Garden International,Hardware & garden,Domestic,USA,Milton,GA,Southeast,34.1322,-84.3007,661,1,15,97.7,96.3
+V1015,Liberty Fitness Co.,Sporting goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,46,83.9,92.7
+V1016,Granite Tableware Corp.,Kitchen,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,15,97.1,98.1
+V1017,Pioneer Garden International,Hardware & garden,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,16,91.7,97.7
+V1018,Granite Tableware Ltd.,Kitchen,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,10,88.6,95.9
+V1019,Keystone Furniture Mfg.,Furniture,Domestic,USA,Mobile,AL,Southeast,30.6944,-88.043,905,1,16,90.4,98.4
+V1020,Coastal Seating Industries,Furniture,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,1,7,93.7,94
+V1021,Tidewater Casegoods Industries,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,56,84.1,95.2
+V1022,Copper Living Co.,Home goods,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,55,85,93
+V1023,Indigo Beauty International,Health & beauty,Domestic,USA,Stallings,NC,Southeast,35.0907,-80.6862,702,1,13,91.4,95.1
+V1024,Ironwood Home International,Home goods,Domestic,USA,Homewood,AL,Southeast,33.4718,-86.8008,682,1,15,97.6,98.2
+V1025,Juniper Outfitters Inc.,Apparel,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,43,83.1,94.1
+V1026,Meridian Furniture Corp.,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,9,95.3,97.6
+V1027,Westbrook Furniture International,Furniture,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,17,91.6,98.9
+V1028,Ironwood Seating Corp.,Furniture,Import,Bangladesh,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,55,88.5,92.3
+V1029,Delta Home Inc.,Home goods,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,54,81.8,91.4
+V1030,Glacier Living Ltd.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,67,88,95.3
+V1031,Silverline Home Mfg.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,52,82.5,91.2
+V1032,Copper Hardware Supply,Hardware & garden,Domestic,USA,North Atlanta,GA,Southeast,33.8651,-84.3366,681,1,13,94.3,95.1
+V1033,Redwood Home Co.,Home goods,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,47,79.7,92.7
+V1034,Driftwood Cookware Inc.,Kitchen,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,42,80.2,92.2
+V1035,Lumen Wellness Supply,Health & beauty,Domestic,USA,Stockbridge,GA,Southeast,33.5443,-84.2338,708,1,18,92.7,98.8
+V1036,Elm Outfitters Corp.,Apparel,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,53,84.3,91.8
+V1037,Summit Seating Industries,Furniture,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,15,93.2,95.3
+V1038,Cobalt Seating Co.,Furniture,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,1,9,88.6,97.5
+V1039,Oakmont Toys Corp.,Toys & seasonal,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,1,12,96.2,96.7
+V1040,Birch Threads Industries,Apparel,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,51,77.1,94.3
+V1041,Pinnacle Digital Co.,Electronics,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,1,18,87.8,95.8
+V1042,Oakmont Outdoor Inc.,Hardware & garden,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,4,95.7,96.2
+V1043,Lakeshore Furniture International,Furniture,Domestic,USA,Gainesville,GA,Southeast,34.2979,-83.8241,659,1,16,91.1,96.1
+V1044,Juniper Audio Co.,Electronics,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,17,93.1,98.5
+V1045,Silverline Beauty Ltd.,Health & beauty,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,46,87.6,93.7
+V1046,Kestrel Home Inc.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,61,90.6,93.7
+V1047,Blue Ridge Cookware Inc.,Kitchen,Domestic,USA,Charleston,SC,Southeast,32.7766,-79.9309,886,1,3,87.8,96.4
+V1048,Blue Ridge Living Mfg.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,38,85.8,96.1
+V1049,Prairie Casegoods Group,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,40,79.9,94.1
+V1050,Pioneer Woodworks Corp.,Furniture,Domestic,USA,Hilton Head,SC,Southeast,32.2163,-80.7526,898,1,13,88,94.1
+V1051,Foxhall Woodworks Ltd.,Furniture,Domestic,USA,Morganton,NC,Southeast,35.7454,-81.6848,621,1,18,95.9,94
+V1052,Indigo Furniture Industries,Furniture,Domestic,USA,Decatur,AL,Southeast,34.6059,-86.9833,589,1,14,89.7,94.1
+V1053,Mosaic Housewares Corp.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,47,75.9,93.6
+V1054,Golden Hardware Supply,Hardware & garden,Domestic,USA,Hendersonville,TN,Southeast,36.3048,-86.62,455,1,12,93.6,97.6
+V1055,Valley Décor International,Home goods,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,1,6,85.2,94.6
+V1056,Birch Living Ltd.,Home goods,Domestic,USA,Goose Creek,SC,Southeast,32.981,-80.0326,868,1,9,91.6,95.4
+V1057,Union Apparel Inc.,Apparel,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,11,94.5,96.1
+V1058,Westbrook Décor Co.,Home goods,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,1,7,87.8,95.6
+V1059,Cobalt Home Co.,Home goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,14,90.6,96.7
+V1060,Golden Labs International,Health & beauty,Domestic,USA,Millbrook,AL,Southeast,32.4799,-86.3619,764,1,6,97.6,94.1
+V1061,Delta Sports Mfg.,Sporting goods,Domestic,USA,Charlotte,NC,Southeast,35.2271,-80.8431,687,1,17,95.2,98.6
+V1062,Northline Home Supply,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,43,84,96
+V1063,Summit Casegoods Co.,Furniture,Domestic,USA,LaGrange,GA,Southeast,33.0393,-85.0313,734,1,11,94.5,98.7
+V1064,Westbrook Tools Industries,Hardware & garden,Domestic,USA,Cleveland,TN,Southeast,35.1595,-84.8766,570,1,14,94.7,96.5
+V1065,Pacific Cookware Group,Kitchen,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,48,78.9,93.5
+V1066,Juniper Casegoods Co.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,54,82.6,94.1
+V1067,Cedar Audio LLC,Electronics,Domestic,USA,Leland,NC,Southeast,34.2563,-78.0447,866,1,9,93.9,96
+V1068,Lumen Living LLC,Home goods,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,18,96.1,100
+V1069,Maple Foods Mfg.,Consumables,Domestic,USA,East Chattanooga,TN,Southeast,35.0654,-85.2491,571,1,16,90.1,98.7
+V1070,Summit Woodworks Industries,Furniture,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,50,84.2,92.7
+V1071,Northline Kitchen Inc.,Kitchen,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,52,83,90.9
+V1072,Highland Casegoods Co.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,51,82.4,94.3
+V1073,Blue Ridge Paper LLC,Consumables,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,47,86.4,93.8
+V1074,Lumen Foods Co.,Consumables,Domestic,USA,Charlotte,NC,Southeast,35.2271,-80.8431,687,1,6,97.6,94.1
+V1075,Pacific Furniture Ltd.,Furniture,Domestic,USA,Tucker,GA,Southeast,33.8546,-84.2171,684,1,5,92.5,97
+V1076,Ironwood Seating Mfg.,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,12,88.4,95
+V1077,Keystone Beauty LLC,Health & beauty,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,78,80.7,89.8
+V1078,Nova Brands Group,Consumables,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,48,85.5,92.8
+V1079,Tidewater Woodworks Group,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,64,85.6,94.3
+V1080,Pinnacle Wellness Inc.,Health & beauty,Domestic,USA,Gallatin,TN,Southeast,36.3884,-86.4467,450,1,5,95.4,95.6
+V1081,Union Home LLC,Home goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,14,93.4,96.6
+V1082,Sterling Furniture Supply,Furniture,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,59,88,93.9
+V1083,Oakmont Paper Inc.,Consumables,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,12,95.3,96.1
+V1084,Northline Casegoods Ltd.,Furniture,Domestic,USA,Charlotte,NC,Southeast,35.2271,-80.8431,687,1,7,93.3,95.9
+V1085,Driftwood Living Inc.,Home goods,Domestic,USA,Sevierville,TN,Southeast,35.8681,-83.5618,549,1,6,95.3,92.9
+V1086,Meridian Home Mfg.,Home goods,Domestic,USA,Myrtle Beach,SC,Southeast,33.6891,-78.8867,865,1,9,97.2,95.4
+V1087,Ironwood Cookware Co.,Kitchen,Domestic,USA,Roswell,GA,Southeast,34.0232,-84.3616,668,1,17,96.4,98.1
+V1088,Glacier Casegoods Mfg.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,59,84.6,92.1
+V1089,Mosaic Seating Industries,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,68,89.6,94.2
+V1090,Prairie Tools Ltd.,Hardware & garden,Domestic,USA,Gallatin,TN,Southeast,36.3884,-86.4467,450,1,4,88,95.4
+V1091,Sterling Paper International,Consumables,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,42,86.1,91.5
+V1092,Atlas Beauty LLC,Health & beauty,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,14,90,96
+V1093,Canyon Furniture Industries,Furniture,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,9,90.9,96.9
+V1094,Blue Ridge Kitchen Ltd.,Kitchen,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,67,84.6,93.9
+V1095,Juniper Home Inc.,Home goods,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,1,4,81,97.2
+V1096,Apex Fitness Corp.,Sporting goods,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,48,90.6,88.3
+V1097,Trailhead Home Mfg.,Home goods,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,7,88.8,96.9
+V1098,Vista Wellness Industries,Health & beauty,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,47,81.3,94.1
+V1099,Silverline Seasonal Co.,Toys & seasonal,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,76,85.4,94.1
+V1100,Tidewater Threads Supply,Apparel,Domestic,USA,Columbia,SC,Southeast,34.0007,-81.0348,763,1,8,89,94
+V1101,Birch Wellness International,Health & beauty,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,54,83.9,89.7
+V1102,Driftwood Outfitters Corp.,Apparel,Import,Taiwan,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,59,88.5,94
+V1103,Keystone Home Corp.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,57,79.4,94.9
+V1104,Trailhead Electronics Inc.,Electronics,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,64,85.9,91.6
+V1105,Summit Casegoods Mfg.,Furniture,Domestic,USA,LaGrange,GA,Southeast,33.0393,-85.0313,734,1,18,95,96.1
+V1106,Cobalt Brands Corp.,Consumables,Domestic,USA,Conyers,GA,Southeast,33.6676,-84.0177,703,1,12,92.3,97.2
+V1107,Birch Play Ltd.,Toys & seasonal,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,67,92.8,92.1
+V1108,Cobalt Woodworks Supply,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,41,84.3,96
+V1109,Granite Athletics Supply,Sporting goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,12,88.5,94
+V1110,Riverbend Textiles Corp.,Apparel,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,1,14,90.3,93.7
+V1111,Indigo Garden Industries,Hardware & garden,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,66,83.6,94.3
+V1112,Union Living International,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,39,83.7,97.1
+V1113,Meridian Outdoor Industries,Hardware & garden,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,64,85.2,90.6
+V1114,Oakmont Beauty Corp.,Health & beauty,Domestic,USA,Winston-Salem,NC,Southeast,36.0999,-80.2442,658,1,13,91.4,95.8
+V1115,Harbor Décor Inc.,Home goods,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,4,88.4,95.3
+V1116,Highland Casegoods International,Furniture,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,1,15,95.3,97.6
+V1117,Ironwood Garden Ltd.,Hardware & garden,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,63,88.9,93
+V1118,Birch Casegoods Industries,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,12,86.8,95.9
+V1119,Sandstone Woodworks International,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,58,83.7,92.3
+V1120,Ironwood Holiday Industries,Toys & seasonal,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,1,7,88.2,98
+V1121,Vista Décor Corp.,Home goods,Domestic,USA,Apex,NC,Southeast,35.7326,-78.8503,743,1,12,89.8,96.3
+V1122,Cedar Living Mfg.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,41,88.7,93.5
+V1123,Lumen Housewares Corp.,Home goods,Domestic,USA,Hope Mills,NC,Southeast,34.9704,-78.9453,783,1,6,90,92.8
+V1124,Silverline Foods LLC,Consumables,Domestic,USA,Atlanta,GA,Southeast,33.749,-84.388,689,1,18,96.5,97.8
+V1125,Lakeshore Décor Supply,Home goods,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,58,78.8,92.3
+V1126,Driftwood Seating Corp.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,56,82.7,91.1
+V1127,Brookfield Décor Inc.,Home goods,Import,Bangladesh,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,59,91.1,93.9
+V1128,Prairie Seating Supply,Furniture,Domestic,USA,Charlotte,NC,Southeast,35.2271,-80.8431,687,1,9,95.8,97.4
+V1129,Harbor Home Mfg.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,48,81.7,93.9
+V1130,Quarry Décor Group,Home goods,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,59,82.9,90.9
+V1131,Pinnacle Furniture Corp.,Furniture,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,6,89.8,95.7
+V1132,Juniper Furniture Mfg.,Furniture,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,69,84.6,94
+V1133,Zenith Woodworks Supply,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,19,97,98.3
+V1134,Lakeshore Décor Ltd.,Home goods,Domestic,USA,Valdosta,GA,Southeast,30.8333,-83.2803,936,1,13,93.6,94.4
+V1135,Tidewater Kitchen International,Kitchen,Domestic,USA,Dalton,GA,Southeast,34.7698,-84.9702,599,1,15,91.6,95.1
+V1136,Fairway Paper International,Consumables,Domestic,USA,Kingsport,TN,Southeast,36.5484,-82.5618,535,1,7,91.8,96.9
+V1137,Indigo Casegoods Group,Furniture,Import,Bangladesh,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,57,84.3,92.4
+V1138,Foxhall Textiles LLC,Apparel,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,47,86,91.7
+V1139,Heritage Casegoods Inc.,Furniture,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,55,85.1,90.4
+V1140,Silverline Hardware Mfg.,Hardware & garden,Domestic,USA,Kannapolis,NC,Southeast,35.4874,-80.6217,680,1,11,94,95.3
+V1141,Silverline Seating Corp.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,64,85.3,89.1
+V1142,Trailhead Personal Care Co.,Health & beauty,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,52,82.8,92.8
+V1143,Glacier Garden Group,Hardware & garden,Domestic,USA,Greenville,SC,Southeast,34.8526,-82.394,658,1,4,91.8,98.9
+V1144,Westbrook Paper Supply,Consumables,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,54,89.9,92.1
+V1145,Trailhead Décor Supply,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,55,88.9,90.5
+V1146,Valley Home Corp.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,44,83.4,93.6
+V1147,Nova Home Supply,Home goods,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,63,80.3,91.7
+V1148,Coastal Digital Group,Electronics,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,55,85.8,93.5
+V1149,Maple Décor Ltd.,Home goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,43,82.8,91.5
+V1150,Golden Garden Industries,Hardware & garden,Import,Indonesia,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,55,86.1,93
+V1151,Pioneer Sports Industries,Sporting goods,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,46,78.7,92.4
+V1152,Brookfield Home Supply,Home goods,Import,Bangladesh,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,59,81.9,92.2
+V1153,Atlas Brands Ltd.,Consumables,Import,India,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,67,80,92.5
+V1154,Coastal Furniture Supply,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,66,82.1,93.4
+V1155,Coastal Labs LLC,Health & beauty,Domestic,USA,North Charleston,SC,Southeast,32.8546,-79.9748,879,1,8,98.3,96.2
+V1156,Pacific Garden Ltd.,Hardware & garden,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,13,90.3,95.1
+V1157,Cobalt Seating Ltd.,Furniture,Import,China,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,47,84.3,96.1
+V1158,Zenith Outdoor LLC,Hardware & garden,Domestic,USA,Raleigh,NC,Southeast,35.7721,-78.6386,750,1,14,84.3,98.9
+V1159,Coastal Casegoods LLC,Furniture,Import,Vietnam,Port of Savannah,GA,Southeast,32.08,-81.09,897,1,57,86,96.9
+V1160,Union Living Co.,Home goods,Domestic,USA,Collierville,TN,Southeast,35.042,-89.6645,567,1,11,91.8,95.3
+V1161,Brookfield Home Co.,Home goods,Domestic,USA,Charlotte,NC,Southeast,35.2271,-80.8431,687,1,15,90.4,93.2
+V1162,Birch Woodworks Ltd.,Furniture,Domestic,USA,Hickory,NC,Southeast,35.7332,-81.3412,635,1,8,90,95.8
+V1163,Indigo Home Mfg.,Home goods,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,60,89.8,95.8
+V1164,Trailhead Brands Inc.,Consumables,Domestic,USA,San Antonio,TX,Gulf,29.4241,-98.4936,1232,1,9,89.6,95.5
+V1165,Pinnacle Décor Mfg.,Home goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,67,82.7,92.8
+V1166,Granite Home Supply,Home goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,44,86.2,92.5
+V1167,Mosaic Seating Inc.,Furniture,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,38,86.4,92.3
+V1168,Cobalt Brands LLC,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,57,84,92.2
+V1169,Crescent Athletics Co.,Sporting goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,63,79.6,92.9
+V1170,Glacier Beauty Industries,Health & beauty,Domestic,USA,Fort Worth,TX,Gulf,32.7254,-97.3208,966,1,4,85.1,96.6
+V1171,Copper Tools Industries,Hardware & garden,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,55,76.2,90.7
+V1172,Granite Household Supply,Consumables,Domestic,USA,Monroe,LA,Gulf,32.5093,-92.1193,810,1,3,92.9,97
+V1173,Sterling Home Mfg.,Home goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,57,74.8,92.9
+V1174,Willow Beauty International,Health & beauty,Domestic,USA,Fort Worth,TX,Gulf,32.7254,-97.3208,966,1,4,91.9,96.1
+V1175,Brookfield Seating Industries,Furniture,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,58,86.4,90.3
+V1176,Riverbend Casegoods International,Furniture,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,64,82.8,90.4
+V1177,Pioneer Tech Co.,Electronics,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,56,84.6,93.1
+V1178,Meridian Foods Co.,Consumables,Domestic,USA,Waco,TX,Gulf,31.5493,-97.1467,1037,1,10,90.6,96.8
+V1179,Blue Ridge Outdoor Inc.,Hardware & garden,Import,India,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,70,76.6,91.6
+V1180,Juniper Tools Group,Hardware & garden,Domestic,USA,Bentonville,AR,Gulf,36.3728,-94.2088,607,1,6,87.9,98.6
+V1181,Driftwood Foods Corp.,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,46,84.2,93.3
+V1182,Elm Audio Inc.,Electronics,Domestic,USA,New Iberia,LA,Gulf,30.0035,-91.8187,998,1,4,96.8,95.7
+V1183,Maple Outfitters Corp.,Apparel,Domestic,USA,Oklahoma City,OK,Gulf,35.4676,-97.5164,810,1,5,93.5,100
+V1184,Vista Woodworks Supply,Furniture,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,60,83.7,89.5
+V1185,Evergreen Wellness Mfg.,Health & beauty,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,55,82.5,91.6
+V1186,Tidewater Play Corp.,Toys & seasonal,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,12,89.9,94.1
+V1187,Glacier Audio Corp.,Electronics,Domestic,USA,Marshall,TX,Gulf,32.5449,-94.3674,870,1,15,88,97.6
+V1188,Fairway Brands Group,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,51,83.7,93.4
+V1189,Birch Hardware Co.,Hardware & garden,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,45,81,94.4
+V1190,Lakeshore Household Industries,Consumables,Domestic,USA,Friendswood,TX,Gulf,29.5294,-95.201,1114,1,15,97.1,94.5
+V1191,Riverbend Household Industries,Consumables,Import,Bangladesh,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,73,89.1,91.6
+V1192,Redwood Personal Care Supply,Health & beauty,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,65,86.2,94.1
+V1193,Golden Fitness Ltd.,Sporting goods,Domestic,USA,Fort Worth,TX,Gulf,32.7254,-97.3208,966,1,3,93.8,98.3
+V1194,Lakeshore Hardware Mfg.,Hardware & garden,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,4,92.2,98.6
+V1195,Copper Toys LLC,Toys & seasonal,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,48,86.3,91.2
+V1196,Granite Play Corp.,Toys & seasonal,Domestic,USA,Waco,TX,Gulf,31.5493,-97.1467,1037,1,13,93.5,93.6
+V1197,Tidewater Housewares Industries,Kitchen,Domestic,USA,Amarillo,TX,Gulf,35.222,-101.8313,1045,1,15,93.5,95.9
+V1198,Copper Foods Co.,Consumables,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,62,83.3,92.7
+V1199,Driftwood Seasonal Group,Toys & seasonal,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,40,84.5,93.2
+V1200,Atlas Toys Mfg.,Toys & seasonal,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,43,76.7,93
+V1201,Summit Cookware Inc.,Kitchen,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,45,85.4,93.4
+V1202,Lumen Paper Supply,Consumables,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,15,94,95.7
+V1203,Birch Paper Co.,Consumables,Import,Mexico,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,56,81.7,93.8
+V1204,Glacier Hardware Supply,Hardware & garden,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,59,78.4,96.8
+V1205,Pacific Apparel Supply,Apparel,Domestic,USA,Round Rock,TX,Gulf,30.5083,-97.6789,1127,1,8,88.2,98.7
+V1206,Orchard Fitness Ltd.,Sporting goods,Import,Indonesia,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,61,89.7,90.4
+V1207,Orchard Household Industries,Consumables,Domestic,USA,Bentonville,AR,Gulf,36.3728,-94.2088,607,1,14,92.2,96.2
+V1208,Willow Outdoor Group,Hardware & garden,Domestic,USA,Austin,TX,Gulf,30.2672,-97.7431,1146,1,3,89.3,98.3
+V1209,Maple Foods International,Consumables,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,9,88.4,93.4
+V1210,Willow Tools Corp.,Hardware & garden,Import,Bangladesh,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,57,81.5,94.7
+V1211,Tidewater Labs Ltd.,Health & beauty,Import,Bangladesh,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,53,78.6,93.9
+V1212,Zenith Fitness International,Sporting goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,48,88.5,94.7
+V1213,Evergreen Garden Mfg.,Hardware & garden,Import,Indonesia,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,54,84.4,94.4
+V1214,Highland Beauty International,Health & beauty,Domestic,USA,Plano,TX,Gulf,33.0198,-96.6989,922,1,4,92.2,100
+V1215,Blue Ridge Casegoods International,Furniture,Domestic,USA,Baton Rouge,LA,Gulf,30.4433,-91.1875,953,1,6,92.8,94.5
+V1216,Cobalt Seasonal Group,Toys & seasonal,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,60,84,92.1
+V1217,Sterling Household Group,Consumables,Domestic,USA,San Antonio,TX,Gulf,29.4241,-98.4936,1232,1,16,99.5,99.5
+V1218,Cedar Décor LLC,Home goods,Domestic,USA,Victoria,TX,Gulf,28.8053,-97.0036,1223,1,7,96.1,92.7
+V1219,Ironwood Household International,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,65,81.5,94.4
+V1220,Blue Ridge Apparel LLC,Apparel,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,48,87.3,96
+V1221,Riverbend Beauty Corp.,Health & beauty,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,60,79.6,95.5
+V1222,Mosaic Tech Industries,Electronics,Import,Indonesia,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,63,82.9,93.2
+V1223,Lakeshore Living International,Home goods,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,57,86.7,93.2
+V1224,Indigo Living Group,Home goods,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,17,93.2,94.8
+V1225,Maple Housewares Supply,Home goods,Import,Taiwan,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,39,85.7,91.6
+V1226,Evergreen Brands LLC,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,42,78.3,94.8
+V1227,Meridian Electronics International,Electronics,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,17,95.1,98.7
+V1228,Blue Ridge Wellness Industries,Health & beauty,Domestic,USA,Fort Worth,TX,Gulf,32.7254,-97.3208,966,1,12,96.2,98.2
+V1229,Trailhead Paper Inc.,Consumables,Domestic,USA,Houston,TX,Gulf,29.7633,-95.3633,1102,1,17,86.5,97
+V1230,Maple Digital Mfg.,Electronics,Import,Indonesia,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,67,88.1,92.8
+V1231,Lumen Household Group,Consumables,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,42,81.6,93.2
+V1232,Keystone Brands Industries,Consumables,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,42,89.7,96.4
+V1233,Pacific Beauty LLC,Health & beauty,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,6,91.9,94.8
+V1234,Westbrook Play International,Toys & seasonal,Import,Bangladesh,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,54,88.6,92.3
+V1235,Riverbend Tools Co.,Hardware & garden,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,9,93.8,98.7
+V1236,Zenith Play Ltd.,Toys & seasonal,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,10,92.5,96.5
+V1237,Cedar Beauty International,Health & beauty,Import,Mexico,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,54,82.8,93.3
+V1238,Cobalt Seating Industries,Furniture,Import,Bangladesh,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,74,91.3,91
+V1239,Indigo Household Inc.,Consumables,Domestic,USA,Ponca City,OK,Gulf,36.707,-97.0856,724,1,4,90.7,95.1
+V1240,Granite Brands Group,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,49,84.7,93.9
+V1241,Cedar Brands Supply,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,53,84.4,91.8
+V1242,Trailhead Tools Co.,Hardware & garden,Domestic,USA,Lawton,OK,Gulf,34.6087,-98.3903,900,1,9,95.8,92.9
+V1243,Prairie Furniture LLC,Furniture,Domestic,USA,Pampa,TX,Gulf,35.5362,-100.9599,983,1,17,90.3,98.2
+V1244,Trailhead Décor Corp.,Home goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,58,75.8,94.6
+V1245,Coastal Seasonal International,Toys & seasonal,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,9,93.5,97.4
+V1246,Pioneer Athletics Corp.,Sporting goods,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,11,86.5,97.4
+V1247,Vista Digital Group,Electronics,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,3,92.2,98.4
+V1248,Trailhead Fitness Co.,Sporting goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,46,79.7,89.3
+V1249,Summit Hardware Co.,Hardware & garden,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,65,87.2,96.4
+V1250,Indigo Fitness Mfg.,Sporting goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,54,81,94.9
+V1251,Vista Brands Inc.,Consumables,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,13,92.3,97.4
+V1252,Meridian Brands Inc.,Consumables,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,7,94.7,98.9
+V1253,Atlas Tools Corp.,Hardware & garden,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,52,82.4,93
+V1254,Kestrel Tools Industries,Hardware & garden,Import,India,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,50,91.6,92.8
+V1255,Orchard Paper Inc.,Consumables,Import,India,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,51,79.8,91.3
+V1256,Heritage Seasonal LLC,Toys & seasonal,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,57,82.6,91.5
+V1257,Oakmont Household Corp.,Consumables,Domestic,USA,Tulsa,OK,Gulf,36.154,-95.9928,699,1,15,87.7,95
+V1258,Pinnacle Threads Inc.,Apparel,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,61,78.8,94.2
+V1259,Cobalt Kitchen Mfg.,Kitchen,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,42,86.1,95.6
+V1260,Juniper Foods Mfg.,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,38,79.5,89.3
+V1261,Apex Living Corp.,Home goods,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,45,84.7,92.5
+V1262,Tidewater Textiles Mfg.,Apparel,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,58,85.3,92.1
+V1263,Willow Brands Group,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,42,82.3,92
+V1264,Oakmont Paper Group,Consumables,Domestic,USA,Watauga,TX,Gulf,32.8579,-97.2547,955,1,16,91.3,94.8
+V1265,Driftwood Outdoors International,Sporting goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,48,85.4,95.2
+V1266,Mosaic Household LLC,Consumables,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,14,93.5,96.9
+V1267,Summit Foods Inc.,Consumables,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,16,91.3,96.6
+V1268,Mosaic Outdoor LLC,Hardware & garden,Import,India,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,68,85.9,91.4
+V1269,Apex Athletics Corp.,Sporting goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,44,86.3,88.6
+V1270,Crescent Housewares LLC,Home goods,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,62,85,92.3
+V1271,Tidewater Foods Inc.,Consumables,Domestic,USA,San Antonio,TX,Gulf,29.4241,-98.4936,1232,1,6,91.1,93.5
+V1272,Trailhead Household Co.,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,49,83.1,95.4
+V1273,Mosaic Household Supply,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,55,87.4,91.5
+V1274,Indigo Paper Inc.,Consumables,Domestic,USA,Bedford,TX,Gulf,32.844,-97.1431,951,1,11,93.4,96.5
+V1275,Oakmont Housewares Mfg.,Home goods,Domestic,USA,San Antonio,TX,Gulf,29.4241,-98.4936,1232,1,13,88.4,94.3
+V1276,Evergreen Foods LLC,Consumables,Domestic,USA,Bryan,TX,Gulf,30.6744,-96.37,1069,1,11,95,95.3
+V1277,Maple Foods Supply,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,56,85.4,94.4
+V1278,Glacier Paper Inc.,Consumables,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,50,75.7,90.6
+V1279,Prairie Brands LLC,Consumables,Import,Bangladesh,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,58,80.9,92.9
+V1280,Silverline Foods Corp.,Consumables,Domestic,USA,Dallas,TX,Gulf,32.7831,-96.8067,941,1,14,94.7,94.2
+V1281,Vista Labs International,Health & beauty,Domestic,USA,Grand Prairie,TX,Gulf,32.746,-96.9978,952,1,14,93.8,98.7
+V1282,Vista Tools Supply,Hardware & garden,Import,China,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,40,82.4,92.9
+V1283,Lakeshore Living LLC,Home goods,Domestic,USA,Bentonville,AR,Gulf,36.3728,-94.2088,607,1,14,98.6,96.9
+V1284,Everline Tools Mfg.,Hardware & garden,Domestic,USA,Alief,TX,Gulf,29.7111,-95.5963,1112,1,13,86.1,95.2
+V1285,Union Household Inc.,Consumables,Domestic,USA,Denison,TX,Gulf,33.7557,-96.5367,868,1,9,85.7,94.8
+V1286,Sandstone Outdoor Group,Hardware & garden,Import,Vietnam,Port of Houston,TX,Gulf,29.73,-95.27,1101,1,67,80.6,94.3
+V1287,Heritage Textiles Mfg.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,40,86.9,92.6
+V1288,Juniper Beauty Supply,Health & beauty,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,53,88.6,94.7
+V1289,Pacific Hardware Mfg.,Hardware & garden,Import,Indonesia,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,44,80.3,91.9
+V1290,Keystone Audio Group,Electronics,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,77,80.2,92.8
+V1291,Crescent Toys Supply,Toys & seasonal,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,38,84.2,91.7
+V1292,Maple Tech Inc.,Electronics,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,40,83.2,93.2
+V1293,Pacific Labs Mfg.,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,59,83,92.2
+V1294,Vista Paper Industries,Consumables,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,54,85,96.5
+V1295,Ironwood Home Group,Home goods,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,1,11,95.9,92.2
+V1296,Tidewater Athletics LLC,Sporting goods,Import,Bangladesh,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,64,79.2,94.7
+V1297,Bright Threads Ltd.,Apparel,Domestic,USA,Levittown,PA,Northeast,40.1551,-74.8288,792,1,13,91.9,93.9
+V1298,Summit Living Group,Home goods,Domestic,USA,Staten Island,NY,Northeast,40.5623,-74.1399,826,1,8,94.8,95.6
+V1299,Everline Apparel Inc.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,40,83.4,90
+V1300,Lakeshore Sports International,Sporting goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,39,89.9,92.4
+V1301,Trailhead Outfitters LLC,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,49,83.5,91.8
+V1302,Coastal Beauty Ltd.,Health & beauty,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,1,18,98.8,97.6
+V1303,Coastal Personal Care Mfg.,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,51,88.5,95.2
+V1304,Glacier Textiles Group,Apparel,Domestic,USA,Salem,MA,Northeast,42.5195,-70.8967,1002,1,5,91.6,95
+V1305,Fairway Personal Care Supply,Health & beauty,Domestic,USA,Murrysville,PA,Northeast,40.4284,-79.6976,497,1,10,89,99.4
+V1306,Quarry Living Corp.,Home goods,Import,Indonesia,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,59,85.2,93.5
+V1307,Heritage Holiday Inc.,Toys & seasonal,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,48,82.3,92.2
+V1308,Pacific Labs Industries,Health & beauty,Import,Bangladesh,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,74,84.9,96.2
+V1309,Canyon Beauty Co.,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,62,93.4,93.3
+V1310,Silverline Beauty Mfg.,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,65,85.4,92.8
+V1311,Westbrook Outdoor Group,Hardware & garden,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,50,82.4,93.9
+V1312,Nova Textiles LLC,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,45,86,95.2
+V1313,Blue Ridge Audio Group,Electronics,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,49,84,93.3
+V1314,Oakmont Outfitters Group,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,43,80.5,96
+V1315,Crescent Textiles Supply,Apparel,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,62,82.8,92.8
+V1316,Pioneer Seating Corp.,Furniture,Domestic,USA,Elmwood Park,NJ,Northeast,40.904,-74.1185,822,1,6,91.1,98.9
+V1317,Cedar Holiday Supply,Toys & seasonal,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,42,87,91.6
+V1318,Liberty Labs Co.,Health & beauty,Domestic,USA,Queens,NY,Northeast,40.6815,-73.8365,843,1,6,95.6,98.3
+V1319,Keystone Brands Corp.,Consumables,Domestic,USA,Paterson,NJ,Northeast,40.9168,-74.1718,819,1,17,92.1,95.4
+V1320,Summit Cookware Supply,Kitchen,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,68,89.7,93.6
+V1321,Maple Personal Care LLC,Health & beauty,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,62,83,92.5
+V1322,Pioneer Personal Care Supply,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,44,84.6,93.7
+V1323,Union Wellness International,Health & beauty,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,59,88.5,93.5
+V1324,Crescent Electronics International,Electronics,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,68,84.9,94
+V1325,Silverline Household LLC,Consumables,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,58,83.6,92.8
+V1326,Harbor Household Mfg.,Consumables,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,39,82.9,93.6
+V1327,Lakeshore Outfitters LLC,Apparel,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,67,89.3,92.5
+V1328,Heritage Play Inc.,Toys & seasonal,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,68,82.4,91.9
+V1329,Nova Audio Co.,Electronics,Domestic,USA,Allentown,PA,Northeast,40.6084,-75.4902,744,1,4,94.8,93.3
+V1330,Sterling Tools Supply,Hardware & garden,Domestic,USA,Philadelphia,PA,Northeast,39.9523,-75.1638,777,1,5,89.6,95.1
+V1331,Oakmont Beauty Mfg.,Health & beauty,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,55,80.6,94.5
+V1332,Redwood Beauty Mfg.,Health & beauty,Domestic,USA,Levittown,NY,Northeast,40.7259,-73.5143,861,1,17,94.4,94.2
+V1333,Ironwood Threads Inc.,Apparel,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,67,79.5,91.2
+V1334,Lakeshore Toys Inc.,Toys & seasonal,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,67,84.8,92.2
+V1335,Everline Labs Inc.,Health & beauty,Domestic,USA,Boston,MA,Northeast,42.3584,-71.0598,993,1,18,99.5,99.1
+V1336,Golden Décor Mfg.,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,49,83.6,91.6
+V1337,Elm Labs LLC,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,67,81.6,92.7
+V1338,Lakeshore Housewares Mfg.,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,55,82.5,94.6
+V1339,Glacier Paper Group,Consumables,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,43,80,92.5
+V1340,Everline Housewares Co.,Home goods,Import,Indonesia,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,65,83.5,92.8
+V1341,Heritage Living LLC,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,62,81.2,94.9
+V1342,Highland Home Co.,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,49,86.5,94.9
+V1343,Summit Fitness Ltd.,Sporting goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,53,83.1,91.6
+V1344,Quarry Outdoors Co.,Sporting goods,Import,Mexico,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,45,82.2,88.2
+V1345,Prairie Electronics Inc.,Electronics,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,55,81.3,92
+V1346,Trailhead Outfitters Industries,Apparel,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,48,79.3,93.8
+V1347,Bright Housewares Supply,Home goods,Import,Mexico,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,58,84.8,93.7
+V1348,Apex Holiday Group,Toys & seasonal,Domestic,USA,Bethlehem,PA,Northeast,40.6259,-75.3705,751,1,15,92.2,93.9
+V1349,Harbor Beauty International,Health & beauty,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,63,94.5,91.6
+V1350,Crescent Fitness Corp.,Sporting goods,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,51,83.1,93
+V1351,Pacific Woodworks Group,Furniture,Domestic,USA,Mamaroneck,NY,Northeast,40.9487,-73.7326,845,1,12,92.6,94.6
+V1352,Mosaic Home Co.,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,54,86,96.8
+V1353,Juniper Digital Co.,Electronics,Import,Bangladesh,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,65,77.4,93.9
+V1354,Zenith Casegoods Ltd.,Furniture,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,58,78.6,94.4
+V1355,Cobalt Seating Mfg.,Furniture,Domestic,USA,Fitchburg,MA,Northeast,42.5834,-71.8023,948,1,5,89.2,92.2
+V1356,Indigo Labs Industries,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,64,85,91.1
+V1357,Heritage Personal Care Group,Health & beauty,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,47,84.7,94.5
+V1358,Orchard Housewares Ltd.,Home goods,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,61,85.7,93.5
+V1359,Trailhead Hardware Industries,Hardware & garden,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,60,85.5,94.7
+V1360,Canyon Outfitters Inc.,Apparel,Domestic,USA,Rego Park,NY,Northeast,40.7265,-73.8526,841,1,18,95.9,97.7
+V1361,Vista Foods Supply,Consumables,Domestic,USA,Bayville,NJ,Northeast,39.9093,-74.1549,838,1,3,91.1,96.7
+V1362,Foxhall Outfitters Inc.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,52,84.1,92.8
+V1363,Keystone Furniture International,Furniture,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,56,82.6,91.2
+V1364,Ironwood Digital Ltd.,Electronics,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,43,86.1,91.8
+V1365,Delta Wellness Industries,Health & beauty,Import,Bangladesh,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,75,81.1,93.8
+V1366,Ironwood Toys Corp.,Toys & seasonal,Domestic,USA,Bethlehem,PA,Northeast,40.6259,-75.3705,751,1,7,93.2,95
+V1367,Granite Textiles Supply,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,48,82,92.5
+V1368,Northline Electronics Industries,Electronics,Import,India,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,76,81.6,91.6
+V1369,Elm Beauty Corp.,Health & beauty,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,39,83.1,92
+V1370,Riverbend Apparel Corp.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,59,82.7,93.7
+V1371,Horizon Textiles Corp.,Apparel,Import,China,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,54,84.4,92.2
+V1372,Redwood Play Ltd.,Toys & seasonal,Import,Indonesia,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,44,81.7,96.3
+V1373,Kestrel Textiles Inc.,Apparel,Domestic,USA,Bethlehem,PA,Northeast,40.6259,-75.3705,751,1,13,90.2,96.6
+V1374,Elm Tech Mfg.,Electronics,Import,Vietnam,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,44,84.1,89.1
+V1375,Apex Décor Supply,Home goods,Domestic,USA,Poughkeepsie,NY,Northeast,41.7004,-73.921,826,1,18,97.3,97.9
+V1376,Maple Play Inc.,Toys & seasonal,Import,Taiwan,Port of NY/NJ,NJ,Northeast,40.68,-74.15,824,1,46,79.6,94.2
+V1377,Maple Foods Corp.,Consumables,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,19,89,96.2
+V1378,Delta Woodworks Co.,Furniture,Domestic,USA,Oak Park,IL,Great Lakes,41.885,-87.7845,9,1,15,87.1,93.7
+V1379,Pioneer Casegoods Co.,Furniture,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,14,93.7,94.4
+V1380,Golden Décor Supply,Home goods,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,17,89.7,97.1
+V1381,Heritage Tools Ltd.,Hardware & garden,Domestic,USA,Sidney,OH,Great Lakes,40.2842,-84.1555,248,1,12,87.8,100
+V1382,Prairie Outdoor Ltd.,Hardware & garden,Domestic,USA,Dixon,IL,Great Lakes,41.8389,-89.4796,111,1,7,88.7,97.7
+V1383,Cedar Hardware International,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,8,86.3,96.4
+V1384,Redwood Tools LLC,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,13,93.3,97.8
+V1385,Bright Décor Supply,Home goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,16,92.5,95.1
+V1386,Foxhall Paper Inc.,Consumables,Domestic,USA,South Chicago,IL,Great Lakes,41.7398,-87.5542,12,1,10,94.2,95.8
+V1387,Blue Ridge Woodworks Industries,Furniture,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,9,89.9,94.5
+V1388,Quarry Household Inc.,Consumables,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,1,16,90.7,95.6
+V1389,Mosaic Holiday Ltd.,Toys & seasonal,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,1,18,90.8,95.3
+V1390,Union Home Co.,Home goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,6,95.7,96.3
+V1391,Coastal Woodworks Supply,Furniture,Domestic,USA,Richmond,IN,Great Lakes,39.8289,-84.8902,236,1,17,91.5,94.5
+V1392,Atlas Play Supply,Toys & seasonal,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,5,89.6,96.7
+V1393,Pinnacle Paper Co.,Consumables,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,11,90.4,95.7
+V1394,Sandstone Personal Care LLC,Health & beauty,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,7,94.5,93.7
+V1395,Keystone Furniture Corp.,Furniture,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,8,92.5,95.4
+V1396,Apex Hardware Mfg.,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,9,93.6,96.1
+V1397,Heritage Fitness Supply,Sporting goods,Domestic,USA,Lebanon,OH,Great Lakes,39.4353,-84.203,288,1,18,95.8,96.5
+V1398,Oakmont Outdoors International,Sporting goods,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,14,90.6,97
+V1399,Northline Household Mfg.,Consumables,Domestic,USA,Danville,IL,Great Lakes,40.1245,-87.63,142,1,7,90.2,98.8
+V1400,Bright Tools Group,Hardware & garden,Domestic,USA,Oshkosh,WI,Great Lakes,44.0247,-88.5426,182,1,9,92.3,99.6
+V1401,Everline Foods Inc.,Consumables,Domestic,USA,Broadview Heights,OH,Great Lakes,41.3139,-81.6851,362,1,3,99.5,97.5
+V1402,Coastal Housewares Group,Home goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,6,98,96.4
+V1403,Copper Living International,Home goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,15,95.4,93.2
+V1404,Fairway Décor Inc.,Home goods,Domestic,USA,Brooklyn Park,MN,Great Lakes,45.0941,-93.3563,425,1,15,88.9,94
+V1405,Vista Furniture Co.,Furniture,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,1,12,96,96.1
+V1406,Foxhall Sports Mfg.,Sporting goods,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,5,91.6,96.5
+V1407,Pioneer Brands International,Consumables,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,1,10,87.7,92.6
+V1408,Summit Casegoods Industries,Furniture,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,8,92.6,96.8
+V1409,Elm Foods Corp.,Consumables,Domestic,USA,Gary,IN,Great Lakes,41.5934,-87.3464,29,1,15,94.6,96.9
+V1410,Copper Outdoors Group,Sporting goods,Domestic,USA,North Royalton,OH,Great Lakes,41.3137,-81.7246,360,1,3,92.5,93.7
+V1411,Glacier Foods Supply,Consumables,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,6,86.4,99.5
+V1412,Tidewater Tools Corp.,Hardware & garden,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,9,91.5,95.1
+V1413,Harbor Garden Corp.,Hardware & garden,Domestic,USA,Forest Hills,MI,Great Lakes,42.9595,-85.4898,155,1,5,87.1,95.4
+V1414,Vista Household Ltd.,Consumables,Domestic,USA,Minnetonka,MN,Great Lakes,44.9133,-93.5033,423,1,19,99,97.6
+V1415,Kestrel Garden Mfg.,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,11,94.3,96
+V1416,Kestrel Foods Supply,Consumables,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,1,9,88.1,93.3
+V1417,Westbrook Outdoors Group,Sporting goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,8,87.3,97.6
+V1418,Indigo Hardware Ltd.,Hardware & garden,Domestic,USA,Fremont,OH,Great Lakes,41.3503,-83.1219,276,1,13,87.4,97.1
+V1419,Apex Hardware Co.,Hardware & garden,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,1,6,96.2,99.7
+V1420,Orchard Outdoors Mfg.,Sporting goods,Domestic,USA,Matteson,IL,Great Lakes,41.5039,-87.7131,31,1,13,92.9,94.2
+V1421,Westbrook Tools Ltd.,Hardware & garden,Domestic,USA,Michigan City,IN,Great Lakes,41.7075,-86.895,46,1,15,85.8,94.5
+V1422,Ironwood Living Supply,Home goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,7,90.3,94.9
+V1423,Nova Garden Co.,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,6,95.1,96.5
+V1424,Vista Tools Corp.,Hardware & garden,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,1,14,91.2,97
+V1425,Redwood Beauty Industries,Health & beauty,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,10,86,96.5
+V1426,Pinnacle Casegoods Inc.,Furniture,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,9,94.3,97.1
+V1427,Nova Décor LLC,Home goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,12,92,93.7
+V1428,Cedar Beauty Co.,Health & beauty,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,14,98.5,97.1
+V1429,Keystone Garden Mfg.,Hardware & garden,Domestic,USA,Upper Alton,IL,Great Lakes,38.9114,-90.1507,286,1,5,91.1,94.6
+V1430,Vista Labs Ltd.,Health & beauty,Domestic,USA,Grove City,OH,Great Lakes,39.8815,-83.093,321,1,10,95.5,95.5
+V1431,Golden Tools Corp.,Hardware & garden,Domestic,USA,Macomb,IL,Great Lakes,40.4592,-90.6718,218,1,13,91.6,95.9
+V1432,Riverbend Décor Group,Home goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,14,92.1,94.2
+V1433,Bright Sports Supply,Sporting goods,Domestic,USA,Plainfield,IL,Great Lakes,41.627,-88.204,40,1,16,95.2,96.7
+V1434,Lumen Tools Corp.,Hardware & garden,Domestic,USA,Greenfield,IN,Great Lakes,39.785,-85.7694,204,1,16,91.4,97.4
+V1435,Sandstone Foods Ltd.,Consumables,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,1,13,89.8,97
+V1436,Valley Foods Ltd.,Consumables,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,7,87.7,92
+V1437,Harbor Beauty Group,Health & beauty,Domestic,USA,Brook Park,OH,Great Lakes,41.3984,-81.8046,354,1,12,92.3,96.4
+V1438,Canyon Seating Supply,Furniture,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,19,91.3,94.8
+V1439,Lumen Outdoor Industries,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,6,87.6,96.9
+V1440,Bright Seating Supply,Furniture,Domestic,USA,Green Bay,WI,Great Lakes,44.5192,-88.0198,215,1,19,85,94
+V1441,Meridian Outdoor LLC,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,12,91,96.6
+V1442,Granite Electronics Corp.,Electronics,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,7,99.5,95.6
+V1443,Vista Beauty Ltd.,Health & beauty,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,10,96.6,93.8
+V1444,Highland Furniture Industries,Furniture,Domestic,USA,Arlington Heights,IL,Great Lakes,42.0884,-87.9806,27,1,16,94.3,96
+V1445,Cobalt Household Group,Consumables,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,4,97.9,95.7
+V1446,Heritage Wellness Ltd.,Health & beauty,Domestic,USA,Plymouth,MN,Great Lakes,45.0105,-93.4555,425,1,16,93.2,98.4
+V1447,Highland Fitness Inc.,Sporting goods,Domestic,USA,Brook Park,OH,Great Lakes,41.3984,-81.8046,354,1,12,95.2,95.9
+V1448,Lumen Seating Ltd.,Furniture,Domestic,USA,Lima,OH,Great Lakes,40.7426,-84.1052,233,1,7,83.4,96.4
+V1449,Keystone Fitness Mfg.,Sporting goods,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,5,92.2,98.5
+V1450,Apex Household Inc.,Consumables,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,7,89.6,93.3
+V1451,Union Threads International,Apparel,Domestic,USA,Rosemount,MN,Great Lakes,44.7394,-93.1258,397,1,16,93.2,95.8
+V1452,Lakeshore Personal Care Ltd.,Health & beauty,Domestic,USA,Orland Park,IL,Great Lakes,41.6303,-87.8539,24,1,19,95.2,93.5
+V1453,Birch Seasonal Industries,Toys & seasonal,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,9,92.7,96.9
+V1454,Sterling Outdoor Ltd.,Hardware & garden,Domestic,USA,Pickerington,OH,Great Lakes,39.8842,-82.7535,339,1,9,96.4,95.4
+V1455,Birch Furniture Supply,Furniture,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,14,85.7,96.4
+V1456,Foxhall Casegoods Corp.,Furniture,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,1,15,89.4,98.3
+V1457,Driftwood Housewares International,Home goods,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,1,14,92.8,99.7
+V1458,Redwood Outdoors Ltd.,Sporting goods,Domestic,USA,Skokie,IL,Great Lakes,42.0334,-87.7334,14,1,9,93.5,97.3
+V1459,Ironwood Electronics LLC,Electronics,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,3,90.2,94.8
+V1460,Trailhead Casegoods Supply,Furniture,Domestic,USA,DeKalb,IL,Great Lakes,41.9295,-88.7504,68,1,6,88.7,96
+V1461,Juniper Foods Group,Consumables,Domestic,USA,Watertown,WI,Great Lakes,43.1947,-88.729,125,1,18,94.2,97.3
+V1462,Evergreen Hardware Group,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,12,87.7,94.9
+V1463,Brookfield Garden Corp.,Hardware & garden,Domestic,USA,Cleveland Heights,OH,Great Lakes,41.52,-81.5562,368,1,19,99.5,96.5
+V1464,Heritage Woodworks Corp.,Furniture,Domestic,USA,Stillwater,MN,Great Lakes,45.0564,-92.806,398,1,11,96.1,93.6
+V1465,Pacific Paper Inc.,Consumables,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,1,18,89.2,94.8
+V1466,Cedar Garden LLC,Hardware & garden,Domestic,USA,Blaine,MN,Great Lakes,45.1608,-93.2349,422,1,8,99.5,98.4
+V1467,Keystone Wellness Supply,Health & beauty,Domestic,USA,Evanston,IL,Great Lakes,42.0411,-87.6901,14,1,14,88.2,92.7
+V1468,Delta Paper Group,Consumables,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,8,93.4,97.2
+V1469,Oakmont Textiles Group,Apparel,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,12,92.3,93.2
+V1470,Oakmont Tools Industries,Hardware & garden,Domestic,USA,Portage,IN,Great Lakes,41.5759,-87.1762,37,1,15,88.9,96
+V1471,Coastal Home Ltd.,Home goods,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,14,88,94.1
+V1472,Mosaic Paper Industries,Consumables,Domestic,USA,Downers Grove,IL,Great Lakes,41.8089,-88.0112,24,1,15,90.1,95.1
+V1473,Ironwood Living International,Home goods,Domestic,USA,Oakdale,MN,Great Lakes,44.963,-92.9649,400,1,10,94.4,95.9
+V1474,Blue Ridge Hardware LLC,Hardware & garden,Domestic,USA,Eau Claire,WI,Great Lakes,44.8113,-91.4985,329,1,4,90.5,96.4
+V1475,Driftwood Tableware LLC,Kitchen,Domestic,USA,La Grange,IL,Great Lakes,41.805,-87.8692,16,1,8,93.5,98.4
+V1476,Northline Seating Mfg.,Furniture,Domestic,USA,Detroit,MI,Great Lakes,42.3314,-83.0457,277,1,10,94.3,97.2
+V1477,Driftwood Outdoor Ltd.,Hardware & garden,Domestic,USA,Toledo,OH,Great Lakes,41.6639,-83.5552,246,1,13,94,97.8
+V1478,Tidewater Outfitters LLC,Apparel,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,14,89.6,96.3
+V1479,Ironwood Hardware Inc.,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,19,96.4,94.6
+V1480,Willow Outdoors Inc.,Sporting goods,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,17,92.7,94.1
+V1481,Kestrel Outdoor Mfg.,Hardware & garden,Domestic,USA,Southfield,MI,Great Lakes,42.4734,-83.2219,268,1,5,96.4,95.6
+V1482,Heritage Fitness Co.,Sporting goods,Domestic,USA,Munster,IN,Great Lakes,41.5645,-87.5125,26,1,10,89.2,93.8
+V1483,Silverline Household Supply,Consumables,Domestic,USA,Woodridge,IL,Great Lakes,41.747,-88.0503,27,1,16,91.4,94.1
+V1484,Sandstone Woodworks Industries,Furniture,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,12,90,99.9
+V1485,Indigo Furniture Inc.,Furniture,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,11,94.8,95.5
+V1486,Blue Ridge Hardware Supply,Hardware & garden,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,9,92,98.4
+V1487,Pinnacle Digital Industries,Electronics,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,12,96.3,98.6
+V1488,Granite Play Industries,Toys & seasonal,Domestic,USA,Fort Wayne,IN,Great Lakes,41.1306,-85.1289,163,1,17,88.6,94.4
+V1489,Lakeshore Apparel Inc.,Apparel,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,11,92.7,97.9
+V1490,Prairie Hardware Group,Hardware & garden,Domestic,USA,Columbus,OH,Great Lakes,39.9612,-82.9988,322,1,18,91.9,95.7
+V1491,Lumen Textiles Co.,Apparel,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,14,87.8,95.6
+V1492,Westbrook Household LLC,Consumables,Domestic,USA,Boardman,OH,Great Lakes,41.0242,-80.6629,428,1,8,91.3,95.6
+V1493,Maple Tech Corp.,Electronics,Domestic,USA,Kenosha,WI,Great Lakes,42.5847,-87.8212,58,1,8,95.1,95.6
+V1494,Fairway Sports Supply,Sporting goods,Domestic,USA,Canton,MI,Great Lakes,42.3087,-83.4822,251,1,4,95,97.3
+V1495,Tidewater Sports Co.,Sporting goods,Domestic,USA,West Bend,WI,Great Lakes,43.4253,-88.1834,129,1,9,94.9,95.2
+V1496,Maple Tools Corp.,Hardware & garden,Domestic,USA,Decatur,IL,Great Lakes,39.8403,-88.9548,184,1,9,83.4,94.9
+V1497,Canyon Outdoor Supply,Hardware & garden,Domestic,USA,Janesville,WI,Great Lakes,42.6828,-89.0187,106,1,11,90.7,95
+V1498,Lakeshore Woodworks Mfg.,Furniture,Domestic,USA,Elk Grove Village,IL,Great Lakes,42.0039,-87.9703,23,1,11,90.6,93.4
+V1499,Tidewater Kitchen Group,Kitchen,Domestic,USA,Collinwood,OH,Great Lakes,41.5584,-81.5693,367,1,13,95.6,94.6
+V1500,Trailhead Hardware Co.,Hardware & garden,Domestic,USA,Grand Rapids,MI,Great Lakes,42.9634,-85.6681,146,1,19,94.9,96.3

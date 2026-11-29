@@ -433,7 +433,7 @@ path.draw[stroke-dasharray="0.012 0.012"]{stroke-dashoffset:0;animation:fadein .
       <div class="chips" id="copilotChips"></div>
       <label class="field" style="margin-bottom:6px">Your question<input type="text" id="copilotQ" placeholder="Ask anything about this network…"></label>
       <div class="prompt" id="copilotPrompt" tabindex="0" aria-label="Copilot prompt"></div>
-      <div class="row"><button class="btn" type="button" id="copilotCopy">Copy prompt</button><a class="btn ghost" id="copilotOpen" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Open in Claude ↗</a><button class="btn ghost" type="button" id="csvBtn">Download data (CSV)</button></div>
+      <div class="row"><button class="btn" type="button" id="copilotCopy">Copy prompt</button><a class="btn ghost" id="copilotOpen" href="https://claude.ai/new" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Open in Claude ↗</a><button class="btn ghost" type="button" id="csvBtn">Get the CSVs ↗</button></div>
       <p class="fine">Paste into any AI assistant. Treat every answer as a hypothesis to check against the dashboards.</p>
     </div>
     <div class="inverse">
@@ -471,7 +471,7 @@ path.draw[stroke-dasharray="0.012 0.012"]{stroke-dashoffset:0;animation:fadein .
   <div class="models">
     <div class="model-card"><b>Wrong on purpose</b><p>Road miles ≈ 1.17 × straight-line. One freight rate everywhere. No inventory, labor or taxes. Know what your model ignores.</p></div>
     <div class="model-card"><b>Clustering</b><p>k-means groups stores by location, weighted by volume. Each cluster center becomes a candidate DC city.</p></div>
-    <div class="model-card"><b>MIP vs heuristic</b><p>A MIP proves the best answer. A heuristic finds a good answer fast. At 45 stores both feel instant; at 4,000 stores and 200 sites, the MIP can run for hours.</p></div>
+    <div class="model-card"><b>MIP vs heuristic</b><p>A MIP proves the best answer. A heuristic finds a good answer fast. At 182 stores the heuristic answers in milliseconds and the MIP takes a beat longer to prove it. At 4,000 stores and 200 sites, the MIP can run for hours.</p></div>
   </div>
 
   <div class="grid" style="margin-top:20px">
@@ -514,7 +514,7 @@ path.draw[stroke-dasharray="0.012 0.012"]{stroke-dashoffset:0;animation:fadein .
         <button class="btn" type="button" id="solveBtn" style="width:100%">Solve network</button>
         <p class="fine" id="solveStatus" aria-live="polite" style="margin:8px 0 0"></p>
       </div>
-      <p class="fine">Cost model: store deliveries cost road miles × rate per truckload. Inbound from suppliers runs 0.45 truckloads per outbound load, and direct supplier lanes pay a 1.3× partial-load premium. Pool points add $75 per load handling and $150K a year each, but ship full trucks to DCs. A new DC costs $30M upfront (annualized $3.06M over 20 years at 8%) plus $1.5M a year fixed, and moves 4,800 loads a year. Chicago moves 18,400. Illustrative synthetic data.</p>
+      <p class="fine">Cost model: store deliveries cost road miles × rate per truckload. Inbound from suppliers runs 0.45 truckloads per outbound load, and direct supplier lanes pay a 1.3× partial-load premium. Pool points add $75 per load handling and $150K a year each, but ship full trucks to DCs. A new DC costs $30M upfront (annualized $3.06M over 20 years at 8%) plus $3M a year to run, and moves 4,800 loads a year. Chicago moves 18,400. Illustrative synthetic data.</p>
     </div>
   </div>
 
@@ -542,19 +542,24 @@ path.draw[stroke-dasharray="0.012 0.012"]{stroke-dashoffset:0;animation:fadein .
 </section>
 </main>
 
+<script src="data/network.js"></script>
 <script>
 (function(){
 'use strict';
 // ---------------- Data (illustrative, synthetic) ----------------
-const RAW={"stores":[["Chicago",41.88,-87.63,110],["Naperville",41.75,-88.15,55],["Rockford",42.27,-89.09,40],["Peoria",40.69,-89.59,40],["Springfield IL",39.78,-89.65,35],["Milwaukee",43.04,-87.91,75],["Madison",43.07,-89.4,50],["Green Bay",44.51,-88.01,35],["Duluth",46.79,-92.1,25],["Minneapolis",44.98,-93.27,95],["Rochester MN",44.02,-92.47,30],["Fargo",46.88,-96.79,30],["Sioux Falls",43.54,-96.73,30],["Des Moines",41.59,-93.62,55],["Cedar Rapids",41.98,-91.67,35],["Omaha",41.26,-95.93,55],["Lincoln",40.81,-96.7,35],["Kansas City",39.1,-94.58,75],["Wichita",37.69,-97.34,40],["St Louis",38.63,-90.2,85],["Springfield MO",37.21,-93.29,35],["Indianapolis",39.77,-86.16,80],["Fort Wayne",41.08,-85.14,40],["Evansville",37.97,-87.57,30],["Detroit",42.33,-83.05,95],["Grand Rapids",42.96,-85.67,50],["Lansing",42.73,-84.56,35],["Toledo",41.65,-83.54,40],["Columbus",39.96,-83,75],["Cleveland",41.5,-81.69,70],["Cincinnati",39.1,-84.51,65],["Dayton",39.76,-84.19,40],["Louisville",38.25,-85.76,55],["Seattle",47.61,-122.33,40],["Portland",45.52,-122.68,30],["San Francisco",37.77,-122.42,40],["Sacramento",38.58,-121.49,25],["Los Angeles",34.05,-118.24,45],["San Diego",32.72,-117.16,25],["Boston",42.36,-71.06,35],["New York",40.71,-74.01,45],["Philadelphia",39.95,-75.17,35],["Baltimore",39.29,-76.61,25],["Washington DC",38.9,-77.04,35],["Charlotte",35.23,-80.84,25]],"suppliers":[["Port of Los Angeles",33.74,-118.27,22,"West ports"],["Port of Oakland",37.8,-122.32,6,"West ports"],["Port of Tacoma",47.27,-122.41,7,"West ports"],["Port of Savannah",32.08,-81.09,12,"Southeast"],["Dalton GA mills",34.77,-84.97,5,"Southeast"],["Hickory NC furniture",35.73,-81.34,6,"Southeast"],["Port of Houston",29.73,-95.27,8,"Gulf"],["Dallas manufacturer",32.9,-96.9,4,"Gulf"],["Port of NY/NJ",40.68,-74.15,10,"Northeast"],["Lehigh Valley maker",40.62,-75.4,3,"Northeast"],["Grand Rapids maker",42.96,-85.67,6,"Great Lakes"],["Columbus OH maker",39.96,-83.0,5,"Great Lakes"],["Elk Grove IL maker",42.0,-87.97,6,"Great Lakes"]],"pools":{"West ports":["Ontario CA",34.06,-117.65],"Southeast":["Atlanta",33.75,-84.39],"Gulf":["Houston",29.76,-95.37],"Northeast":["Newark",40.73,-74.17],"Great Lakes":["Toledo",41.65,-83.54]},"cities":[["Chicago",41.88,-87.63],["Reno",39.53,-119.81],["Sacramento",38.58,-121.49],["Stockton",37.96,-121.29],["Ontario CA",34.06,-117.65],["Phoenix",33.45,-112.07],["Las Vegas",36.17,-115.14],["Salt Lake City",40.76,-111.89],["Boise",43.62,-116.2],["Portland",45.52,-122.68],["Tacoma",47.25,-122.44],["Denver",39.74,-104.99],["Albuquerque",35.08,-106.65],["Dallas",32.78,-96.8],["Houston",29.76,-95.37],["Oklahoma City",35.47,-97.52],["Kansas City",39.1,-94.58],["Omaha",41.26,-95.93],["Des Moines",41.59,-93.62],["Minneapolis",44.98,-93.27],["Madison",43.07,-89.4],["St Louis",38.63,-90.2],["Memphis",35.15,-90.05],["Indianapolis",39.77,-86.16],["Louisville",38.25,-85.76],["Columbus",39.96,-83],["Toledo",41.65,-83.54],["Detroit",42.33,-83.05],["Cleveland",41.5,-81.69],["Pittsburgh",40.44,-80],["Harrisburg",40.27,-76.88],["Allentown",40.6,-75.47],["Newark",40.73,-74.17],["Hartford",41.76,-72.68],["Richmond",37.54,-77.44],["Charlotte",35.23,-80.84],["Atlanta",33.75,-84.39],["Nashville",36.16,-86.78],["Jacksonville",30.33,-81.66],["Fargo",46.88,-96.79]],"xy":{"stores":[[770.3,265.2],[760.8,269.4],[741.9,257.4],[735.3,298.9],[735.7,322.5],[762.5,235.8],[734.7,237.2],[757.4,198.2],[680.4,144.4],[661.1,191.5],[676.6,215.8],[597.7,143.4],[598.1,229.3],[657,279.2],[693.7,267.8],[612.9,288.3],[598.1,299.9],[639.6,344.1],[584.6,380.6],[726.8,352.9],[666.5,392.5],[803.7,316.9],[819.7,281],[780.4,366.1],[855.1,244],[804.3,233.8],[825.6,237.4],[848.3,262.7],[864.4,304.6],[883.7,261.5],[837.9,330.6],[842.1,312.8],[815.8,355.3],[158.4,61.7],[137.7,111.4],[87.2,305.4],[110.8,290.2],[146.2,420.5],[160.8,459.2],[1076.5,198.5],[1032.3,253.6],[1014.8,277.9],[990.8,300.5],[984.5,312.1],[925.6,419.5]],"suppliers":[[143.7,428.1],[89.4,305.2],[154.7,69.6],[933.2,500.8],[841.9,443.2],[913.3,408.3],[627.9,586.6],[592.3,504.8],[1029.9,255],[1006.7,261.9],[804.3,233.8],[864.4,304.6],[763.6,262.7]],"cities":[[770.3,265.2],[149.2,274.9],[110.8,290.2],[110.4,306.7],[158.3,423.1],[271.2,461.8],[221.1,380.8],[306.5,275.7],[240.5,187.7],[137.7,111.4],[154,70],[435.9,319.4],[390.1,436.1],[594.4,507.9],[625.6,585.8],[580.1,438.1],[639.6,344.1],[612.9,288.3],[657,279.2],[661.1,191.5],[734.7,237.2],[726.8,352.9],[735.4,442.8],[803.7,316.9],[815.8,355.3],[864.4,304.6],[848.3,262.7],[855.1,244],[883.7,261.5],[920.2,283.5],[980.5,276.7],[1005.5,262.7],[1029.2,253.8],[1050.7,221.2],[983.6,348.3],[925.6,419.5],[857.2,467.9],[800.7,411.3],[927.8,547.3],[597.7,143.4]],"pools":{"West ports":[158.3,423.1],"Southeast":[857.2,467.9],"Gulf":[625.6,585.8],"Northeast":[1029.2,253.8],"Great Lakes":[848.3,262.7]}}};
-const TL_PER_K=8;                 // store volume: thousand units -> truckloads/yr
+const RAW={"pools":{"West ports":["Ontario CA",34.06,-117.65],"Southeast":["Atlanta",33.75,-84.39],"Gulf":["Houston",29.76,-95.37],"Northeast":["Newark",40.73,-74.17],"Great Lakes":["Toledo",41.65,-83.54]},"cities":[["Chicago",41.88,-87.63],["Reno",39.53,-119.81],["Sacramento",38.58,-121.49],["Stockton",37.96,-121.29],["Ontario CA",34.06,-117.65],["Phoenix",33.45,-112.07],["Las Vegas",36.17,-115.14],["Salt Lake City",40.76,-111.89],["Boise",43.62,-116.2],["Portland",45.52,-122.68],["Tacoma",47.25,-122.44],["Denver",39.74,-104.99],["Albuquerque",35.08,-106.65],["Dallas",32.78,-96.8],["Houston",29.76,-95.37],["Oklahoma City",35.47,-97.52],["Kansas City",39.1,-94.58],["Omaha",41.26,-95.93],["Des Moines",41.59,-93.62],["Minneapolis",44.98,-93.27],["Madison",43.07,-89.4],["St Louis",38.63,-90.2],["Memphis",35.15,-90.05],["Indianapolis",39.77,-86.16],["Louisville",38.25,-85.76],["Columbus",39.96,-83],["Toledo",41.65,-83.54],["Detroit",42.33,-83.05],["Cleveland",41.5,-81.69],["Pittsburgh",40.44,-80],["Harrisburg",40.27,-76.88],["Allentown",40.6,-75.47],["Newark",40.73,-74.17],["Hartford",41.76,-72.68],["Richmond",37.54,-77.44],["Charlotte",35.23,-80.84],["Atlanta",33.75,-84.39],["Nashville",36.16,-86.78],["Jacksonville",30.33,-81.66],["Fargo",46.88,-96.79]],"xy":{"cities":[[770.3,265.2],[149.2,274.9],[110.8,290.2],[110.4,306.7],[158.3,423.1],[271.2,461.8],[221.1,380.8],[306.5,275.7],[240.5,187.7],[137.7,111.4],[154,70],[435.9,319.4],[390.1,436.1],[594.4,507.9],[625.6,585.8],[580.1,438.1],[639.6,344.1],[612.9,288.3],[657,279.2],[661.1,191.5],[734.7,237.2],[726.8,352.9],[735.4,442.8],[803.7,316.9],[815.8,355.3],[864.4,304.6],[848.3,262.7],[855.1,244],[883.7,261.5],[920.2,283.5],[980.5,276.7],[1005.5,262.7],[1029.2,253.8],[1050.7,221.2],[983.6,348.3],[925.6,419.5],[857.2,467.9],[800.7,411.3],[927.8,547.3],[597.7,143.4]],"pools":{"West ports":[158.3,423.1],"Southeast":[857.2,467.9],"Gulf":[625.6,585.8],"Northeast":[1029.2,253.8],"Great Lakes":[848.3,262.7]}}};
 const CIRCUITY=1.17;              // road miles per straight-line mile
 const LTL=1.3, INB=0.45, POOL_HANDLING=75, POOL_FIXED=150e3;
-const DC_FIXED=3.06e6+1.5e6, CHI_CAP=18400, NEW_CAP=4800;
-const COAST_FROM=33;              // stores at index >= 33 are coastal
+const DC_FIXED=3.06e6+3e6, CHI_CAP=18400, NEW_CAP=4800;
 const DC_COLORS=['#c8102e','#2f6fba','#d4860b','#1e7a4b','#6d4bb8'];
-const STORES=RAW.stores.map((s,i)=>({name:s[0],lat:s[1],lon:s[2],tl:s[3]*TL_PER_K,coast:i>=COAST_FROM,region:i<COAST_FROM?'Midwest':(i<39?'West Coast':'East Coast'),xy:RAW.xy.stores[i]}));
-const SUPPLIERS=RAW.suppliers.map((s,i)=>({name:s[0],lat:s[1],lon:s[2],share:s[3],region:s[4],xy:RAW.xy.suppliers[i]}));
+// Stores, suppliers and weekly demand live in data/network.js (also published as CSVs in data/)
+const MD=window.MMD_DATA;
+const STORES=MD.stores.map(s=>({id:s[0],city:s[1],st:s[2],name:s[1]+', '+s[2],region:s[3],format:s[4],lat:s[5],lon:s[6],tl:s[7],act:s[8],growth:s[9],open:s[10],xy:s[11],coast:s[3]!=='Midwest'}));
+const VENDORS=MD.suppliers.map(v=>({id:v[0],name:v[1],cat:v[2],type:v[3],origin:v[4],city:v[5],st:v[6],region:v[7],lat:v[8],lon:v[9],loads:v[10],lead:v[11],ontime:v[12],xy:v[13]}));
+// Supply points: vendors grouped by ship-from location (each port is one point). share = % of inbound loads.
+const SUPPLIERS=(()=>{const m=new Map(),tot=VENDORS.reduce((a,v)=>a+v.loads,0);VENDORS.forEach(v=>{const k=v.city+'|'+v.st;if(!m.has(k))m.set(k,{name:/^Port/.test(v.city)?v.city:v.city+', '+v.st,lat:v.lat,lon:v.lon,xy:v.xy,region:v.region,loads:0,n:0});const g=m.get(k);g.loads+=v.loads;g.n++});return [...m.values()].map(g=>({...g,share:g.loads/tot*100})).sort((a,b)=>b.share-a.share)})();
+const N_MID=STORES.filter(s=>!s.coast).length,N_COAST=STORES.length-N_MID;
+const COMPANY=()=>`${STORES.length} stores (${N_MID} Midwest, ${N_COAST} newer on the coasts) and ${num(VENDORS.length)} suppliers shipping from ${SUPPLIERS.length} locations in 5 regions`;
 const SHARE_TOTAL=SUPPLIERS.reduce((a,s)=>a+s.share,0);
 const POOLS=Object.fromEntries(Object.entries(RAW.pools).map(([k,p])=>[k,{name:p[0],lat:p[1],lon:p[2],xy:RAW.xy.pools[k]}]));
 const CITIES=RAW.cities.map((c,i)=>({name:c[0],lat:c[1],lon:c[2],xy:RAW.xy.cities[i]}));
@@ -675,15 +680,16 @@ function settingsText(a){const w=[a.wfRate&&'rates +40%',a.wfCap&&'throughput �
 // ---------------- Maps ----------------
 function arcPath(a,b,bend){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return `M${a[0]} ${a[1]}Q${(mx-dy*bend).toFixed(1)} ${(my+dx*bend).toFixed(1)} ${b[0]} ${b[1]}`}
 const base='<image href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>';
-const storeR=t=>(4.5+t/120).toFixed(1);
+const storeR=t=>(2.4+Math.sqrt(t)*0.36).toFixed(1);
+const supZ=(sh,b)=>b+Math.sqrt(sh)*4.2;
 function storesSVG(colors){return STORES.map((s,j)=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="${colors?colors[j]:'#2f6fba'}" fill-opacity=".9" stroke="#fff" stroke-width="1.5"><title>${esc(s.name)}: ${num(s.tl)} loads/yr</title></circle>`).join('')}
-function suppliersSVG(){return SUPPLIERS.map(s=>{const z=7+s.share*0.5;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#6d4bb8" stroke="#fff" stroke-width="1.5"><title>${esc(s.name)} · ${s.region}</title></rect>`}).join('')}
+function suppliersSVG(){return SUPPLIERS.map(s=>{const z=supZ(s.share,3);return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#6d4bb8" stroke="#fff" stroke-width="1.5"><title>${esc(s.name)} · ${s.region}</title></rect>`}).join('')}
 function dcSVG(city,color,title){return `<g><title>${esc(title)}</title><circle cx="${city.xy[0]}" cy="${city.xy[1]}" r="20" fill="none" stroke="${color}" stroke-opacity=".35" stroke-width="3"/><circle cx="${city.xy[0]}" cy="${city.xy[1]}" r="14" fill="${color}" stroke="#fff" stroke-width="3.5"/></g>`}
 function candSVG(city){return `<g><title>Candidate: ${esc(city.name)}</title><circle cx="${city.xy[0]}" cy="${city.xy[1]}" r="13" fill="#fff" stroke="#c98a00" stroke-width="2.5"/><text x="${city.xy[0]}" y="${city.xy[1]+6}" text-anchor="middle" font-family="Inter,Arial" font-size="18" font-weight="900" fill="#a36f00">?</text></g>`}
 function drawMap1(){
   let flows='';
-  if($('#lyrIn').checked)flows+=SUPPLIERS.map(s=>`<path d="${arcPath(s.xy,CHICAGO.xy,-.1)}" fill="none" stroke="#6d4bb8" stroke-opacity=".55" stroke-dasharray="5 4" stroke-width="${(1+s.share/6).toFixed(1)}"/>`).join('');
-  if($('#lyrOut').checked)flows+=STORES.map(s=>s.name==='Chicago'?'':`<path d="${arcPath(CHICAGO.xy,s.xy,.15)}" fill="none" stroke="#c8102e" stroke-opacity=".5" stroke-width="${(0.6+s.tl/360).toFixed(2)}"/>`).join('');
+  if($('#lyrIn').checked)flows+=SUPPLIERS.map(s=>`<path d="${arcPath(s.xy,CHICAGO.xy,-.1)}" fill="none" stroke="#6d4bb8" stroke-opacity=".55" stroke-dasharray="5 4" stroke-width="${(0.6+s.share/6).toFixed(1)}"/>`).join('');
+  if($('#lyrOut').checked)flows+=STORES.map(s=>miles(CHICAGO,s)<12?'':`<path d="${arcPath(CHICAGO.xy,s.xy,.15)}" fill="none" stroke="#c8102e" stroke-opacity=".5" stroke-width="${(0.6+s.tl/360).toFixed(2)}"/>`).join('');
   $('#map1').innerHTML=base+flows+suppliersSVG()+storesSVG()+dcSVG(CHICAGO,'#c8102e','Chicago DC: 18,400 loads/yr capacity');
 }
 const CLUSTER_COLORS=['#2f6fba','#d4860b','#1e7a4b','#6d4bb8','#b0306a','#0f8a8a','#7a6a00','#5b5f97','#a65b2a','#3d7f2f','#8a3fa0','#2a6a8a','#9a4a4a','#4a6a2a'];
@@ -713,16 +719,41 @@ function drawPart1(){
   const total=STORES.reduce((a,s)=>a+s.tl,0);
   const dC=STORES.map(s=>miles(CHICAGO,s)),avg=STORES.reduce((a,s,j)=>a+s.tl*dC[j],0)/total;
   const portShare=SUPPLIERS.filter(s=>/^Port/.test(s.name)).reduce((a,s)=>a+s.share,0)/SHARE_TOTAL;
-  $('#kpis').innerHTML=[[STORES.length,'stores: 33 Midwest, 12 newer on the coasts'],[num(total),'store deliveries a year (truckloads)'],[pct(total/CHI_CAP),'of Chicago’s capacity in use'],[Math.round(avg)+' mi','average road miles, Chicago to store'],[SUPPLIERS.length,'suppliers in 5 regions'],[pct(portShare),'of inbound volume lands at ports']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+  $('#kpis').innerHTML=[[STORES.length,`stores: ${N_MID} Midwest, ${N_COAST} newer on the coasts`],[num(total),'store deliveries a year (truckloads)'],[pct(total/CHI_CAP),'of Chicago’s capacity in use'],[Math.round(avg)+' mi','average road miles, Chicago to store'],[num(VENDORS.length),`suppliers shipping from ${SUPPLIERS.length} locations`],[pct(portShare),'of inbound volume lands at ports']].map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
   bars($('#chartRegion'),['Midwest','West Coast','East Coast'].map(r=>{const ss=STORES.filter(s=>s.region===r),v=ss.reduce((a,s)=>a+s.tl,0);return [`${r} (${ss.length})`,v,num(v)]}),'#2f6fba');
   const bands=[[0,300,'Under 300 mi'],[300,600,'300–600 mi'],[600,1000,'600–1,000 mi'],[1000,1800,'1,000–1,800 mi'],[1800,9e9,'Over 1,800 mi']];
   bars($('#chartDist'),bands.map(b=>{const v=STORES.reduce((a,s,j)=>a+(dC[j]>=b[0]&&dC[j]<b[1]?s.tl:0),0);return [b[2],v,pct(v/total)]}),'#c8102e');
   bars($('#chartSupply'),[...new Set(SUPPLIERS.map(s=>s.region))].map(r=>{const v=SUPPLIERS.filter(s=>s.region===r).reduce((a,s)=>a+s.share,0);return [r,v,pct(v/SHARE_TOTAL)]}).sort((a,b)=>b[1]-a[1]),'#6d4bb8');
 }
 function datasetText(){
-  const st=STORES.map(s=>`${s.name},${s.region},${s.lat},${s.lon},${s.tl},${Math.round(miles(CHICAGO,s))}`).join('\n');
-  const sp=SUPPLIERS.map(s=>`${s.name},${s.region},${s.lat},${s.lon},${pct(s.share/SHARE_TOTAL)}`).join('\n');
-  return `STORES (name,region,lat,lon,truckloads_per_year,road_miles_from_Chicago_DC)\n${st}\n\nSUPPLIERS (name,region,lat,lon,share_of_inbound_volume)\n${sp}\n\nNETWORK: one DC in Chicago with capacity 18,400 truckloads/yr. A new DC costs $30M upfront (about $3.06M/yr annualized) plus $1.5M/yr fixed and handles 4,800 truckloads/yr. Freight benchmark in the model: $2.00 per truckload mile.`;
+  // A compact brief (the full data is 1,500 suppliers and 18,000+ demand rows; see data/*.csv)
+  const T=TOTAL_TL(),sum=(a,f)=>a.reduce((x,y)=>x+f(y),0),vt=sum(VENDORS,v=>v.loads);
+  const states={};const g=k=>states[k]||(states[k]={st:k,n:0,plan:0,act:0,v:0,vl:0});
+  STORES.forEach(s=>{const r=g(s.st);r.n++;r.plan+=s.tl;r.act+=s.act});VENDORS.forEach(v=>{const r=g(v.st);r.v++;r.vl+=v.loads});
+  const stRows=Object.values(states).sort((a,b)=>(b.plan+b.vl)-(a.plan+a.vl)).map(r=>`${r.st},${r.n},${Math.round(r.plan)},${Math.round(r.act)},${r.v},${pct(r.vl/vt)}`).join('\n');
+  const reg=['Midwest','West Coast','East Coast'].map(r=>{const ss=STORES.filter(s=>s.region===r);return `${r}: ${ss.length} stores, plan ${num(sum(ss,s=>s.tl))} loads/yr, actual last 52 wks ${num(sum(ss,s=>s.act))}, avg growth ${(sum(ss,s=>s.growth)/ss.length).toFixed(1)}%/yr, avg ${num(sum(ss,s=>s.tl*miles(CHICAGO,s))/sum(ss,s=>s.tl))} road miles from Chicago`}).join('\n');
+  const far=STORES.map(s=>[s,miles(CHICAGO,s)]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([s,d])=>`${s.name} ${num(d)} mi, ${s.tl} loads`).join('; ');
+  const sup=['West ports','Southeast','Gulf','Northeast','Great Lakes'].map(r=>{const vs=VENDORS.filter(v=>v.region===r);return `${r}: ${vs.length} suppliers, ${pct(sum(vs,v=>v.loads)/vt)} of inbound`}).join('; ');
+  const pts=SUPPLIERS.slice(0,10).map(p=>`${p.name} ${p.share.toFixed(1)}% (${p.n} suppliers)`).join('; ');
+  const imp=VENDORS.filter(v=>v.type==='Import'),orig={};imp.forEach(v=>orig[v.origin]=(orig[v.origin]||0)+v.loads);
+  const cats={};VENDORS.forEach(v=>cats[v.cat]=(cats[v.cat]||0)+v.loads);
+  const byL=[...VENDORS].sort((a,b)=>b.loads-a.loads),top=k=>pct(sum(byL.slice(0,k),v=>v.loads)/vt);
+  const wk=Array.from({length:104},(_,w)=>sum(STORES,s=>MD.weeklyByStore[s.id][w])),cap=CHI_CAP/52,over=wk.slice(52).filter(v=>v>cap);
+  const newS=STORES.filter(s=>s.open>='2025-01-01').length;
+  return `COMPANY: ${COMPANY()}. One DC in Chicago, capacity ${num(CHI_CAP)} truckloads/yr (${num(cap)}/week).
+STORE VOLUME PLAN (next 12 months): ${num(T)} truckloads = ${pct(T/CHI_CAP)} of Chicago capacity.
+${reg}
+${newS} stores opened since Jan 2025 (all coastal). Coastal plan assumes ${num(sum(STORES.filter(s=>s.coast),s=>s.tl))} loads; coastal actuals over the last 52 weeks were ${num(sum(STORES.filter(s=>s.coast),s=>s.act))}.
+CHICAGO WEEKLY: last 52 weeks peak ${num(Math.max(...wk.slice(52)))} loads in a week = ${pct(Math.max(...wk.slice(52))/cap)} of weekly capacity; ${over.length} weeks over capacity (Nov-Dec peak). Average week ${num(sum(wk.slice(52),v=>v)/52)}.
+FARTHEST STORES FROM CHICAGO: ${far}.
+BY STATE (state,stores,plan_loads,actual_loads_52wk,suppliers,share_of_inbound):
+${stRows}
+States with ZERO stores include TX, FL, GA, TN, AZ, CO, NV, UT and the whole South and Mountain West.
+SUPPLY REGIONS: ${sup}.
+BIGGEST SHIP-FROM POINTS: ${pts}.
+SUPPLIERS: ${pct(sum(imp,v=>v.loads)/vt)} of inbound loads are imports (via ports); origin of imports by loads: ${Object.entries(orig).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+pct(v/sum(imp,x=>x.loads))).join(', ')}. Top 50 suppliers = ${top(50)} of inbound; top 300 = ${top(300)}. Avg lead time: imports ${Math.round(sum(imp,v=>v.lead)/imp.length)} days, domestic ${Math.round(sum(VENDORS.filter(v=>v.type!=='Import'),v=>v.lead)/(VENDORS.length-imp.length))} days.
+CATEGORIES by inbound loads: ${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+pct(v/vt)).join(', ')}.
+COSTS: a new DC costs $30M upfront (about $3.06M/yr annualized) + $3M/yr to run and handles 4,800 truckloads/yr. Freight: $3.05 per truckload mile today (DAT spot, Nov 2026); $2.00 is the old rule of thumb.`;
 }
 const COPILOT_QS=['What are the biggest trade-offs in deciding whether to open a second DC?','Where do we have no stores, and why might that be a gap or a deliberate choice?','Where do we have suppliers but no stores? What does that imply for the network?','Which stores are hardest to serve from Chicago, and how much volume do they represent?','What is missing from this data that a real decision would need?','What would make a new $30M DC a mistake?'];
 function copilotPrompt(){
@@ -810,7 +841,7 @@ function aiPrompt(){
   const task=S.mode==='detective'
    ?'ROLE: You are a supply chain analyst acting as a detective.\nTASK: Explain why the model chose this network. Name the three biggest cost drivers, explain any differences between heuristic and MIP runs, and separate what the numbers prove from what you are inferring.'
    :'ROLE: You are a skeptical CFO who must approve the capital request.\nTASK: Attack this recommendation. Name three assumptions that, if wrong, would reverse it, and say which to test first. Is $2.00 per truckload mile realistic today? Translate each challenge into a specific setting I can change (rate, pool points, what-ifs, number of DCs, clusters).';
-  return `I'm in a supply chain workshop deciding how many distribution centers a retailer should run and where. Use ONLY the facts below; say what's missing instead of inventing it.\n\nMODEL\n- 45 stores (33 Midwest, 12 newer coastal), 13 suppliers in 5 regions, existing Chicago DC (18,400 truckloads/yr).\n- Candidate DCs come from weighted k-means clustering of stores, snapped to real cities.\n- New DC: $30M upfront ($3.06M/yr annualized) + $1.5M/yr fixed, 4,800 truckloads/yr capacity.\n- Store delivery cost = road miles x rate per truckload. Inbound = 0.45 truckloads per outbound load; direct supplier lanes pay 1.3x; pool points add $75/load and $150K/yr each.\n\nLATEST RESULT (#${r.id})\n- Network: ${label(r.names)}\n- Settings: ${settingsText(r.a)}\n- Total ${money(r.total)}/yr: store delivery ${money(r.outb)}, inbound ${money(r.inb)}, new-DC fixed ${money(r.fixed)}, pool points ${money(r.pool)}\n- Chicago-only under the same settings: ${r.baseTotal==null?'infeasible (not enough capacity)':money(r.baseTotal)+'/yr'}\n- Store distance: avg ${Math.round(r.avg)} mi, min ${Math.round(r.min)}, max ${Math.round(r.max)}\n- Candidates: ${r.cands.join(', ')}\n\nSCENARIO HISTORY\n${hist}\n\n${task}\n\nKeep it under 250 words. End with ONE scenario for me to rerun.`;
+  return `I'm in a supply chain workshop deciding how many distribution centers a retailer should run and where. Use ONLY the facts below; say what's missing instead of inventing it.\n\nMODEL\n- ${COMPANY()}; existing Chicago DC (18,400 truckloads/yr).\n- Candidate DCs come from weighted k-means clustering of stores, snapped to real cities.\n- New DC: $30M upfront ($3.06M/yr annualized) + $3M/yr to run, 4,800 truckloads/yr capacity.\n- Store delivery cost = road miles x rate per truckload. Inbound = 0.45 truckloads per outbound load; direct supplier lanes pay 1.3x; pool points add $75/load and $150K/yr each.\n\nLATEST RESULT (#${r.id})\n- Network: ${label(r.names)}\n- Settings: ${settingsText(r.a)}\n- Total ${money(r.total)}/yr: store delivery ${money(r.outb)}, inbound ${money(r.inb)}, new-DC fixed ${money(r.fixed)}, pool points ${money(r.pool)}\n- Chicago-only under the same settings: ${r.baseTotal==null?'infeasible (not enough capacity)':money(r.baseTotal)+'/yr'}\n- Store distance: avg ${Math.round(r.avg)} mi, min ${Math.round(r.min)}, max ${Math.round(r.max)}\n- Candidates: ${r.cands.join(', ')}\n\nSCENARIO HISTORY\n${hist}\n\n${task}\n\nKeep it under 250 words. End with ONE scenario for me to rerun.`;
 }
 function renderAI(){$('#aiPrompt').textContent=aiPrompt();$$('#aiModes .chip').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===S.mode)))}
 
@@ -822,7 +853,7 @@ const ARCS={
 function starter(arc,i){
   const r=latestRun(),n=S.runs.filter(x=>!x.infeasible).length,where=r?label(r.names):'___';
   const build=r&&r.names.length>1,sv=r&&r.baseTotal!=null?r.baseTotal-r.total:null;
-  const T={hero:[`We run 45 stores from one DC in Chicago. It worked when we were a Midwest company.`,`Our newest stores are on the coasts, up to ${r?Math.round(r.max):'___'} miles from the nearest DC, and freight keeps climbing.`,`We stopped guessing and modeled the network: ${n||'___'} scenarios, heuristic and exact.`,`We stress-tested it: higher freight rates, lower throughput, coastal demand that doesn't show up.`,`The answer: ${where}.${sv!=null&&build?` It ${sv>=0?'saves':'costs'} ${money(Math.abs(sv))} a year versus doing nothing.`:''}`,`We recommend ${where}. We need your decision on ___.`],
+  const T={hero:[`We run ${STORES.length} stores from one DC in Chicago. It worked when we were a Midwest company.`,`Our newest stores are on the coasts, up to ${r?Math.round(r.max):'___'} miles from the nearest DC, and freight keeps climbing.`,`We stopped guessing and modeled the network: ${n||'___'} scenarios, heuristic and exact.`,`We stress-tested it: higher freight rates, lower throughput, coastal demand that doesn't show up.`,`The answer: ${where}.${sv!=null&&build?` It ${sv>=0?'saves':'costs'} ${money(Math.abs(sv))} a year versus doing nothing.`:''}`,`We recommend ${where}. We need your decision on ___.`],
     insight:[`We assumed $2 a mile was a fair freight rate.`,`At today's rates, the answer is ${where}.`,`We recommend ${where}, at ${r?money(r.total):'$___M'} a year.`,`Approve ___ by ___.`],
     proof:[`${where}: ${r?money(r.total):'$___M'} a year in total network cost.`,sv!=null?`That's ${money(Math.abs(sv))} a year ${sv>=0?'less':'more'} than serving everything from Chicago.`:`Versus Chicago-only: ___.`,`If ___ happens, the answer flips to ___.`,`Approve ___ by ___.`]};
   return T[arc][i];
@@ -873,13 +904,7 @@ $('#copilotQ').addEventListener('input',e=>{S.customQ=e.target.value;save();upda
 function copy(btn,text){const t=btn.textContent;const done=()=>{btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=t,1500)};if(navigator.clipboard)navigator.clipboard.writeText(text).then(done,()=>{btn.textContent='Select the text and copy it';setTimeout(()=>btn.textContent=t,2500)})}
 $('#copilotCopy').addEventListener('click',e=>copy(e.currentTarget,copilotPrompt()));
 $('#aiCopy').addEventListener('click',e=>copy(e.currentTarget,aiPrompt()));
-$('#csvBtn').addEventListener('click',()=>{
-  const rows=['type,name,region,latitude,longitude,truckloads_per_year,inbound_share,road_miles_from_chicago'];
-  STORES.forEach(s=>rows.push(`store,${s.name},${s.region},${s.lat},${s.lon},${s.tl},,${Math.round(miles(CHICAGO,s))}`));
-  SUPPLIERS.forEach(s=>rows.push(`supplier,${s.name},${s.region},${s.lat},${s.lon},,${(s.share/SHARE_TOTAL).toFixed(3)},${Math.round(miles(CHICAGO,s))}`));
-  rows.push(`dc,Chicago,Midwest,${CHICAGO.lat},${CHICAGO.lon},,,0`);
-  download('retailer_network.csv',rows.join('\n'),'text/csv');
-});
+$('#csvBtn').addEventListener('click',()=>window.open('https://github.com/FrankRuns/franksprotos/tree/main/making-million-dollar-decisions/data','_blank','noopener'));
 $('#kRange').addEventListener('input',e=>{S.k=+e.target.value;CAND=kmeans(S.k);save();syncControls();lastSol=null;drawMap2()});
 $('#rateRange').addEventListener('input',e=>{S.rate=+e.target.value;save();syncControls()});
 $$('#methodSeg button').forEach(b=>b.addEventListener('click',()=>{S.method=b.dataset.v;save();syncControls();if(S.method==='mip')loadGLPK().catch(()=>{})}));
@@ -939,23 +964,23 @@ const stepper=(steps,cur)=>`<div class="steps">${steps.map((s,k)=>`<span class="
 const midTL=()=>STORES.filter(s=>!s.coast).reduce((a,s)=>a+s.tl,0);
 const shareOf=f=>SUPPLIERS.filter(f).reduce((a,s)=>a+s.share,0)/SHARE_TOTAL;
 const TOUR=[
- {t:'Meet the company',c:()=>`A retailer that grew up in the Midwest. One distribution center in <b>Chicago</b> serves all <b>45 stores</b>. It can move ${num(CHI_CAP)} truckloads a year and is already <b>${pct(TOTAL_TL()/CHI_CAP)} full</b>.`,
+ {t:'Meet the company',c:()=>`A retailer that grew up in the Midwest. One distribution center in <b>Chicago</b> serves all <b>${STORES.length} stores</b>. It can move ${num(CHI_CAP)} truckloads a year and is already <b>${pct(TOTAL_TL()/CHI_CAP)} full</b>.`,
   map(){return LAND+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#5aa0ff" opacity=".35"/>`).join('')+`<circle cx="${CHICAGO.xy[0]}" cy="${CHICAGO.xy[1]}" r="40" fill="#ff2d55" opacity=".18" class="pulse"/>`+chiDot()+mlabel(CHICAGO.xy,'Chicago DC','#fff',-34)}},
- {t:'The Midwest core',c:()=>`<b>33 stores</b> within a day's drive. They take <b>${pct(midTL()/TOTAL_TL())}</b> of all volume. This is the business Chicago was built for.`,
+ {t:'The Midwest core',c:()=>`<b>${N_MID} stores</b> across the Midwest, most within a day's drive. They take <b>${pct(midTL()/TOTAL_TL())}</b> of all volume. This is the business Chicago was built for.`,
   map(){return LAND+STORES.map((s,j)=>s.coast?'':arc(CHICAGO.xy,s.xy,.15,'#ff4d6a',0.8+s.tl/300,{draw:1,delay:j*.02})).join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#5aa0ff" opacity="${s.coast?.2:1}" stroke="#0b0c10" stroke-width="1.5"/>`).join('')+chiDot()}},
- {t:'The new coasts',c:()=>{const far=Math.max(...STORES.map(s=>miles(CHICAGO,s)));return `<b>12 newer stores</b> on both coasts. Only <b>${pct(1-midTL()/TOTAL_TL())}</b> of volume today, but some are <b>${num(far)} miles</b> from Chicago: two to three days on a truck. This is where the company is growing.`},
-  map(){return LAND+STORES.map((s,j)=>s.coast?arc(CHICAGO.xy,s.xy,.15,'#ffd166',1.4+s.tl/120,{draw:1,delay:(j-33)*.08}):'').join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)+(s.coast?2:0)}" fill="${s.coast?'#ffd166':'#5aa0ff'}" opacity="${s.coast?1:.25}" stroke="#0b0c10" stroke-width="1.5"/>`).join('')+chiDot()+mlabel(STORES[35].xy,'San Francisco','#ffd166',-18)+mlabel(STORES[40].xy,'New York','#ffd166',-18)}},
- {t:'Where product comes from',c:()=>`<b>13 suppliers</b> in 5 regions. <b>${pct(shareOf(s=>/^Port/.test(s.name)))}</b> of what we sell lands at a port, ${pct(shareOf(s=>s.region==='West ports'))} on the West Coast alone. Every box rides to Chicago first, even the ones headed back west.`,
-  map(){return LAND+SUPPLIERS.map((s,k)=>arc(s.xy,CHICAGO.xy,-.1,'#b18cff',1+s.share/5,{draw:1,dash:1,delay:k*.07})).join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#5aa0ff" opacity=".25"/>`).join('')+SUPPLIERS.map(s=>{const z=10+s.share*0.6;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('')+chiDot()+mlabel(SUPPLIERS[0].xy,'Port of LA','#b18cff',-16)}},
- {t:'Now think in reverse',c:()=>`What's <i>missing</i>? We buy <b>${pct(shareOf(s=>s.region==='Gulf'))}</b> of our product in Texas and sell none of it there. Across the whole South we have one store. Gap or deliberate choice? Charlie Munger: <i>invert, always invert.</i>`,
-  map(){const tx=SUPPLIERS.filter(s=>s.region==='Gulf'||s.region==='Southeast');const cx=tx.reduce((a,s)=>a+s.xy[0],0)/tx.length,cy=tx.reduce((a,s)=>a+s.xy[1],0)/tx.length;return LAND+`<ellipse cx="${cx}" cy="${cy+10}" rx="230" ry="95" fill="#ffd16614" stroke="#ffd166" stroke-width="3" stroke-dasharray="10 8" class="pulse-soft"/>`+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#5aa0ff" opacity=".6"/>`).join('')+SUPPLIERS.map(s=>{const z=10+s.share*0.6;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('')+chiDot()+mlabel([cx,cy-100],'Suppliers. No stores.','#ffd166',0)}},
+ {t:'The new coasts',c:()=>{const far=Math.max(...STORES.map(s=>miles(CHICAGO,s)));return `<b>${N_COAST} newer stores</b> on both coasts. Only <b>${pct(1-midTL()/TOTAL_TL())}</b> of volume today, but some are <b>${num(far)} miles</b> from Chicago: two to three days on a truck. This is where the company is growing.`},
+  map(){return LAND+STORES.map((s,j)=>s.coast?arc(CHICAGO.xy,s.xy,.15,'#ffd166',1.4+s.tl/120,{draw:1,delay:Math.max(0,j-N_MID)*.04}):'').join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)+(s.coast?2:0)}" fill="${s.coast?'#ffd166':'#5aa0ff'}" opacity="${s.coast?1:.25}" stroke="#0b0c10" stroke-width="1.5"/>`).join('')+chiDot()+mlabel(STORES.find(s=>s.city==='San Francisco').xy,'San Francisco','#ffd166',-18)+mlabel(STORES.find(s=>s.city==='New York City').xy,'New York','#ffd166',-18)}},
+ {t:'Where product comes from',c:()=>`<b>${num(VENDORS.length)} suppliers</b> shipping from ${SUPPLIERS.length} places in 5 regions. <b>${pct(shareOf(s=>/^Port/.test(s.name)))}</b> of what we sell lands at a port, ${pct(shareOf(s=>s.region==='West ports'))} on the West Coast alone. Every box rides to Chicago first, even the ones headed back west.`,
+  map(){return LAND+SUPPLIERS.map((s,k)=>arc(s.xy,CHICAGO.xy,-.1,'#b18cff',1+s.share/5,{draw:1,dash:1,delay:Math.min(k,40)*.04})).join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#5aa0ff" opacity=".25"/>`).join('')+SUPPLIERS.map(s=>{const z=supZ(s.share,6);return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('')+chiDot()+mlabel(SUPPLIERS[0].xy,'Port of LA','#b18cff',-16)}},
+ {t:'Now think in reverse',c:()=>`What's <i>missing</i>? We buy <b>${pct(shareOf(s=>s.region==='Gulf'))}</b> of our product in Texas and sell none of it there. Texas, Florida, Georgia, Tennessee: zero stores. Mountain West: zero. Gap or deliberate choice? Charlie Munger: <i>invert, always invert.</i>`,
+  map(){const tx=SUPPLIERS.filter(s=>s.region==='Gulf'||s.region==='Southeast');const cx=tx.reduce((a,s)=>a+s.xy[0],0)/tx.length,cy=tx.reduce((a,s)=>a+s.xy[1],0)/tx.length;return LAND+`<ellipse cx="${cx}" cy="${cy+10}" rx="230" ry="95" fill="#ffd16614" stroke="#ffd166" stroke-width="3" stroke-dasharray="10 8" class="pulse-soft"/>`+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="#5aa0ff" opacity=".6"/>`).join('')+SUPPLIERS.map(s=>{const z=supZ(s.share,6);return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('')+chiDot()+mlabel([cx,cy-100],'Suppliers. No stores.','#ffd166',0)}},
  {t:'Ask your AI copilot',ai:true,c:()=>`Before the challenge, put an AI to work. Pick a question below. The prompt carries the full dataset, so the AI answers from <i>this</i> network. Treat what it says as a hypothesis, not gospel.`,
-  map(){return LAND+STORES.map((s,j)=>arc(CHICAGO.xy,s.xy,.15,s.coast?'#ffd166':'#ff4d6a',0.6+s.tl/360,{op:.45})).join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="${s.coast?'#ffd166':'#5aa0ff'}" stroke="#0b0c10" stroke-width="1.5"/>`).join('')+SUPPLIERS.map(s=>{const z=8+s.share*0.5;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('')+chiDot()}}
+  map(){return LAND+STORES.map((s,j)=>arc(CHICAGO.xy,s.xy,.15,s.coast?'#ffd166':'#ff4d6a',0.6+s.tl/360,{op:.45})).join('')+STORES.map(s=>`<circle cx="${s.xy[0]}" cy="${s.xy[1]}" r="${storeR(s.tl)}" fill="${s.coast?'#ffd166':'#5aa0ff'}" stroke="#0b0c10" stroke-width="1.5"/>`).join('')+SUPPLIERS.map(s=>{const z=supZ(s.share,4);return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('')+chiDot()}}
 ];
 const AIQS=['What are the biggest trade-offs in opening a second DC?','Why might we have suppliers in Texas but no stores there?','Which stores are hardest to serve from Chicago, and how much volume is that?','What would make a new $30M DC a mistake?'];
 function quizMap(mode){
   let g=LAND;
-  if(mode==='suppliers')g+=SUPPLIERS.map(s=>{const z=9+s.share*0.6;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('');
+  if(mode==='suppliers')g+=SUPPLIERS.map(s=>{const z=supZ(s.share,5);return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#b18cff" stroke="#0b0c10" stroke-width="2"/>`}).join('');
   g+=STORES.map((s,j)=>`<circle ${mode==='stores'?`class="pick" tabindex="0" role="button" aria-label="${esc(s.name)}"`:'pointer-events="none"'} data-pick="${j}" cx="${s.xy[0]}" cy="${s.xy[1]}" r="${(+storeR(s.tl)+(mode==='stores'?3:0)).toFixed(1)}" fill="#5aa0ff" stroke="#0b0c10" stroke-width="2"></circle>`).join('');
   return `<svg viewBox="0 0 1200 720" role="img" aria-label="Network map">${g}${chiDot()}</svg>`;
 }
@@ -978,7 +1003,7 @@ const QUIZ=[
 let timerInt=null;
 function renderClarity(){
   clearInterval(timerInt);const id='clarity',st=gstate(id),el=$('#game-clarity');el.className='arena';topNow(id);
-  if(!st.started)return brief(el,1,'Know the network','You just became VP of Supply Chain. The CEO wants to know whether a <b>$30 million</b> distribution center makes sense. First, learn the network.',[['1 · Tour','Six stops around the map. Read each one.'],['2 · Ask AI','Question the data with an AI copilot.'],['3 · Prove it','A quick challenge. Bet on what you know.']],()=>{st.started=true;st.tour=0;save();renderClarity()});
+  if(!st.started)return brief(el,1,'Know the network','You just became VP of Supply Chain. The CEO wants to know whether a <b>$30 million</b> distribution center makes sense. First, learn the network. Everything we know is in the <a href="dashboard.html" style="color:#ff8197;font-weight:700">network control tower</a>.',[['1 · Tour','Six stops around the map. Read each one.'],['2 · Ask AI','Question the data with an AI copilot.'],['3 · Prove it','A quick challenge. Bet on what you know.']],()=>{st.started=true;st.tour=0;save();renderClarity()});
   if(st.tour!=null&&st.tour<TOUR.length){
     const T=TOUR[st.tour],k=st.tour,ai=T.ai?aiBox(()=>copilotPrompt(),'AI copilot','One thing the AI said that you didn’t know:','tourAI'):null;
     el.innerHTML=`<div class="a-head"><span class="a-mission">Mission 1 · Tour · stop ${k+1} of ${TOUR.length}</span><div class="a-prog">${TOUR.map((_,i)=>`<i class="${i<k?'ok':i===k?'now':''}"></i>`).join('')}</div></div>
@@ -1106,8 +1131,8 @@ function renderSolve(){
   if(st.step==='ai'){
     const ai=aiBox(()=>`I'm in a supply chain workshop. My team must recommend how many distribution centers a retailer should run. Act as a skeptical CFO who has to approve the capital. Use ONLY the facts below and say what's missing instead of inventing it.
 
-COMPANY: 45 stores (33 Midwest, 12 newer coastal), one Chicago DC (18,400 truckloads/yr capacity, ${pct(TOTAL_TL()/CHI_CAP)} full). 13 suppliers; ${pct(shareOf(s=>/^Port/.test(s.name)))} of volume lands at ports.
-COSTS: freight $3.05 per truckload mile; a new DC costs $30M upfront (about $3.06M/yr) + $1.5M/yr fixed, capacity 4,800 truckloads/yr.
+COMPANY: ${COMPANY()}; one Chicago DC (18,400 truckloads/yr capacity, ${pct(TOTAL_TL()/CHI_CAP)} full). ${pct(shareOf(s=>/^Port/.test(s.name)))} of volume lands at ports.
+COSTS: freight $3.05 per truckload mile; a new DC costs $30M upfront (about $3.06M/yr) + $3M/yr to run, capacity 4,800 truckloads/yr.
 
 OUR RECOMMENDATION: ${yourNet}.
 Total cost ${money(ev.total)}/yr vs. Chicago only ${money(base.total)}/yr. Average ${Math.round(ev.avg)} miles to stores, farthest ${num(ev.max)} miles.
@@ -1175,7 +1200,7 @@ function draft(shape){
   const f=storyFacts(),d=money(Math.abs(f.diff)),cheaper=f.diff>=0;
   const D={hero:[`We grew up in the Midwest, and one Chicago warehouse served us well. Then we opened stores on both coasts, some ${f.far} miles away, and Chicago filled to 93%.`,`We modeled every option, tested it against freight spikes, labor shortages, and coastal stores missing their plan, and had an AI play the skeptical CFO.`,`Our answer: ${f.net}. ${f.builds?`It runs ${d} a year ${cheaper?'cheaper':'more'} than doing nothing`:'Hold the $30M for now'}. We need your decision on ___ by ___.`],
    insight:[`We all assumed $2 a mile was a fair price for trucking.`,`At today's real rate of about $3.05, the answer changes: ${f.net}${f.builds?`, ${d} a year ${cheaper?'cheaper':'more'} than Chicago alone`:''}.`,`Approve ${f.net} and revisit it if coastal sales miss plan.`],
-   proof:[`${f.total} a year. That's what ${f.net} costs to run${f.builds?`, ${d} ${cheaper?'less':'more'} than Chicago alone`:''}.`,`We tested it across five futures, freight spikes to labor shortages, and it held up best${f.quality!=null?`: a decision score of ${f.quality} out of 1,000`:''}.`,`Approve ___ by ___ so we're ready before peak season.`]};
+   proof:[`${f.total} a year. That's what ${f.net} costs to run${f.builds?`, ${d} ${cheaper?'less':'more'} than Chicago alone`:''}.`,(f.quality==null||f.quality>=700)?`We tested it across five futures, freight spikes to labor shortages, and it held up${f.quality!=null?`: a decision score of ${f.quality} out of 1,000`:''}.`:`We tested it across five futures. Honest answer: it scored ${f.quality} out of 1,000, so here's why we'd still do it: ___.`,`Approve ___ by ___ so we're ready before peak season.`]};
   return D[shape];
 }
 let pitchInt=null;
@@ -1261,7 +1286,7 @@ function copilotContext(){
   if(s.names)ctx+=`\nTheir Mission 2 network: ${fmtNames(['Chicago',...s.names])}.`;
   if(s.quality!=null)ctx+=` Decision quality ${s.quality}/1000.`;
   ctx+=`\nFUTURES DECK: ${FUTURES.map(f=>`${f.name} ${pct(f.p)} (${f.d})`).join('; ')}.`;
-  ctx+=`\nMODEL: freight $3.05 per truckload mile today ($2.00 was the old rule of thumb); new DC $30M upfront (~$3.06M/yr) + $1.5M/yr fixed, 4,800 loads/yr capacity; Chicago 18,400 loads/yr; overflow to a 3PL costs +$700 a load.`;
+  ctx+=`\nMODEL: freight $3.05 per truckload mile today ($2.00 was the old rule of thumb); new DC $30M upfront (~$3.06M/yr) + $3M/yr to run, 4,800 loads/yr capacity; Chicago 18,400 loads/yr; overflow to a 3PL costs +$700 a load.`;
   return ctx;
 }
 const CP_SUGG={clarity:['Explain this network like I’m new to supply chain','Why might we have suppliers in Texas but no stores?','What’s the biggest risk in this network?'],solve:['Which future hurts my network most?','Should I open one DC or two? Argue both sides','Why would the optimizer and my gut disagree?'],story:['Make my opening line punchier','What will the CEO push back on?','Turn my numbers into one sentence']};

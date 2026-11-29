@@ -9,3 +9,9 @@ University of Hartford workshop, December 1, 2026.
 All data is synthetic and illustrative. The MIP solver loads glpk.js from jsdelivr, so it needs an internet connection; the heuristic runs offline.
 
 The lab has a live AI copilot. It talks to the small proxy in `copilot-worker/`, which keeps the Anthropic API key off the website. See `copilot-worker/README.md` to deploy it, then set `COPILOT_URL` in `activities.html`.
+
+## Part 1 dashboard and data
+
+- `dashboard.html`: the network control tower. One dense page covering 182 stores, 1,500 suppliers and 104 weeks of demand.
+- `data/`: the same data as CSVs (`stores.csv`, `suppliers.csv`, `weekly_demand.csv`, `chicago_dc_weekly.csv`), plus `network.js`, which the dashboard and the lab both load.
+- `assets/build-data.mjs` regenerates the dataset. It's synthetic data placed on real US cities, seeded so every run gives the same result.
