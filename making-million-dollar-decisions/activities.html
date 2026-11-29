@@ -381,6 +381,17 @@ path.draw[stroke-dasharray="0.012 0.012"]{stroke-dashoffset:0;animation:fadein .
 
 @media(max-width:1000px){.grid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.models,.grid3,.arcs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.beats{grid-template-columns:minmax(0,1fr)}main{padding:18px 16px 50px}.top-inner,.tabs-inner{padding-left:16px;padding-right:16px}.tab .time{display:none}.bar-row{grid-template-columns:96px 1fr 60px}.seg button{font-size:12.5px}}
+
+/* Part 1 opens on the control tower */
+.tower{width:100vw;margin-left:calc(50% - 50vw);background:#0b0c10}
+.tower iframe{display:block;width:100%;height:3800px;border:0;background:#0b0c10}
+.tower-next{max-width:1680px;margin:0 auto;padding:6px 20px 36px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.tn-copy b{display:block;color:#fff;font-size:clamp(20px,2vw,28px);font-weight:900;letter-spacing:-.03em}
+.tn-copy span{color:#9aa0ab;font-size:15px}
+.tn-btns{display:flex;gap:10px;flex-wrap:wrap}
+.tbtn{border:1px solid #ffffff33;background:#1a1d26;color:#fff;border-radius:12px;padding:13px 20px;font:800 15px Inter,sans-serif;cursor:pointer;min-height:48px}
+.tbtn:hover{border-color:#fff}
+.tbtn.ask{background:#7c5cff;border-color:#7c5cff}
 </style>
 </head>
 <body>
@@ -404,6 +415,13 @@ path.draw[stroke-dasharray="0.012 0.012"]{stroke-dashoffset:0;animation:fadein .
   <div class="panel-head">
     <div class="kicker">Part 1 · Clarity of the problem</div>
     <h2>Know the network.</h2>
+  </div>
+  <div class="tower" id="tower">
+    <iframe id="towerFrame" src="dashboard.html?embed=1" title="Network control tower: every number we have about the network" scrolling="no"></iframe>
+    <div class="tower-next">
+      <div class="tn-copy"><b>Overwhelmed? Good. That's what real data feels like.</b><span>Now get an AI copilot to make sense of it. Then prove what you know.</span></div>
+      <div class="tn-btns"><button class="tbtn ask" type="button" data-tower-cp>Ask the copilot</button><button class="tbtn" type="button" data-tower-game>Then the challenge ↓</button></div>
+    </div>
   </div>
   <div class="game" id="game-clarity"></div>
   <div class="sb-toggle"><button class="btn ghost sm" type="button" data-sb="clarity">Skip the game: explore the data</button></div>
@@ -953,7 +971,8 @@ function gstate(id){S.game=S.game||{};if(!S.game[id]||typeof S.game[id]!=='objec
 function totalScore(){let t=0;const g=S.game||{};if(g.clarity&&g.clarity.res)g.clarity.res.forEach(r=>t+=r&&r.net||0);if(g.solve&&g.solve.points)t+=g.solve.points;if(g.story&&g.story.points)t+=g.story.points;return t}
 function streakNow(){const r=((S.game||{}).clarity||{}).res||[];let k=0;for(let i=r.length-1;i>=0&&r[i]&&r[i].ok;i--)k++;return k}
 function paintScore(bump){const sc=$('#score'),sk=$('#streak');sc.querySelector('b').textContent=totalScore().toLocaleString('en-US');const k=streakNow();sk.querySelector('b').textContent=k;sk.classList.toggle('off',k<2);if(bump){[sc,sk].forEach(e=>{e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')})}}
-function topNow(id){if(S.tab===id&&window.scrollY>0)window.scrollTo({top:0,behavior:'auto'})}
+let booted=false;
+function topNow(id){if(!booted||S.tab!==id)return;const el=$('#game-'+id),y=Math.max(0,el.getBoundingClientRect().top+window.scrollY-($('.tabs')?$('.tabs').offsetHeight:0));if(Math.abs(window.scrollY-y)>2)window.scrollTo({top:y,behavior:'auto'})}
 function brief(el,n,title,story,rules,onStart){
   el.innerHTML=`<div class="brief"><span class="a-mission">Mission ${n} of 3</span><h3>${title.replace(/(\S+)$/,'<span>$1</span>')}</h3><p class="story">${story}</p><div class="rules">${rules.map(r=>`<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div><button class="go" type="button" data-start>Start mission →</button></div>`;
   el.querySelector('[data-start]').addEventListener('click',()=>{sfx.start();onStart()});
@@ -1003,7 +1022,7 @@ const QUIZ=[
 let timerInt=null;
 function renderClarity(){
   clearInterval(timerInt);const id='clarity',st=gstate(id),el=$('#game-clarity');el.className='arena';topNow(id);
-  if(!st.started)return brief(el,1,'Know the network','You just became VP of Supply Chain. The CEO wants to know whether a <b>$30 million</b> distribution center makes sense. First, learn the network. Everything we know is in the <a href="dashboard.html" style="color:#ff8197;font-weight:700">network control tower</a>.',[['1 · Tour','Six stops around the map. Read each one.'],['2 · Ask AI','Question the data with an AI copilot.'],['3 · Prove it','A quick challenge. Bet on what you know.']],()=>{st.started=true;st.tour=0;save();renderClarity()});
+  if(!st.started)return brief(el,1,'Know the network','You just became VP of Supply Chain. The CEO wants to know whether a <b>$30 million</b> distribution center makes sense. You’ve seen the control tower. Now prove you understood it.',[['1 · Tour','Six stops around the map. Read each one.'],['2 · Ask AI','Question the data with an AI copilot.'],['3 · Prove it','A quick challenge. Bet on what you know.']],()=>{st.started=true;st.tour=0;save();renderClarity()});
   if(st.tour!=null&&st.tour<TOUR.length){
     const T=TOUR[st.tour],k=st.tour,ai=T.ai?aiBox(()=>copilotPrompt(),'AI copilot','One thing the AI said that you didn’t know:','tourAI'):null;
     el.innerHTML=`<div class="a-head"><span class="a-mission">Mission 1 · Tour · stop ${k+1} of ${TOUR.length}</span><div class="a-prog">${TOUR.map((_,i)=>`<i class="${i<k?'ok':i===k?'now':''}"></i>`).join('')}</div></div>
@@ -1289,7 +1308,7 @@ function copilotContext(){
   ctx+=`\nMODEL: freight $3.05 per truckload mile today ($2.00 was the old rule of thumb); new DC $30M upfront (~$3.06M/yr) + $3M/yr to run, 4,800 loads/yr capacity; Chicago 18,400 loads/yr; overflow to a 3PL costs +$700 a load.`;
   return ctx;
 }
-const CP_SUGG={clarity:['Explain this network like I’m new to supply chain','Why might we have suppliers in Texas but no stores?','What’s the biggest risk in this network?'],solve:['Which future hurts my network most?','Should I open one DC or two? Argue both sides','Why would the optimizer and my gut disagree?'],story:['Make my opening line punchier','What will the CEO push back on?','Turn my numbers into one sentence']};
+const CP_SUGG={clarity:['Summarize the problem we’re looking at','What are the real trade-offs in this decision?','Invert it: where do we have no stores, or no suppliers? Why?','What’s hiding in this data that most people would miss?'],solve:['Which future hurts my network most?','Should I open one DC or two? Argue both sides','Why would the optimizer and my gut disagree?'],story:['Make my opening line punchier','What will the CEO push back on?','Turn my numbers into one sentence']};
 function cpMd(t){return esc(t).split(/\n{2,}/).map(b=>{const L=b.split('\n');if(L.every(l=>/^\s*([-*•]|\d+\.)\s+/.test(l)))return '<ul>'+L.map(l=>'<li>'+l.replace(/^\s*([-*•]|\d+\.)\s+/,'')+'</li>').join('')+'</ul>';return '<p>'+b.replace(/^#{1,6}\s*/gm,'').replace(/\n/g,'<br>')+'</p>'}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>')}
 function cpPaint(){
   const log=$('#cpLog');
@@ -1328,7 +1347,12 @@ function initCopilot(){
 
 drawPart1();drawMap1();renderCopilot();$('#copilotQ').value=S.customQ||'';
 syncControls();drawMap2();bindNotes();renderRuns();renderResult(null);refreshDone();
-initGames();initCopilot();
+initGames();initCopilot();booted=true;
+window.addEventListener('load',()=>{if(S.tab==='clarity'&&window.scrollY<200)window.scrollTo(0,0)});
+// Part 1 opens on the control tower (dashboard.html, embedded). It reports its height so the page scrolls as one.
+window.addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.mmdTowerH)$('#towerFrame').style.height=Math.ceil(e.data.mmdTowerH)+'px'});
+$('[data-tower-cp]').addEventListener('click',()=>{cpOpen(true);if(!cp.log.length)cpSend('Summarize the problem we’re looking at. What decision are we really making, and what matters most in this data?','Summarize the problem we’re looking at')});
+$('[data-tower-game]').addEventListener('click',()=>{const y=$('#game-clarity').getBoundingClientRect().top+window.scrollY-($('.tabs').offsetHeight||0);window.scrollTo({top:y,behavior:'smooth'})});
 show(location.hash?location.hash.slice(1):S.tab);
 })();
 </script>
