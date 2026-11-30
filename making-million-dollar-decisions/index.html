@@ -660,10 +660,9 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div>
       <div class="eyebrow">Part 2 · Activity</div>
       <div class="rate">
-        <div class="big">$2.00<span style="font-size:.4em;color:var(--muted);letter-spacing:-.02em;margin-left:.3em">per mile</span></div>
-        <div class="q">Is this a good benchmark for trucking today?</div>
-        <button class="reveal" type="button" id="revealBtn" aria-expanded="false" aria-controls="rateAnswer">Reveal today's rate</button>
-        <div class="answer" id="rateAnswer" hidden>It's what I used when I started in supply chain. Today it's closer to <strong>$3.05 spot</strong> and <strong>$3.28 contract</strong> per mile, fuel included.<small>DAT national dry van averages, November 10, 2026.</small></div>
+        <div class="big">$3.05<span style="font-size:.4em;color:var(--muted);letter-spacing:-.02em;margin-left:.3em">per mile</span></div>
+        <div class="q">Today’s truckload rate. Every network you build starts here.</div>
+        <div class="answer"><small style="margin-top:0">DAT national dry van spot average, fuel included, November 10, 2026. The only thing that moves it tonight: a what-if.</small></div>
       </div>
     </div>
     <div>
@@ -856,10 +855,10 @@ document.querySelectorAll('.board').forEach(bd=>{
   }
   render();
 });
-// $2/mile reveal
+// Activity reveals
 document.querySelectorAll('.eda-rev').forEach(b=>b.addEventListener('click',()=>{const a=b.nextElementSibling,open=a.hidden;a.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide':'Reveal'}));
 const rb=document.getElementById('revealBtn'),ra=document.getElementById('rateAnswer');
-rb.addEventListener('click',()=>{const open=ra.hidden;ra.hidden=!open;rb.setAttribute('aria-expanded',String(open));rb.textContent=open?'Hide':'Reveal today’s rate';fit()});
+if(rb)rb.addEventListener('click',()=>{const open=ra.hidden;ra.hidden=!open;rb.setAttribute('aria-expanded',String(open));rb.textContent=open?'Hide':'Reveal today’s rate';fit()});
 })();
 
 // 4 · Sci-fi slide: starfield + replay the "simulating futures" scan each time the slide is entered

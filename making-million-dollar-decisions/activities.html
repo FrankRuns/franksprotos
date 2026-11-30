@@ -193,9 +193,8 @@ tr.best td{background:#4cd39414}
         <div class="seg" id="count"><button type="button" data-v="auto">Solver picks</button><button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div>
       </div>
       <div class="lever">
-        <label class="t" for="rate">Freight rate, per truckload mile <output id="rateOut">$2.00</output></label>
-        <input id="rate" type="range" min="1.5" max="4.5" step="0.05" value="2">
-        <div class="chips"><button class="chip" type="button" data-rate="2">$2.00 rule of thumb</button><button class="chip" type="button" data-rate="3.05">$3.05 today (DAT, Nov 2026)</button></div>
+        <div class="t">Freight rate, per truckload mile <output>$3.05</output></div>
+        <small>Today’s rate (DAT, Nov 2026), fixed for every run. To stress it, use the “Freight rates jump 40%” what-if.</small>
       </div>
       <div class="lever">
         <div class="t">Plan for demand in</div>
@@ -280,8 +279,9 @@ const CL_COLORS=['#4d9bff','#f0b632','#21c7a1','#b18cff','#ff8a4c','#5fd0e6','#c
 
 // ---------------- state ----------------
 const KEY='mmd-lab-v4';
-const DEF={tab:'know',k:8,count:'auto',rate:2,horizon:0,wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,wfRat:false,pool:false,poolUnlocked:false,runs:[]};
+const DEF={tab:'know',k:8,count:'auto',rate:3.05,horizon:0,wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,wfRat:false,pool:false,poolUnlocked:false,runs:[]};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEF)}
+S.rate=3.05;
 if(!Array.isArray(S.runs))S.runs=[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
@@ -411,7 +411,7 @@ function drawMap(){
 function baselineToday(){const P=buildProblem(Object.assign({},S,{rate:3.05,horizon:0,wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,wfRat:false,pool:false}));const b=evalOpen(P,[0]);return b?summarize(P,b):{total:0,near:0}}
 function results(){
   const el=$('#results'),have=CUR&&CUR.key===curKey();
-  if(!have){const BT=baselineToday();el.innerHTML=`<h2>Results</h2><p class="note">Set the levers, then solve.</p><div class="empty" style="margin-bottom:8px">Today’s network (Chicago only, $3.05/mi) costs <b>${perL(BT.perLoad)} per unit</b> (${money(BT.total)} a year) and gets <b>${pct(BT.near)}</b> of demand within 350 miles of a DC. Those are the numbers from the control tower. Beat them.</div><div class="empty">Start with the <b>$2.00 rule of thumb</b> and let the solver pick. Then try <b>$3.05</b>, today's real rate. Did the answer change?</div><div class="sect"><h3>What the solver minimizes</h3><div class="empty" style="font-size:13px">Store delivery freight + supplier freight into the DCs + each new DC's cost: <b>$30M to build</b> (about $3.06M a year over 20 years) plus <b>$2.5–4M a year to run</b>, depending on local labor and rent. Each new DC handles 4,800 loads a year. Chicago handles 18,400.</div></div>`;return}
+  if(!have){const BT=baselineToday();el.innerHTML=`<h2>Results</h2><p class="note">Set the levers, then solve.</p><div class="empty" style="margin-bottom:8px">Today’s network (Chicago only, $3.05/mi) costs <b>${perL(BT.perLoad)} per unit</b> (${money(BT.total)} a year) and gets <b>${pct(BT.near)}</b> of demand within 350 miles of a DC. Those are the numbers from the control tower. Beat them.</div><div class="empty">Start by letting the solver pick. Then pull the what-ifs one at a time. Did the answer change?</div><div class="sect"><h3>What the solver minimizes</h3><div class="empty" style="font-size:13px">Store delivery freight + supplier freight into the DCs + each new DC's cost: <b>$30M to build</b> (about $3.06M a year over 20 years) plus <b>$2.5–4M a year to run</b>, depending on local labor and rent. Each new DC handles 4,800 loads a year. Chicago handles 18,400.</div></div>`;return}
   const s=CUR.sum,base=CUR.base,run=CUR.run;
   const d=base?base.total-s.total:null,dl=base?base.perLoad-s.perLoad:null;
   const parts=[['Store deliveries',s.outb,'#4d9bff'],['Supplier freight in',s.inb,'#9887ef'],['DC build (annualized)',s.capex,'#ff2d55'],['DC operating',s.opex,'#f0b632']];if(s.pool)parts.push(['Pool points',s.pool,'#b18cff']);
@@ -449,7 +449,7 @@ function renderRuns(){renderFrontier();
   const t=$('#runs');
   if(!S.runs.length){t.innerHTML='<tbody><tr><td class="meta" style="padding:12px">No runs yet.</td></tr></tbody>';return}
   const groups={};S.runs.forEach(r=>{const k=r.scen;if(!groups[k]||r.total<groups[k])groups[k]=r.total});
-  t.innerHTML=`<thead><tr><th>#</th><th>Solver</th><th>Network</th><th class="num">Cost / unit</th><th class="num">Annual cost</th><th class="num">vs. Chicago</th><th class="num">≤350 mi</th><th class="num">Avg mi</th><th>Rate</th><th>Demand</th><th>What-ifs</th><th class="num">Sites</th><th class="num">Time</th></tr></thead><tbody>${S.runs.slice().reverse().map(r=>`<tr class="${r.total<=groups[r.scen]+1?'best':''}"><td>${r.n}</td><td>${r.method==='mip'?'MIP':'Heuristic'}</td><td>${esc(netLabel(r.names))}</td><td class="num"><b>${r.perLoad?perL(r.perLoad):'—'}</b></td><td class="num">${money(r.total)}</td><td class="num">${r.save==null?'Over capacity':r.names.length===1?'—':(r.save>=0?'−':'+')+money(Math.abs(r.save))}</td><td class="num">${r.near==null?'—':pct(r.near)}</td><td class="num">${num(r.avg)}</td><td>$${r.rate.toFixed(2)}</td><td>${r.horizon?'Year '+r.horizon:'Today'}</td><td>${esc(r.wi)}</td><td class="num">${r.k}</td><td class="num">${fmtT(r.method==='mip'?r.waitMs:r.realMs)}</td></tr>`).join('')}</tbody>`;
+  t.innerHTML=`<thead><tr><th>#</th><th>Solver</th><th>Network</th><th class="num">Cost / unit</th><th class="num">Annual cost</th><th class="num">vs. Chicago</th><th class="num">≤350 mi</th><th class="num">Avg mi</th><th>Demand</th><th>What-ifs</th><th class="num">Sites</th><th class="num">Time</th></tr></thead><tbody>${S.runs.slice().reverse().map(r=>`<tr class="${r.total<=groups[r.scen]+1?'best':''}"><td>${r.n}</td><td>${r.method==='mip'?'MIP':'Heuristic'}</td><td>${esc(netLabel(r.names))}</td><td class="num"><b>${r.perLoad?perL(r.perLoad):'—'}</b></td><td class="num">${money(r.total)}</td><td class="num">${r.save==null?'Over capacity':r.names.length===1?'—':(r.save>=0?'−':'+')+money(Math.abs(r.save))}</td><td class="num">${r.near==null?'—':pct(r.near)}</td><td class="num">${num(r.avg)}</td><td>${r.horizon?'Year '+r.horizon:'Today'}</td><td>${esc(r.wi)}</td><td class="num">${r.k}</td><td class="num">${fmtT(r.method==='mip'?r.waitMs:r.realMs)}</td></tr>`).join('')}</tbody>`;
 }
 
 // ---------------- solving ----------------
@@ -496,7 +496,7 @@ function paintSecret(){
   $('#pool').addEventListener('change',e=>{S.pool=e.target.checked;changed()});
 }
 function sync(){
-  $('#k').value=S.k;$('#kOut').textContent=S.k;$('#rate').value=S.rate;$('#rateOut').textContent='$'+(+S.rate).toFixed(2);
+  $('#k').value=S.k;$('#kOut').textContent=S.k;
   $$('#count button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(S.count))));
   $$('#horizon button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+S.horizon)));
   ['wfRate','wfCap','wfDemand','wfSurge','wfRat'].forEach(k=>$('#'+k).checked=!!S[k]);
@@ -504,8 +504,6 @@ function sync(){
 }
 function changed(){save();sync();drawMap();results()}
 $('#k').addEventListener('input',e=>{S.k=+e.target.value;CAND=kmeans(S.k);changed()});
-$('#rate').addEventListener('input',e=>{S.rate=+e.target.value;changed()});
-$$('[data-rate]').forEach(b=>b.addEventListener('click',()=>{S.rate=+b.dataset.rate;changed()}));
 $$('#count button').forEach(b=>b.addEventListener('click',()=>{S.count=b.dataset.v==='auto'?'auto':+b.dataset.v;changed()}));
 $$('#horizon button').forEach(b=>b.addEventListener('click',()=>{S.horizon=+b.dataset.v;changed()}));
 ['wfRate','wfCap','wfDemand','wfSurge','wfRat'].forEach(k=>$('#'+k).addEventListener('change',e=>{S[k]=e.target.checked;if(S[k]&&k==='wfDemand')S.wfSurge=false;if(S[k]&&k==='wfSurge')S.wfDemand=false;$('#wfDemand').checked=S.wfDemand;$('#wfSurge').checked=S.wfSurge;changed()}));
@@ -555,7 +553,7 @@ SUPPLY REGIONS: ${sup}.
 BIGGEST SHIP-FROM POINTS: ${pts}.
 SUPPLIERS: ${pct(sum(imp,v=>v.loads)/vt)} of inbound loads are imports (via ports); origin of imports by loads: ${Object.entries(orig).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+pct(v/sum(imp,x=>x.loads))).join(', ')}. Top 50 suppliers = ${top(50)} of inbound; top 300 = ${top(300)}. Avg lead time: imports ${Math.round(sum(imp,v=>v.lead)/imp.length)} days, domestic ${Math.round(sum(VENDORS.filter(v=>v.type!=='Import'),v=>v.lead)/(VENDORS.length-imp.length))} days.
 CATEGORIES by inbound loads: ${Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+pct(v/vt)).join(', ')}.
-COSTS: a new DC costs $30M upfront (about $3.06M/yr annualized) + $2.5–4M/yr to run depending on local labor and rent, and handles 4,800 truckloads/yr. Freight: $3.05 per truckload mile today (DAT spot, Nov 2026); $2.00 is the old rule of thumb.`;
+COSTS: a new DC costs $30M upfront (about $3.06M/yr annualized) + $2.5–4M/yr to run depending on local labor and rent, and handles 4,800 truckloads/yr. Freight: $3.05 per truckload mile (DAT spot, Nov 2026), fixed in every run; the only transportation change is the 'Freight rates jump 40%' what-if.`;
 }
 
 const Q5=['Which region is growing fastest, and is it hitting its plan?','What does today’s network cost, and how much demand is within 350 miles of the DC?','Where does the money go: delivering to stores, or bringing supplier freight in?','Where are our suppliers, compared with our stores?','Before spending $30M, which number would you most want to be sure of? Why?'];
