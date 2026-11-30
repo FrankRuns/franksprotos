@@ -46,6 +46,7 @@ h1 span{color:var(--dc)}
 .kpi.hot b{color:#ff8197}
 .kpi.beat{border-color:#ff2d55;background:#ff2d5514}
 .kpi.beat span{color:#ffb3c0;font-weight:600}
+.kpi.key{border-color:#4d9bff;background:#4d9bff14}.kpi.key b{color:#8cc0ff}.kpi.key span{color:#bcd9ff;font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
 .p{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px 12px;min-width:0;position:relative}
 .p h2{margin:0;font-size:13.5px;font-weight:700;letter-spacing:-.005em}
@@ -269,9 +270,9 @@ function cost(stores,rate){
 function wkTotals(stores){return Array.from({length:104},(_,w)=>sum(stores,s=>s.wk[w]))}
 function kpis(){
   const ss=sel(),plan=sum(ss,s=>s.plan),act=sum(ss,s=>s.act),all=wkTotals(STORES),last=all.slice(52),peak=Math.max(...last),over=last.filter(v=>v>CAPW).length;
-  const c=cost(ss,RATE),imp=VEN.filter(v=>v.type==='Import'),avgMi=sum(ss,s=>s.plan*s.mi)/plan,far=Math.max(...ss.map(s=>s.mi));
-  const k=[[ss.length,'stores'+(REGION==='All'?'':' · '+REGION)],[num(plan),'planned store loads, next 12 mo'],[num(act),'actual loads, last 52 wks'],[pct(sum(STORES,s=>s.plan)/CAP),'of Chicago capacity, planned',sum(STORES,s=>s.plan)/CAP>.9],[pct(peak/CAPW),'Chicago peak week vs. capacity',1],[over,'weeks over capacity, last year',1],[num(avgMi)+' mi','avg road miles per load'],[num(far)+' mi','farthest store'],[money(c.out+c.inb),REGION==='All'?'network cost a year. The number to beat.':'a year to serve '+REGION,'beat'],[num(VEN.length),'suppliers, '+PTS.length+' ship-from points'],[pct(sum(imp,v=>v.loads)/VT),'of inbound loads are imports'],[Math.round(sum(imp,v=>v.lead)/imp.length)+' days','avg import lead time']];
-  $('#kpis').innerHTML=k.map(x=>`<div class="kpi${x[2]==='beat'?' beat':x[2]?' hot':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  const c=cost(ss,RATE),imp=VEN.filter(v=>v.type==='Import'),avgMi=sum(ss,s=>s.plan*s.mi)/plan;
+  const k=[[ss.length,'stores'+(REGION==='All'?'':' · '+REGION)],[num(plan),'planned store loads, next 12 mo'],[num(act),'actual loads, last 52 wks'],[pct(sum(STORES,s=>s.plan)/CAP),'of Chicago capacity, planned',sum(STORES,s=>s.plan)/CAP>.9],[pct(peak/CAPW),'Chicago peak week vs. capacity',1],[over,'weeks over capacity, last year',1],[num(avgMi)+' mi','avg road miles per load'],[pct(sum(ss,s=>s.mi<=350?s.plan:0)/plan),'of demand within 350 mi of a DC','key'],[money(c.out+c.inb),REGION==='All'?'network cost a year. The number to beat.':'a year to serve '+REGION,'beat'],[num(VEN.length),'suppliers, '+PTS.length+' ship-from points'],[pct(sum(imp,v=>v.loads)/VT),'of inbound loads are imports'],[Math.round(sum(imp,v=>v.lead)/imp.length)+' days','avg import lead time']];
+  $('#kpis').innerHTML=k.map(x=>`<div class="kpi${x[2]==='beat'?' beat':x[2]==='key'?' key':x[2]?' hot':''}"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
   $('#asof').textContent='Data through week of '+fmtD(wkDate(103));
 }
 

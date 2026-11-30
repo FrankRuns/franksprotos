@@ -105,6 +105,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .kv div{background:#ffffff08;border-radius:10px;padding:8px 10px}
 .kv b{display:block;font-size:19px;font-weight:800;font-variant-numeric:tabular-nums}
 .kv span{font-size:11.5px;color:var(--text-2)}
+.kv .key{grid-column:span 2;background:#4d9bff14;border:1px solid #4d9bff55}.kv .key b{font-size:26px;color:#8cc0ff}
 .util{display:grid;gap:7px;margin-top:6px}
 .util .row{grid-template-columns:110px 1fr 60px}
 .util .over i{background:var(--red)!important}
@@ -365,7 +366,7 @@ async function mip(P,count){
 }
 function summarize(P,sol){
   const used=sol.open,load=used.map(()=>0);let outb=0,inb=0,wm=0,dsum=0,mn=Infinity,mx=0,near=0;
-  STORES.forEach((t,j)=>{const i=sol.assign[j],k=used.indexOf(i);load[k]+=P.dem[j];const d=P.dist[i][j];outb+=P.dem[j]*d*P.rate*LANE[t.region];inb+=P.dem[j]*P.cin[i];wm+=P.dem[j]*d;dsum+=P.dem[j];mn=Math.min(mn,d);mx=Math.max(mx,d);if(d<=500)near+=P.dem[j]});
+  STORES.forEach((t,j)=>{const i=sol.assign[j],k=used.indexOf(i);load[k]+=P.dem[j];const d=P.dist[i][j];outb+=P.dem[j]*d*P.rate*LANE[t.region];inb+=P.dem[j]*P.cin[i];wm+=P.dem[j]*d;dsum+=P.dem[j];mn=Math.min(mn,d);mx=Math.max(mx,d);if(d<=350)near+=P.dem[j]});
   const capex=(used.length-1)*CAPEX_YR,opex=used.slice(1).reduce((a,i)=>a+opexOf(P.sites[i]),0);
   return {names:used.map(i=>P.sites[i].name),open:used,assign:sol.assign,total:outb+inb+capex+opex+P.poolFixed,outb,inb,capex,opex,pool:P.poolFixed,avg:wm/dsum,min:mn,max:mx,near:near/dsum,load,cap:used.map(i=>P.cap[i])};
 }
@@ -396,10 +397,10 @@ function drawMap(){
 }
 
 // ---------------- results ----------------
-function baselineToday(){const P=buildProblem(Object.assign({},S,{rate:3.05,horizon:0,wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,pool:false}));const b=evalOpen(P,[0]);return b?b.total:0}
+function baselineToday(){const P=buildProblem(Object.assign({},S,{rate:3.05,horizon:0,wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,pool:false}));const b=evalOpen(P,[0]);return b?summarize(P,b):{total:0,near:0}}
 function results(){
   const el=$('#results'),have=CUR&&CUR.key===curKey();
-  if(!have){el.innerHTML=`<h2>Results</h2><p class="note">Set the levers, then solve.</p><div class="empty" style="margin-bottom:8px">Today’s network (Chicago only, $3.05/mi) costs <b>${money(baselineToday())}</b> a year. That’s the number from the control tower. Beat it.</div><div class="empty">Start with the <b>$2.00 rule of thumb</b> and let the solver pick. Then try <b>$3.05</b>, today's real rate. Did the answer change?</div><div class="sect"><h3>What the solver minimizes</h3><div class="empty" style="font-size:13px">Store delivery freight + supplier freight into the DCs + each new DC's cost: <b>$30M to build</b> (about $3.06M a year over 20 years) plus <b>$2.5–4M a year to run</b>, depending on local labor and rent. Each new DC handles 4,800 loads a year. Chicago handles 18,400.</div></div>`;return}
+  if(!have){const BT=baselineToday();el.innerHTML=`<h2>Results</h2><p class="note">Set the levers, then solve.</p><div class="empty" style="margin-bottom:8px">Today’s network (Chicago only, $3.05/mi) costs <b>${money(BT.total)}</b> a year and gets <b>${pct(BT.near)}</b> of demand within 350 miles of a DC. Those are the numbers from the control tower. Beat them.</div><div class="empty">Start with the <b>$2.00 rule of thumb</b> and let the solver pick. Then try <b>$3.05</b>, today's real rate. Did the answer change?</div><div class="sect"><h3>What the solver minimizes</h3><div class="empty" style="font-size:13px">Store delivery freight + supplier freight into the DCs + each new DC's cost: <b>$30M to build</b> (about $3.06M a year over 20 years) plus <b>$2.5–4M a year to run</b>, depending on local labor and rent. Each new DC handles 4,800 loads a year. Chicago handles 18,400.</div></div>`;return}
   const s=CUR.sum,base=CUR.base,run=CUR.run;
   const d=base?base.total-s.total:null;
   const parts=[['Store deliveries',s.outb,'#4d9bff'],['Supplier freight in',s.inb,'#9887ef'],['DC build (annualized)',s.capex,'#ff2d55'],['DC operating',s.opex,'#f0b632']];if(s.pool)parts.push(['Pool points',s.pool,'#b18cff']);
@@ -409,7 +410,7 @@ function results(){
     ${base?`<div class="meta" style="margin-top:6px">Chicago only, same levers: ${money(base.total)}</div><div class="delta ${d>1?'good':d<-1?'bad':''}">${s.open.length===1?'Same as Chicago only':(d>=0?'Saves ':'Costs ')+money(Math.abs(d))+' a year vs. Chicago only'}</div>`:`<div class="delta bad">Chicago alone can’t handle this demand.</div>`}
     <div class="net">${s.names.map((n,k)=>`<span><i style="background:${DC_COLORS[k%5]}"></i>${esc(n)}</span>`).join('')}</div>
     <div class="rows">${parts.map(p=>`<div class="row"><span>${p[0]}</span><div class="b"><i style="width:${(p[1]/mx*100).toFixed(1)}%;background:${p[2]}"></i></div><span class="v">${money(p[1])}</span></div>`).join('')}</div>
-    <div class="kv"><div><b>${num(s.avg)} mi</b><span>avg miles per load</span></div><div><b>${pct(s.near)}</b><span>of loads within 500 mi (next-day)</span></div><div><b>${num(s.min)} mi</b><span>closest store</span></div><div><b>${num(s.max)} mi</b><span>farthest store</span></div></div>
+    <div class="kv"><div class="key"><b>${pct(s.near)}</b><span>of demand within 350 mi of a DC${base?` (Chicago only: ${pct(base.near)})`:''}</span></div><div><b>${num(s.avg)} mi</b><span>avg miles per load</span></div><div><b>${num(s.max)} mi</b><span>farthest store</span></div></div>
     <div class="sect"><h3>DC utilization</h3><div class="util">${s.names.map((n,k)=>{const u=s.load[k]/s.cap[k];return `<div class="row${u>0.95?' over':''}"><span>${esc(n)}</span><div class="b"><i style="width:${Math.min(100,u*100).toFixed(1)}%;background:${DC_COLORS[k%5]}"></i></div><span class="v">${pct(u)}</span></div>`}).join('')}</div></div>
     <button class="btn ask" type="button" id="askRisk">Ask the copilot: what’s the risk?</button>`;
   $('#askRisk').addEventListener('click',()=>{cpOpen(true);cpSend('What’s the biggest risk in the network I just chose, and what am I trading off?')});
@@ -418,7 +419,7 @@ function renderRuns(){
   const t=$('#runs');
   if(!S.runs.length){t.innerHTML='<tbody><tr><td class="meta" style="padding:12px">No runs yet.</td></tr></tbody>';return}
   const groups={};S.runs.forEach(r=>{const k=r.scen;if(!groups[k]||r.total<groups[k])groups[k]=r.total});
-  t.innerHTML=`<thead><tr><th>#</th><th>Solver</th><th>Network</th><th class="num">Annual cost</th><th class="num">vs. Chicago</th><th class="num">Avg mi</th><th>Rate</th><th>Demand</th><th>What-ifs</th><th class="num">Sites</th><th class="num">Time</th></tr></thead><tbody>${S.runs.slice().reverse().map(r=>`<tr class="${r.total<=groups[r.scen]+1?'best':''}"><td>${r.n}</td><td>${r.method==='mip'?'MIP':'Heuristic'}</td><td>${esc(netLabel(r.names))}</td><td class="num">${money(r.total)}</td><td class="num">${r.save==null?'Over capacity':r.names.length===1?'—':(r.save>=0?'−':'+')+money(Math.abs(r.save))}</td><td class="num">${num(r.avg)}</td><td>$${r.rate.toFixed(2)}</td><td>${r.horizon?'Year '+r.horizon:'Today'}</td><td>${esc(r.wi)}</td><td class="num">${r.k}</td><td class="num">${fmtT(r.method==='mip'?r.waitMs:r.realMs)}</td></tr>`).join('')}</tbody>`;
+  t.innerHTML=`<thead><tr><th>#</th><th>Solver</th><th>Network</th><th class="num">Annual cost</th><th class="num">vs. Chicago</th><th class="num">≤350 mi</th><th class="num">Avg mi</th><th>Rate</th><th>Demand</th><th>What-ifs</th><th class="num">Sites</th><th class="num">Time</th></tr></thead><tbody>${S.runs.slice().reverse().map(r=>`<tr class="${r.total<=groups[r.scen]+1?'best':''}"><td>${r.n}</td><td>${r.method==='mip'?'MIP':'Heuristic'}</td><td>${esc(netLabel(r.names))}</td><td class="num">${money(r.total)}</td><td class="num">${r.save==null?'Over capacity':r.names.length===1?'—':(r.save>=0?'−':'+')+money(Math.abs(r.save))}</td><td class="num">${r.near==null?'—':pct(r.near)}</td><td class="num">${num(r.avg)}</td><td>$${r.rate.toFixed(2)}</td><td>${r.horizon?'Year '+r.horizon:'Today'}</td><td>${esc(r.wi)}</td><td class="num">${r.k}</td><td class="num">${fmtT(r.method==='mip'?r.waitMs:r.realMs)}</td></tr>`).join('')}</tbody>`;
 }
 
 // ---------------- solving ----------------
@@ -446,7 +447,7 @@ async function solve(method){
   $('#solveH').disabled=$('#solveM').disabled=false;solving=false;
   if(!sol){CUR=null;$('#results').innerHTML=`<h2>No feasible network</h2><div class="empty">With these levers, the DCs can’t carry all the demand. Each new DC handles ${num(NEW_CAP*(S.wfCap?0.8:1))} loads a year. Let the solver pick the count, or allow more DCs.</div>`;drawMap();return}
   const sum=summarize(P,sol),b0=evalOpen(P,[0]),base=b0?summarize(P,b0):null;
-  const run={n:(S.runs.length?S.runs[S.runs.length-1].n:0)+1,method,optimal,realMs,waitMs,names:sum.names,total:sum.total,save:base?base.total-sum.total:null,avg:sum.avg,rate:S.rate,horizon:S.horizon,wi:whatIfText(S),k:S.k,scen:JSON.stringify([S.rate,S.horizon,S.wfRate,S.wfCap,S.wfDemand,S.wfSurge,S.pool])};
+  const run={n:(S.runs.length?S.runs[S.runs.length-1].n:0)+1,method,optimal,realMs,waitMs,names:sum.names,total:sum.total,save:base?base.total-sum.total:null,avg:sum.avg,near:sum.near,rate:S.rate,horizon:S.horizon,wi:whatIfText(S),k:S.k,scen:JSON.stringify([S.rate,S.horizon,S.wfRate,S.wfCap,S.wfDemand,S.wfSurge,S.pool])};
   S.runs.push(run);if(S.runs.length>60)S.runs=S.runs.slice(-60);save();
   CUR={key:curKey(),sum,P,base,run};
   drawMap();results();renderRuns();
@@ -548,7 +549,7 @@ WHERE THE STUDENT IS: Part 2, "Build your network", a facility location optimize
 COST MODEL: freight = road miles × rate × lane factor (Midwest 1.0, West Coast 1.10, East Coast 1.12). Supplier freight in = 0.45 inbound loads per store load, LTL premium 1.3×. New DC: $30M build (= $3.06M/yr over 20 yrs at 8%) + operating cost = $3M × local index (Ontario CA 1.35, Newark 1.35, Sacramento 1.25, Tacoma 1.2, Kansas City 0.88, Oklahoma City 0.82, Memphis 0.82, Indianapolis 0.88, Columbus 0.9, Dallas 0.9, Atlanta 0.95, Harrisburg 1.0, Allentown 1.12, Charlotte 0.92). Capacity: Chicago 18,400 loads/yr, each new DC 4,800. Store growth: Midwest ~0.5%/yr, West Coast ~5%/yr, East Coast ~25%/yr. Candidates come from weighted k-means on store locations, snapped to real cities. Heuristic = greedy add + swap. MIP = exact (GLPK).
 CURRENT LEVERS: ${S.k} candidate sites (${CAND.cands.map(c=>c.name).join(', ')}); new DCs: ${S.count==='auto'?'solver picks':S.count}; freight $${(+S.rate).toFixed(2)}/mi; demand: ${S.horizon?'year '+S.horizon:'today'}; what-ifs: ${whatIfText(S)}.`;
   if(s){t+=`
-THEIR CURRENT NETWORK: ${netLabel(s.names)} (${CUR.run.method==='mip'?'MIP':'heuristic'}). Annual cost ${money(s.total)}${CUR.base?`, ${CUR.base.total>=s.total?'saves':'costs'} ${money(Math.abs(CUR.base.total-s.total))}/yr vs Chicago only`:''}. Breakdown: store deliveries ${money(s.outb)}, supplier freight ${money(s.inb)}, DC build ${money(s.capex)}, DC operating ${money(s.opex)}${s.pool?`, pool points ${money(s.pool)}`:''}. Avg ${num(s.avg)} mi per load; ${pct(s.near)} of loads within 500 mi; farthest store ${num(s.max)} mi. Utilization: ${s.names.map((n,k)=>`${n} ${pct(s.load[k]/s.cap[k])}`).join(', ')}.
+THEIR CURRENT NETWORK: ${netLabel(s.names)} (${CUR.run.method==='mip'?'MIP':'heuristic'}). Annual cost ${money(s.total)}${CUR.base?`, ${CUR.base.total>=s.total?'saves':'costs'} ${money(Math.abs(CUR.base.total-s.total))}/yr vs Chicago only`:''}. Breakdown: store deliveries ${money(s.outb)}, supplier freight ${money(s.inb)}, DC build ${money(s.capex)}, DC operating ${money(s.opex)}${s.pool?`, pool points ${money(s.pool)}`:''}. Avg ${num(s.avg)} mi per load; ${pct(s.near)} of demand within 350 mi of a DC (the key service KPI)${CUR.base?`, vs ${pct(CUR.base.near)} with Chicago only`:''}; farthest store ${num(s.max)} mi. Utilization: ${s.names.map((n,k)=>`${n} ${pct(s.load[k]/s.cap[k])}`).join(', ')}.
 STRESS TEST OF THEIR NETWORK (same candidates, same rate unless noted):
 ${stressTest()}`}else t+=`\nThey haven't solved with the current levers yet.`;
   t+=`
