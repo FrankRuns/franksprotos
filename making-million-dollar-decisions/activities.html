@@ -113,7 +113,7 @@ input[type=range]{width:100%;accent-color:var(--red)}
 .empty b{color:#fff}
 .sect{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .sect h3{margin:0 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-3)}
-.ask{margin-top:12px;width:100%;background:#8b6cff;border-color:#8b6cff}
+.ask{margin-top:12px;width:100%;background:#c2570c;border-color:#c2570c}
 /* runs */
 .runs{margin-top:12px}
 .runs .tbl{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:360px}
@@ -127,28 +127,29 @@ tr.best td{background:#4cd39414}
 @media(max-width:1280px){.app{grid-template-columns:300px minmax(0,1fr)}.results{grid-column:1/-1}}
 @media(max-width:820px){.app{grid-template-columns:1fr}.wrap{padding:14px 16px 90px}.solve{bottom:8px}}
 /* copilot */
-.cp-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;border:0;border-radius:40px;padding:14px 20px 14px 16px;background:#8b6cff;color:#fff;font-weight:900;font-size:16px;box-shadow:0 14px 40px #8b6cff66}
+.cp-fab{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;border:0;border-radius:40px;padding:14px 20px 14px 16px;background:var(--cp,#8b6cff);color:#fff;font-weight:900;font-size:16px;box-shadow:0 14px 40px #0008}
 .cp-fab svg{width:22px;height:22px;fill:#fff}
-.cp-fab:hover{background:#9d82ff}
-.cp{position:fixed;right:20px;bottom:20px;z-index:61;width:min(420px,calc(100vw - 32px));height:min(620px,calc(100dvh - 90px));background:#12131a;border:1px solid #8b6cff66;border-radius:22px;box-shadow:0 30px 80px #000b;display:flex;flex-direction:column;overflow:hidden;color:#f0f0f4}
+.cp-fab:hover{filter:brightness(1.12)}
+.cp-av{width:34px;height:34px;border-radius:50%;background:var(--cp,#8b6cff);display:grid;place-items:center;font-weight:900;font-size:16px;color:#fff;flex:none}
+.cp{position:fixed;right:20px;bottom:20px;z-index:61;width:min(420px,calc(100vw - 32px));height:min(620px,calc(100dvh - 90px));background:#12131a;border:1px solid var(--cp,#8b6cff);border-radius:22px;box-shadow:0 30px 80px #000b;display:flex;flex-direction:column;overflow:hidden;color:#f0f0f4}
 .cp[hidden]{display:none}
-.cp-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #ffffff14;background:linear-gradient(135deg,#231d3d,#16141f)}
-.cp-head b{font-size:15px}.cp-head small{display:block;color:#b6a8ec;font-size:12px}
+.cp-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #ffffff14;background:#1a1b24}
+.cp-head b{font-size:15px}.cp-head small{display:block;color:#ffffffa0;font-size:12px}
 .cp-head button{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;width:40px;height:40px;border-radius:50%}
 .cp-head button:hover{background:#ffffff14}
 .cp-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.u{align-self:flex-end;background:#8b6cff;color:#fff;border-bottom-right-radius:4px}
+.msg.u{align-self:flex-end;background:var(--cp,#8b6cff);color:#fff;border-bottom-right-radius:4px}
 .msg.a{white-space:normal}.msg.a p{margin:0 0 .6em}.msg.a p:last-child{margin:0}.msg.a ul{margin:0 0 .6em;padding-left:1.2em}.msg.a li{margin:.2em 0}
 .msg.a{align-self:flex-start;background:#1f2130;border:1px solid #ffffff12;border-bottom-left-radius:4px}
 .msg.sys{align-self:center;background:none;color:#9a9da8;font-size:13px;text-align:center}
 .msg.typing{color:#b6a8ec}
 .cp-sugg{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
-.cp-sugg button{border:1px solid #8b6cff66;background:#8b6cff14;color:#e3dcff;border-radius:20px;padding:7px 11px;font-size:13px;font-weight:650;text-align:left}
+.cp-sugg button{border:1px solid var(--cp,#8b6cff);background:#ffffff08;color:#f0f0f4;border-radius:20px;padding:7px 11px;font-size:13px;font-weight:650;text-align:left}
 .cp-form{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff14}
 .cp-form input{flex:1;min-width:0;background:#0b0c10;border:1px solid #ffffff26;border-radius:12px;padding:12px;color:#fff;font:inherit;font-size:15px}
-.cp-form input:focus{outline:none;border-color:#8b6cff}
-.cp-form button{border:0;border-radius:12px;background:#8b6cff;color:#fff;font-weight:900;padding:0 16px;min-height:46px}
+.cp-form input:focus{outline:none;border-color:var(--cp,#8b6cff)}
+.cp-form button{border:0;border-radius:12px;background:var(--cp,#8b6cff);color:#fff;font-weight:900;padding:0 16px;min-height:46px}
 .cp-form button:disabled{opacity:.5}
 
 .cp-unlock{align-self:center;background:#8b6cff22;border:1px solid #8b6cff;color:#e3dcff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700}
@@ -412,7 +413,7 @@ function results(){
     <div class="rows">${parts.map(p=>`<div class="row"><span>${p[0]}</span><div class="b"><i style="width:${(p[1]/mx*100).toFixed(1)}%;background:${p[2]}"></i></div><span class="v">${money(p[1])}</span></div>`).join('')}</div>
     <div class="kv"><div class="key"><b>${pct(s.near)}</b><span>of demand within 350 mi of a DC${base?` (Chicago only: ${pct(base.near)})`:''}</span></div><div><b>${num(s.avg)} mi</b><span>avg miles per load</span></div><div><b>${num(s.max)} mi</b><span>farthest store</span></div></div>
     <div class="sect"><h3>DC utilization</h3><div class="util">${s.names.map((n,k)=>{const u=s.load[k]/s.cap[k];return `<div class="row${u>0.95?' over':''}"><span>${esc(n)}</span><div class="b"><i style="width:${Math.min(100,u*100).toFixed(1)}%;background:${DC_COLORS[k%5]}"></i></div><span class="v">${pct(u)}</span></div>`}).join('')}</div></div>
-    <button class="btn ask" type="button" id="askRisk">Ask the copilot: what’s the risk?</button>`;
+    <button class="btn ask" type="button" id="askRisk">Ask the Strategist: what’s the risk?</button>`;
   $('#askRisk').addEventListener('click',()=>{cpOpen(true);cpSend('What’s the biggest risk in the network I just chose, and what am I trading off?')});
 }
 function renderRuns(){
@@ -461,7 +462,7 @@ $('#clearRuns').addEventListener('click',()=>{S.runs=[];save();renderRuns();draw
 function paintCands(){$('#cands').innerHTML=CAND.cands.map((c,i)=>`<span style="box-shadow:inset 3px 0 0 ${CL_COLORS[i%CL_COLORS.length]}">${esc(c.name)}</span>`).join('')}
 function paintSecret(){
   const b=$('#secretBox');
-  if(!S.poolUnlocked){b.innerHTML='<div class="secret locked"><b>🔒 There’s one more lever.</b>Ask the copilot what you’re missing.</div>';return}
+  if(!S.poolUnlocked){b.innerHTML='<div class="secret locked"><b>🔒 There’s one more lever.</b>Ask the Strategist what you’re missing.</div>';return}
   b.innerHTML=`<div class="secret unlocked"><label class="check" style="padding:0"><input type="checkbox" id="pool" ${S.pool?'checked':''}><span><b style="color:#fff">Vendor pool points</b><small>Suppliers ship short LTL hops to 5 regional pool points (${Object.values(POOLS).map(p=>p.name).join(', ')}), then full truckloads go to your DCs. $150K a year per pool, $75 a load to handle.</small></span></label></div>`;
   $('#pool').addEventListener('change',e=>{S.pool=e.target.checked;changed()});
 }
@@ -486,7 +487,7 @@ function show(tab){
   $$('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.tab===tab)));
   $('#know').hidden=tab!=='know';$('#build').hidden=tab!=='build';
   if(location.hash.slice(1)!==tab)history.replaceState(null,'','#'+tab);
-  window.scrollTo(0,0);if(!$('#cp').hidden)cpPaint();
+  window.scrollTo(0,0);if($('#cp')){cpPersona();if(!$('#cp').hidden)cpPaint()}
 }
 $$('.tab').forEach(t=>t.addEventListener('click',()=>show(t.dataset.tab)));
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
@@ -516,6 +517,7 @@ ${reg}
 ${newS} stores opened since Jan 2025 (all coastal). Coastal plan assumes ${num(sum(STORES.filter(s=>s.coast),s=>s.tl))} loads; coastal actuals over the last 52 weeks were ${num(sum(STORES.filter(s=>s.coast),s=>s.act))}.
 CHICAGO WEEKLY: last 52 weeks peak ${num(Math.max(...wk.slice(52)))} loads in a week = ${pct(Math.max(...wk.slice(52))/cap)} of weekly capacity; ${over.length} weeks over capacity (Nov-Dec peak). Average week ${num(sum(wk.slice(52),v=>v)/52)}.
 TODAY'S NETWORK COST = the Part 2 Chicago-only baseline (all from Chicago, $3.05/mi with lane factors, store delivery + supplier freight): ${(()=>{const inb=sum(SUPPLIERS,p=>p.share/SHARE_TOTAL*miles(p,CHICAGO))*3.05*LTL*INB;const c=r=>sum(STORES.filter(s=>s.region===r),s=>s.tl*(miles(CHICAGO,s)*3.05*LANE[s.region]+inb));const tot=c('Midwest')+c('West Coast')+c('East Coast');return ['Midwest','West Coast','East Coast'].map(r=>{const l=sum(STORES.filter(s=>s.region===r),s=>s.tl);return `${r} ${money(c(r))}/yr = ${pct(c(r)/tot)} of freight for ${pct(l/T)} of loads, about $${num(c(r)/l)} per load`}).join('; ')+`. Total ${money(tot)}/yr.`})()}
+SERVICE TODAY: ${pct(sum(STORES.filter(s=>miles(CHICAGO,s)<=350),s=>s.tl)/T)} of planned demand is within 350 road miles of a DC (roughly a one-day truck run, next-day delivery). By region: ${['Midwest','West Coast','East Coast'].map(r=>{const ss=STORES.filter(s=>s.region===r);return r+' '+pct(sum(ss.filter(s=>miles(CHICAGO,s)<=350),s=>s.tl)/sum(ss,s=>s.tl))}).join(', ')}. It's a blue KPI tile next to the red cost tile, and a blue ring on the map.
 FARTHEST STORES FROM CHICAGO: ${far}.
 BY STATE (state,stores,plan_loads,actual_loads_52wk,suppliers,share_of_inbound):
 ${stRows}
@@ -557,19 +559,41 @@ YOUR JOB HERE: tell them the risk and the trade-off of the network they chose, w
 SECRET LEVER (vendor pool points): ${S.poolUnlocked?'Already unlocked. They can toggle "Vendor pool points" under the levers.':`Suppliers can ship short LTL hops to 5 regional pool points (Ontario CA, Atlanta, Houston, Newark, Toledo); the pool consolidates into full truckloads to the DCs ($150K/yr per pool, $75/load handling). It cuts the LTL premium on supplier freight. Do NOT mention it unless the student asks about supplier/vendor/inbound freight, how to cut cost further, hidden levers, or what they're missing. When you do reveal it, explain it in two sentences and end your message with the exact text [[unlock:pool]] so the lever appears in their app.`}`;
   return t;
 }
-function copilotContext(){return datasetText()+(S.tab==='build'?part2Rules():part1Rules())}
+const PERSONA={
+  know:{name:'The Analyst',sub:'Part 1 copilot · reads the dashboard with you',color:'#8b6cff',fab:'Ask the Analyst',hello:'I’m the Analyst. I know the data behind every chart, and I’ll explain any term you haven’t seen before. What are you looking at?',
+    rules:`
+WHO YOU ARE: "The Analyst", the Part 1 copilot. A patient data coach. Your lane is descriptive: what is true about the network today and why it matters. You do NOT design networks; if asked where to build, say that's Part 2 (the Strategist's job) and ask what the data says first.
+AUDIENCE: students who are beginners in supply chain network design. Many have never seen a distribution network. Teach as you answer:
+- The first time a concept comes up, define it in one plain sentence before using it (use the glossary). Don't re-define terms you've already explained in this chat.
+- Show how to read the chart, not just the number: "the red line is capacity; every bar above it is a week Chicago couldn't keep up."
+- At most one everyday analogy per reply.
+- Under 120 words. Short paragraphs or up to 3 bullets. Bold the one number that matters.
+- End with one short question that sends them back to the dashboard.
+GLOSSARY: Distribution center (DC) = a warehouse that receives goods from suppliers and ships them to stores. Truckload (load) = one full truck; our unit of volume. Capacity / utilization = how many loads a DC can ship a year / how much of that it's using. Plan vs. actual = what we forecast vs. what really shipped. Outbound = DC to stores; inbound = suppliers to DC. LTL (less-than-truckload) = a partial load sharing a truck, costs more per unit. Cost-to-serve = what it costs to deliver to a store or region. Service radius = share of demand within 350 road miles of a DC, about a one-day truck run. Lead time = days from order to arrival. Pareto = a few suppliers make up most of the volume.`},
+  build:{name:'The Strategist',sub:'Part 2 copilot · stress-tests your network',color:'#c2570c',fab:'Ask the Strategist',hello:'I’m the Strategist. I can see your levers and your latest network. Solve once, then ask me what could go wrong.',
+    rules:`
+WHO YOU ARE: "The Strategist", the Part 2 copilot. A blunt, kind network-design mentor. Your lane: the risk and trade-offs of the network the student chose, and how the optimizer works. You never pick the network for them.
+AUDIENCE: students who are beginners in network design and optimization. Teach as you answer:
+- The first time a concept comes up, define it in one plain sentence before using it (use the glossary). Don't re-define terms you've already explained in this chat.
+- Tie every concept to their numbers ("your Ontario DC costs $7.1M a year to own and run, and saves $8.4M in freight").
+- At most one everyday analogy per reply.
+- Under 130 words. Short paragraphs or up to 3 bullets. Bold the one number that matters.
+- End with one short question that makes them run another scenario or say WHY.
+GLOSSARY: Candidate sites = the shortlist of cities the solver may choose from; we make it with k-means clustering (group stores into k clusters by location and volume, then snap each cluster center to a real city). Objective = the one number the solver minimizes: total annual cost. Fixed vs. variable cost = paid just for having a DC (build + operating) vs. grows with every mile shipped. Annualized build cost = the $30M spread over 20 years at 8% = $3.06M a year. Capacity constraint = no DC can ship more than its limit. Heuristic = a fast rule of thumb (add the best DC, try swaps); usually close, no guarantee. MIP (mixed-integer program) = checks every combination smartly and proves the best answer; slow because options explode (8 sites = 256 open/closed combinations, 40 sites = over a trillion). What-if / scenario = rerun the model with one assumption changed. Stress test = run your network through several what-ifs. One-way door = a decision that's expensive to undo, like a $30M building. Service radius = share of demand within 350 road miles of a DC, about a one-day truck run; cost and service often pull in opposite directions. Pool point = a consolidation hub where small supplier shipments combine into full trucks.`}};
+function copilotContext(){const t=S.tab==='build'?'build':'know';return PERSONA[t].rules+(t==='build'?part2Rules():part1Rules())+'\n\nTHE DATA:\n'+datasetText()}
 
 // ---------------- live AI copilot ----------------
 // The browser never sees the API key. It talks to a small proxy (copilot-worker/) that holds the key.
 const COPILOT_URL='https://mmd-copilot.ticketwitness.workers.dev';
-const cp={log:[],busy:false};
-try{cp.log=JSON.parse(sessionStorage.getItem('mmd-copilot-v4')||'[]')}catch(e){}
+const cp={logs:{know:[],build:[]},busy:false,get log(){return this.logs[S.tab==='build'?'build':'know']}};
+try{const L=JSON.parse(sessionStorage.getItem('mmd-copilot-v5')||'{}');if(L.know)cp.logs.know=L.know;if(L.build)cp.logs.build=L.build}catch(e){}
 const CP_SUGG={know:['Summarize the problem we’re looking at','What are the real trade-offs here?','Invert it: where do we have no stores, or no suppliers? Why?','What’s hiding in this data that most people would miss?'],
   build:['What’s the biggest risk in my network?','What am I trading off with this choice?','Which what-if breaks my network?','What am I missing?']};
 function cpMd(t){return esc(t).split(/\n{2,}/).map(b=>{const L=b.split('\n');if(L.every(l=>/^\s*([-*•]|\d+\.)\s+/.test(l)))return '<ul>'+L.map(l=>'<li>'+l.replace(/^\s*([-*•]|\d+\.)\s+/,'')+'</li>').join('')+'</ul>';return '<p>'+b.replace(/^#{1,6}\s*/gm,'').replace(/\n/g,'<br>')+'</p>'}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>')}
+function cpPersona(){const P=PERSONA[S.tab==='build'?'build':'know'];document.documentElement.style.setProperty('--cp',P.color);const f=$('#cpFabT');if(!f)return;f.textContent=P.fab;$('#cpName').textContent=P.name;$('#cpSub').textContent=P.sub+' · can be wrong, check it';$('#cpAv').textContent=P.name.split(' ')[1][0];$('#cpIn').placeholder=P.fab+'…'}
 function cpPaint(){
-  const log=$('#cpLog');
-  log.innerHTML=(cp.log.length?'':`<div class="msg sys">${S.tab==='build'?'I can see your levers and your latest network. Ask me about risk and trade-offs.':'Ask anything about the network. I know the data behind every chart.'}</div>`)+cp.log.map(m=>m.role==='unlock'?`<div class="cp-unlock">🔓 New lever unlocked: Vendor pool points</div>`:`<div class="msg ${m.role==='user'?'u':'a'}">${m.role==='user'?esc(m.show||m.content):cpMd(m.content)}</div>`).join('')+(cp.busy?'<div class="msg a typing">Thinking…</div>':'');
+  cpPersona();const log=$('#cpLog');
+  log.innerHTML=(cp.log.length?'':`<div class="msg sys">${esc(PERSONA[S.tab==='build'?'build':'know'].hello)}</div>`)+cp.log.map(m=>m.role==='unlock'?`<div class="cp-unlock">🔓 New lever unlocked: Vendor pool points</div>`:`<div class="msg ${m.role==='user'?'u':'a'}">${m.role==='user'?esc(m.show||m.content):cpMd(m.content)}</div>`).join('')+(cp.busy?'<div class="msg a typing">Thinking…</div>':'');
   log.scrollTop=log.scrollHeight;
   $('#cpSugg').innerHTML=(CP_SUGG[S.tab]||CP_SUGG.know).map(q=>`<button type="button">${esc(q)}</button>`).join('');
   $$('#cpSugg button').forEach(b=>b.addEventListener('click',()=>cpSend(b.textContent)));
@@ -590,19 +614,19 @@ async function cpSend(text,shown){
   cp.log.push({role:'assistant',content:reply});
   if(unlock){S.poolUnlocked=true;save();cp.log.push({role:'unlock',content:''});sync();}
   cp.busy=false;
-  try{sessionStorage.setItem('mmd-copilot-v4',JSON.stringify(cp.log.slice(-30)))}catch(e){}
+  try{sessionStorage.setItem('mmd-copilot-v5',JSON.stringify({know:cp.logs.know.slice(-30),build:cp.logs.build.slice(-30)}))}catch(e){}
   cpPaint();$('#cpIn').focus();
 }
 function initCopilot(){
-  document.body.insertAdjacentHTML('beforeend',`<button class="cp-fab" id="cpFab" type="button" aria-controls="cp" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span>Ask the copilot</span></button>
-  <section class="cp" id="cp" role="dialog" aria-label="AI copilot" hidden><div class="cp-head"><div><b>AI copilot</b><small>Knows the data. Can be wrong. Check it.</small></div><button type="button" id="cpClose" aria-label="Close copilot">×</button></div><div class="cp-log" id="cpLog" aria-live="polite"></div><div class="cp-sugg" id="cpSugg"></div><form class="cp-form" id="cpForm"><label class="sr" for="cpIn">Message the copilot</label><input id="cpIn" type="text" autocomplete="off" placeholder="Ask the copilot…" maxlength="600"><button id="cpSend" type="submit">Send</button></form></section>`);
+  document.body.insertAdjacentHTML('beforeend',`<button class="cp-fab" id="cpFab" type="button" aria-controls="cp" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span id="cpFabT">Ask the copilot</span></button>
+  <section class="cp" id="cp" role="dialog" aria-label="AI copilot" hidden><div class="cp-head"><span class="cp-av" id="cpAv"></span><div><b id="cpName">AI copilot</b><small id="cpSub">Knows the data. Can be wrong. Check it.</small></div><button type="button" id="cpClose" aria-label="Close copilot">×</button></div><div class="cp-log" id="cpLog" aria-live="polite"></div><div class="cp-sugg" id="cpSugg"></div><form class="cp-form" id="cpForm"><label class="sr" for="cpIn">Message the copilot</label><input id="cpIn" type="text" autocomplete="off" placeholder="Ask the copilot…" maxlength="600"><button id="cpSend" type="submit">Send</button></form></section>`);
   $('#cpFab').addEventListener('click',()=>cpOpen(true));$('#cpClose').addEventListener('click',()=>cpOpen(false));
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cp').hidden)cpOpen(false)});
   $('#cpForm').addEventListener('submit',e=>{e.preventDefault();cpSend($('#cpIn').value)});
 }
 
 
-sync();drawMap();results();renderRuns();initCopilot();
+sync();drawMap();results();renderRuns();initCopilot();cpPersona();
 show(location.hash?location.hash.slice(1):S.tab);
 })();
 </script>
