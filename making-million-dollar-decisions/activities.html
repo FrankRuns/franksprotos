@@ -206,6 +206,7 @@ tr.best td{background:#4cd39414}
         <label class="check"><input type="checkbox" id="wfRate"><span>Freight rates jump 40%<small>Fuel spike, tight truck market</small></span></label>
         <label class="check"><input type="checkbox" id="wfCap"><span>Throughput drops 20%<small>Labor shortage at every DC</small></span></label>
         <label class="check"><input type="checkbox" id="wfDemand"><span>Coastal demand doesn’t show up<small>Coastal stores at 60% of plan</small></span></label>
+        <label class="check"><input type="checkbox" id="wfRat"><span>Supplier rationalization<small>Cut 75% of southern supplier volume (TX, GA, NC…); consolidate it onto Great Lakes suppliers</small></span></label>
         <label class="check"><input type="checkbox" id="wfSurge"><span>East Coast demand doubles<small>The 25%/yr growth comes in hot</small></span></label>
       </div>
       <div class="lever" id="secretBox"></div>
@@ -273,7 +274,7 @@ const CL_COLORS=['#4d9bff','#f0b632','#21c7a1','#b18cff','#ff8a4c','#5fd0e6','#c
 
 // ---------------- state ----------------
 const KEY='mmd-lab-v4';
-const DEF={tab:'know',k:8,count:'auto',rate:2,horizon:0,wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,pool:false,poolUnlocked:false,runs:[]};
+const DEF={tab:'know',k:8,count:'auto',rate:2,horizon:0,wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,wfRat:false,pool:false,poolUnlocked:false,runs:[]};
 let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=Object.assign({},DEF)}
 if(!Array.isArray(S.runs))S.runs=[];
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -301,16 +302,19 @@ function scenario(st){
   return {rate:st.rate*(st.wfRate?1.4:1),capF:st.wfCap?0.8:1,
     dem:STORES.map(s=>s.tl*Math.pow(1+s.growth/100,st.horizon||0)*(s.coast&&st.wfDemand?0.6:1)*(s.region==='East Coast'&&st.wfSurge?2:1))};
 }
-function inboundPerTL(site,rate,pool){
+// Supplier rationalization: cut 75% of southern (Southeast + Gulf) supplier volume, consolidate it onto Great Lakes suppliers near Chicago
+const SOUTH=new Set(['Southeast','Gulf']),RAT_CUT=0.75;
+const RAT_MULT=(()=>{const sh=r=>SUPPLIERS.filter(s=>r(s.region)).reduce((a,s)=>a+s.share,0);const south=sh(r=>SOUTH.has(r)),gl=sh(r=>r==='Great Lakes');return {south:1-RAT_CUT,gl:1+south*RAT_CUT/gl}})();
+function inboundPerTL(site,rate,pool,rat){
   let c=0;
-  SUPPLIERS.forEach(s=>{const sh=s.share/SHARE_TOTAL;
+  SUPPLIERS.forEach(s=>{const sh=s.share/SHARE_TOTAL*(rat?(SOUTH.has(s.region)?RAT_MULT.south:s.region==='Great Lakes'?RAT_MULT.gl:1):1);
     if(pool){const p=POOLS[s.region];c+=sh*(miles(s,p)*rate*LTL+miles(p,site)*rate+POOL_HANDLING)}
     else c+=sh*miles(s,site)*rate*LTL});
   return c*INB;
 }
 function buildProblem(st){
   st=st||S;const sc=scenario(st),sites=[CHICAGO,...CAND.cands];
-  const cin=sites.map(s=>inboundPerTL(s,sc.rate,st.pool));
+  const cin=sites.map(s=>inboundPerTL(s,sc.rate,st.pool,st.wfRat));
   const dist=sites.map(s=>STORES.map(t=>miles(s,t)));
   const cost=sites.map((s,i)=>STORES.map((t,j)=>sc.dem[j]*(dist[i][j]*sc.rate*LANE[t.region]+cin[i])));
   const cap=sites.map((s,i)=>(i===0?CHI_CAP:NEW_CAP)*sc.capF);
@@ -372,14 +376,14 @@ function summarize(P,sol){
   return {names:used.map(i=>P.sites[i].name),open:used,assign:sol.assign,total:outb+inb+capex+opex+P.poolFixed,outb,inb,capex,opex,pool:P.poolFixed,avg:wm/dsum,min:mn,max:mx,near:near/dsum,load,cap:used.map(i=>P.cap[i])};
 }
 const netLabel=names=>names.length===1?'Chicago only':names.join(' + ');
-function whatIfText(st){const w=[st.wfRate&&'rates +40%',st.wfCap&&'throughput −20%',st.wfDemand&&'coasts at 60%',st.wfSurge&&'East Coast demand doubles',st.horizon&&('year '+st.horizon+' demand'),st.pool&&'pool points'].filter(Boolean);return w.length?w.join(', '):'none'}
+function whatIfText(st){const w=[st.wfRate&&'rates +40%',st.wfCap&&'throughput −20%',st.wfDemand&&'coasts at 60%',st.wfSurge&&'East Coast demand doubles',st.wfRat&&'supplier rationalization',st.horizon&&('year '+st.horizon+' demand'),st.pool&&'pool points'].filter(Boolean);return w.length?w.join(', '):'none'}
 
 // ---------------- map ----------------
 const BASE='<image class="land" href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>';
 function arcPath(a,b,bend){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];return `M${a[0]} ${a[1]}Q${(mx-dy*bend).toFixed(1)} ${(my+dx*bend).toFixed(1)} ${b[0]} ${b[1]}`}
 const storeR=t=>(2.2+Math.sqrt(t)*0.34).toFixed(1);
 let CUR=null; // {key, sum, P}
-const curKey=()=>JSON.stringify([S.k,S.count,S.rate,S.horizon,S.wfRate,S.wfCap,S.wfDemand,S.wfSurge,S.pool]);
+const curKey=()=>JSON.stringify([S.k,S.count,S.rate,S.horizon,S.wfRate,S.wfCap,S.wfDemand,S.wfSurge,S.wfRat,S.pool]);
 function drawMap(){
   const have=CUR&&CUR.key===curKey(),sol=have?CUR.sum:null,P=have?CUR.P:null;let g=BASE;
   const sup=SUPPLIERS.map(s=>{const z=2+Math.sqrt(s.share)*3.2;return `<rect x="${(s.xy[0]-z/2).toFixed(1)}" y="${(s.xy[1]-z/2).toFixed(1)}" width="${z.toFixed(1)}" height="${z.toFixed(1)}" fill="#9887ef" fill-opacity="${S.pool?'.85':'.45'}"><title>${esc(s.name)}: ${s.share.toFixed(1)}% of inbound</title></rect>`}).join('');
@@ -398,7 +402,7 @@ function drawMap(){
 }
 
 // ---------------- results ----------------
-function baselineToday(){const P=buildProblem(Object.assign({},S,{rate:3.05,horizon:0,wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,pool:false}));const b=evalOpen(P,[0]);return b?summarize(P,b):{total:0,near:0}}
+function baselineToday(){const P=buildProblem(Object.assign({},S,{rate:3.05,horizon:0,wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,wfRat:false,pool:false}));const b=evalOpen(P,[0]);return b?summarize(P,b):{total:0,near:0}}
 function results(){
   const el=$('#results'),have=CUR&&CUR.key===curKey();
   if(!have){const BT=baselineToday();el.innerHTML=`<h2>Results</h2><p class="note">Set the levers, then solve.</p><div class="empty" style="margin-bottom:8px">Today’s network (Chicago only, $3.05/mi) costs <b>${money(BT.total)}</b> a year and gets <b>${pct(BT.near)}</b> of demand within 350 miles of a DC. Those are the numbers from the control tower. Beat them.</div><div class="empty">Start with the <b>$2.00 rule of thumb</b> and let the solver pick. Then try <b>$3.05</b>, today's real rate. Did the answer change?</div><div class="sect"><h3>What the solver minimizes</h3><div class="empty" style="font-size:13px">Store delivery freight + supplier freight into the DCs + each new DC's cost: <b>$30M to build</b> (about $3.06M a year over 20 years) plus <b>$2.5–4M a year to run</b>, depending on local labor and rent. Each new DC handles 4,800 loads a year. Chicago handles 18,400.</div></div>`;return}
@@ -446,7 +450,7 @@ async function solve(method){
   $('#solveH').disabled=$('#solveM').disabled=false;solving=false;
   if(!sol){CUR=null;$('#results').innerHTML=`<h2>No feasible network</h2><div class="empty">With these levers, the DCs can’t carry all the demand. Each new DC handles ${num(NEW_CAP*(S.wfCap?0.8:1))} loads a year. Let the solver pick the count, or allow more DCs.</div>`;drawMap();return}
   const sum=summarize(P,sol),b0=evalOpen(P,[0]),base=b0?summarize(P,b0):null;
-  const run={n:(S.runs.length?S.runs[S.runs.length-1].n:0)+1,method,optimal,realMs,waitMs,names:sum.names,total:sum.total,save:base?base.total-sum.total:null,avg:sum.avg,near:sum.near,rate:S.rate,horizon:S.horizon,wi:whatIfText(S),k:S.k,scen:JSON.stringify([S.rate,S.horizon,S.wfRate,S.wfCap,S.wfDemand,S.wfSurge,S.pool])};
+  const run={n:(S.runs.length?S.runs[S.runs.length-1].n:0)+1,method,optimal,realMs,waitMs,names:sum.names,total:sum.total,save:base?base.total-sum.total:null,avg:sum.avg,near:sum.near,rate:S.rate,horizon:S.horizon,wi:whatIfText(S),k:S.k,scen:JSON.stringify([S.rate,S.horizon,S.wfRate,S.wfCap,S.wfDemand,S.wfSurge,S.wfRat,S.pool])};
   S.runs.push(run);if(S.runs.length>60)S.runs=S.runs.slice(-60);save();
   CUR={key:curKey(),sum,P,base,run};
   drawMap();results();renderRuns();
@@ -468,7 +472,7 @@ function sync(){
   $('#k').value=S.k;$('#kOut').textContent=S.k;$('#rate').value=S.rate;$('#rateOut').textContent='$'+(+S.rate).toFixed(2);
   $$('#count button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(S.count))));
   $$('#horizon button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===+S.horizon)));
-  ['wfRate','wfCap','wfDemand','wfSurge'].forEach(k=>$('#'+k).checked=!!S[k]);
+  ['wfRate','wfCap','wfDemand','wfSurge','wfRat'].forEach(k=>$('#'+k).checked=!!S[k]);
   paintCands();paintSecret();
 }
 function changed(){save();sync();drawMap();results()}
@@ -477,7 +481,7 @@ $('#rate').addEventListener('input',e=>{S.rate=+e.target.value;changed()});
 $$('[data-rate]').forEach(b=>b.addEventListener('click',()=>{S.rate=+b.dataset.rate;changed()}));
 $$('#count button').forEach(b=>b.addEventListener('click',()=>{S.count=b.dataset.v==='auto'?'auto':+b.dataset.v;changed()}));
 $$('#horizon button').forEach(b=>b.addEventListener('click',()=>{S.horizon=+b.dataset.v;changed()}));
-['wfRate','wfCap','wfDemand','wfSurge'].forEach(k=>$('#'+k).addEventListener('change',e=>{S[k]=e.target.checked;if(S[k]&&k==='wfDemand')S.wfSurge=false;if(S[k]&&k==='wfSurge')S.wfDemand=false;$('#wfDemand').checked=S.wfDemand;$('#wfSurge').checked=S.wfSurge;changed()}));
+['wfRate','wfCap','wfDemand','wfSurge','wfRat'].forEach(k=>$('#'+k).addEventListener('change',e=>{S[k]=e.target.checked;if(S[k]&&k==='wfDemand')S.wfSurge=false;if(S[k]&&k==='wfSurge')S.wfDemand=false;$('#wfDemand').checked=S.wfDemand;$('#wfSurge').checked=S.wfSurge;changed()}));
 
 // ---------------- tabs ----------------
 function show(tab){
@@ -533,11 +537,11 @@ WHERE THE STUDENT IS: Part 1, exploring the "Network control tower" dashboard. T
 THE CLASS IS ANSWERING FIVE QUESTIONS:
 ${Q5.map((q,i)=>`${i+1}. ${q}`).join('\n')}
 Where the answers live on the dashboard: Q1 = KPI tiles + "Chicago DC: weekly outbound vs. capacity". Q2 = "Weekly loads by region" + "Plan vs. actual, by region". Q3 = "Stores by state" next to "Suppliers by state" (or the map). Q4 = "Network cost today" (hover the bars) + the red "number to beat" KPI tile. Q5 = judgment.
-COACHING RULE for these questions: the first time a student asks one directly, don't hand over the number. Name the exact panel where it lives and ask what they see, in two sentences max. If they reply with an attempt, ask again, or say "just tell me," give the exact answer with the number and one sentence on why it matters for a $30M decision. Never stall twice. For Q5 there's no single right answer: help them reason; the coastal plan is the shakiest number because coastal actuals run 21-30% below plan.
+COACHING RULE for these questions: the first time a student asks one directly, don't hand over the number. Name the exact panel where it lives and ask what they see, in two sentences max. If they reply with an attempt, ask again, or say "just tell me," give the exact answer with the number and one sentence on why it matters for a $30M decision. Never stall twice. For Q3 (buy but never sell): the South (GA, TX, NC, TN) holds ~35% of supplier volume and zero stores, so all that freight hauls north to Chicago. That's a lever they'll get to pull in Part 2 (supplier rationalization); hint at it, don't explain the scenario. For Q5 there's no single right answer: help them reason; the coastal plan is the shakiest number because coastal actuals run 21-30% below plan.
 For anything else (summaries, trade-offs, "what's missing", thinking in reverse), answer directly from the data.`}
 function stressTest(){
   if(!CUR||CUR.key!==curKey())return '';
-  const tests=[['Freight rates +40%',{wfRate:true}],['Throughput −20%',{wfCap:true}],['Coastal demand at 60% of plan',{wfDemand:true,wfSurge:false}],['East Coast demand doubles',{wfSurge:true,wfDemand:false}],['Year 5 demand (regional growth)',{horizon:5}],['Today, no what-ifs',{wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,horizon:0}]];
+  const tests=[['Freight rates +40%',{wfRate:true}],['Throughput −20%',{wfCap:true}],['Coastal demand at 60% of plan',{wfDemand:true,wfSurge:false}],['East Coast demand doubles',{wfSurge:true,wfDemand:false}],['Supplier rationalization (75% of southern volume moved to Great Lakes suppliers)',{wfRat:true}],['Year 5 demand (regional growth)',{horizon:5}],['Today, no what-ifs',{wfRate:false,wfCap:false,wfDemand:false,wfSurge:false,wfRat:false,horizon:0}]];
   return tests.map(([n,over])=>{const st=Object.assign({},S,over),P=buildProblem(st),mine=evalOpen(P,CUR.sum.open),best=heuristic(P,'auto');
     const bn=best?netLabel(best.open.map(i=>P.sites[i].name)):'none feasible';
     return `- ${n}: your network ${mine?money(mine.total):'CAN’T COVER DEMAND (over capacity)'}; best network here is ${bn}${best?' at '+money(best.total):''}${mine&&best?` (you'd be ${money(mine.total-best.total)} a year above the best)`:''}.`}).join('\n');
@@ -556,7 +560,7 @@ THEIR CURRENT NETWORK: ${netLabel(s.names)} (${CUR.run.method==='mip'?'MIP':'heu
 STRESS TEST OF THEIR NETWORK (same candidates, same rate unless noted):
 ${stressTest()}`}else t+=`\nThey haven't solved with the current levers yet.`;
   t+=`
-YOUR JOB HERE: tell them the risk and the trade-off of the network they chose, with numbers: which what-if hurts it most, what they give up (cost vs service vs flexibility, and that a DC is a 20-year, $30M one-way door), and when a different answer would win. Don't pick the network for them. Push them to say WHY in one sentence. Always compare the two demand tails (coastal demand at 60% vs East Coast demand doubling): they point in opposite directions. If the coasts miss, Chicago alone wins and a new DC is a $30M mistake; if the East doubles, Chicago alone can't carry the demand and the extra DC becomes mandatory, and by year 3 the best network adds Newark. Say plainly which tail breaks their network, e.g. 'your network is right in the base case, but if the East surges you built the wrong building first.' Ask which tail they'd rather be wrong about.
+YOUR JOB HERE: tell them the risk and the trade-off of the network they chose, with numbers: which what-if hurts it most, what they give up (cost vs service vs flexibility, and that a DC is a 20-year, $30M one-way door), and when a different answer would win. Don't pick the network for them. Push them to say WHY in one sentence. Always compare the two demand tails (coastal demand at 60% vs East Coast demand doubling): they point in opposite directions. If the coasts miss, Chicago alone wins and a new DC is a $30M mistake; if the East doubles, Chicago alone can't carry the demand and the extra DC becomes mandatory, and by year 3 the best network adds Newark. Say plainly which tail breaks their network, e.g. 'your network is right in the base case, but if the East surges you built the wrong building first.' Ask which tail they'd rather be wrong about. TWO LEVERS: the DC is not the only lever. The 'Supplier rationalization' what-if (cut 75% of southern supplier volume, move it to Great Lakes suppliers near Chicago) attacks supplier freight, the biggest cost bucket. At $3.05 today: Chicago only $63.07M; adding Ontario alone saves ~$1.3M; rationalization alone saves ~$5.1M; both together save ~$5.8M. Lesson: pulling two levers usually beats pulling one, and the cheapest lever may not be the $30M building. If they haven't tried it, nudge them to.
 SECRET LEVER (vendor pool points): ${S.poolUnlocked?'Already unlocked. They can toggle "Vendor pool points" under the levers.':`Suppliers can ship short LTL hops to 5 regional pool points (Ontario CA, Atlanta, Houston, Newark, Toledo); the pool consolidates into full truckloads to the DCs ($150K/yr per pool, $75/load handling). It cuts the LTL premium on supplier freight. Do NOT mention it unless the student asks about supplier/vendor/inbound freight, how to cut cost further, hidden levers, or what they're missing. When you do reveal it, explain it in two sentences and end your message with the exact text [[unlock:pool]] so the lever appears in their app.`}`;
   return t;
 }

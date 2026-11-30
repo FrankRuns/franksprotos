@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Making Million-Dollar Decisions | University of Hartford</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap">
 <style>
 :root{--red:#c8102e;--red-ink:#a30d26;--dark:#101218;--white:#f8f7f4;--muted:#aeb0ba;--ink:#17181c;--cream:#f5f3ef}
 *{box-sizing:border-box}
@@ -341,6 +341,54 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .gen-uses span:last-child{background:var(--red);border-color:var(--red);color:#fff}
 .slide p.gen-ai{margin-top:3.4vh;max-width:none;font-size:clamp(20px,1.8vw,46px);font-weight:750;color:#fff;letter-spacing:-.01em}
 @media(max-width:800px){.gen{grid-template-columns:1fr}}
+
+/* 4 · Why this topic (sci-fi) */
+.slide.scifi{background:radial-gradient(ellipse at 50% 120%,#1b0b2e 0%,#07081a 45%,#020308 100%);color:#e9f6ff}
+.slide.scifi:before{background:linear-gradient(90deg,var(--red),#5ef1ff)}
+.sf-stars{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.sf-floor{position:absolute;left:-50%;right:-50%;bottom:-8%;height:46%;z-index:1;transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;
+  background-image:linear-gradient(#5ef1ff55 2px,transparent 2px),linear-gradient(90deg,#5ef1ff55 2px,transparent 2px);background-size:80px 80px;animation:sfgrid 3s linear infinite;
+  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 95%);mask-image:linear-gradient(to top,#000 10%,transparent 95%)}
+@keyframes sfgrid{to{background-position:0 80px}}
+.sf{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:4vw;align-items:center}
+.sf-eye{color:#5ef1ff;font-family:'JetBrains Mono',monospace}
+.scifi h2{text-shadow:0 0 40px #5ef1ff33}
+.sf-glow{color:#5ef1ff;text-shadow:0 0 18px #5ef1ffaa,0 0 60px #5ef1ff55}
+.sf-answer{margin-top:3vh;border-left:4px solid var(--red);padding:1.2vh 1.4vw;background:linear-gradient(90deg,#c8102e2e,transparent);opacity:0;transform:translateY(14px);transition:opacity .8s ease 3.4s,transform .8s ease 3.4s}
+.sf-answer small{display:block;font-family:'JetBrains Mono',monospace;font-size:clamp(13px,1vw,26px);letter-spacing:.18em;text-transform:uppercase;color:#ff8498;margin-bottom:.6vh}
+.sf-answer b{font-size:clamp(28px,2.7vw,70px);font-weight:900;letter-spacing:-.035em;line-height:1.08}
+.sf-mission{display:flex;gap:1vw;margin-top:3vh;flex-wrap:wrap;opacity:0;transition:opacity .8s ease 4.2s}
+.sf-mission div{flex:1 1 0;min-width:0;border:1px solid #5ef1ff55;border-radius:12px;padding:1.2vh 1vw;font-size:clamp(16px,1.3vw,34px);font-weight:750;line-height:1.25;background:#5ef1ff0d}
+.sf-mission i{display:block;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.7em;letter-spacing:.16em;text-transform:uppercase;color:#5ef1ff;margin-bottom:.4vh}
+.sf-hud{position:relative;border:1px solid #5ef1ff66;border-radius:18px;padding:2.2vh 1.6vw;background:#06101cdd;box-shadow:0 0 0 1px #5ef1ff22 inset,0 0 60px #5ef1ff22;overflow:hidden;font-family:'JetBrains Mono',monospace}
+.sf-hud:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,#ffffff06 0 2px,transparent 2px 4px);pointer-events:none}
+.sf-hud-top{display:flex;justify-content:space-between;font-size:clamp(13px,1vw,26px);letter-spacing:.14em;text-transform:uppercase;color:#5ef1ff;margin-bottom:1.6vh}
+.sf-count{color:#ff8498}
+.sf-rows{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:1.2vh}
+.sf-rows li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:1vw;row-gap:.5vh;padding:1.4vh 1vw;border:1px solid #5ef1ff2e;border-radius:12px;background:#5ef1ff08;opacity:0;transform:translateX(30px);transition:opacity .5s,transform .5s}
+.sf-rows em{grid-row:1/3;font-style:normal;color:#5ef1ff;font-weight:800;font-size:clamp(18px,1.6vw,41px);align-self:center}
+.sf-rows span{font-family:Inter,Arial,sans-serif;font-size:clamp(18px,1.55vw,40px);font-weight:750;color:#fff;letter-spacing:-.01em}
+.sf-rows b{font-size:clamp(12px,.95vw,24px);letter-spacing:.14em;text-transform:uppercase;color:#ff8498;font-weight:800}
+.sf-rows b:before{content:'\25C9  '}
+.sf-scan{position:absolute;left:0;right:0;height:22%;top:-22%;background:linear-gradient(to bottom,transparent,#5ef1ff22,transparent);pointer-events:none}
+.scifi.go .sf-scan{animation:sfscan 2.4s ease-in-out .2s 2}
+@keyframes sfscan{to{top:100%}}
+.scifi.go .sf-rows li{opacity:1;transform:none}
+.scifi.go .sf-rows li:nth-child(1){transition-delay:.4s}.scifi.go .sf-rows li:nth-child(2){transition-delay:1.1s}.scifi.go .sf-rows li:nth-child(3){transition-delay:1.8s}.scifi.go .sf-rows li:nth-child(4){transition-delay:2.5s}
+.scifi.go .sf-answer{opacity:1;transform:none}.scifi.go .sf-mission{opacity:1}
+@media(max-width:800px){.sf{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sf-floor,.scifi.go .sf-scan{animation:none}.sf-rows li,.sf-answer,.sf-mission{transition:none}}
+
+/* 7 · flow tree + trade-off curve */
+.s7-right{display:flex;flex-direction:column;gap:1.4vh;min-width:0}
+.s7-right .map-img{border-radius:16px}
+.s7-pair{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.4vh}
+.s7-card{margin:0;background:#14161d;border-radius:16px;padding:1.2vh .9vw .4vh;box-shadow:0 24px 60px #0004;color:#fff}
+.s7-card figcaption{font-size:clamp(13px,1vw,26px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ff8498}
+.s7-card svg{display:block;width:100%;height:auto}
+.s7-card text{font-family:Inter,Arial,sans-serif}
+.t7{fill:#c9ccd6;font-size:26px;font-weight:700}.t7b{fill:#fff;font-size:28px;font-weight:900}.t7y{fill:#f0b632;font-size:26px;font-weight:800}
+.s7 h2{font-size:clamp(44px,4.6vw,118px)}.s7 .why span{font-size:clamp(16px,1.3vw,33px)}
 </style>
 </head>
 <body>
@@ -413,55 +461,35 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
   <div class="footer"><span></span><span>03 / 15</span></div>
 </section>
 
-<!-- 4 · GOAL -->
-<section class="slide light" aria-label="Goal">
-  <div class="content goal-wrap">
-    <div class="goal-copy">
-      <div class="eyebrow">Tonight's goals</div>
-      <h2>Two shots on <span class="red">goal.</span></h2>
-      <ol class="goal-list">
-        <li><b>01</b>How to approach high-stakes decisions.</li>
-        <li><b>02</b>A little supply chain optimization.</li>
-      </ol>
+<!-- 4 · WHY THIS TOPIC (sci-fi) -->
+<section class="slide scifi" aria-label="Why this topic">
+  <canvas class="sf-stars" aria-hidden="true"></canvas>
+  <div class="sf-floor" aria-hidden="true"></div>
+  <div class="content sf">
+    <div class="sf-left">
+      <div class="eyebrow sf-eye">Why this topic</div>
+      <h2>AI is rewriting the future. <span class="sf-glow">What survives it?</span></h2>
+      <div class="sf-answer">
+        <small>Constant across every future</small>
+        <b>Someone still has to make the million-dollar call.</b>
+      </div>
+      <div class="sf-mission">
+        <div><i>Mission 01</i>How to approach high-stakes decisions</div>
+        <div><i>Mission 02</i>A little supply chain optimization</div>
+      </div>
     </div>
-    <svg class="goal-art" viewBox="0 0 900 620" role="img" aria-label="A soccer goal with two balls in the back of the net">
-      <defs>
-        <linearGradient id="pitch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7d3b"/><stop offset="1" stop-color="#1f5a29"/></linearGradient>
-        <pattern id="net" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H22M0 0V22" stroke="#ffffff" stroke-opacity=".55" stroke-width="1.6" fill="none"/></pattern>
-        <pattern id="mow" width="120" height="620" patternUnits="userSpaceOnUse"><rect width="60" height="620" fill="#ffffff" fill-opacity=".05"/></pattern>
-        <radialGradient id="ballg" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#e9e9ea"/><stop offset="1" stop-color="#b9bcc4"/></radialGradient>
-        <clipPath id="ballclip1"><circle cx="0" cy="0" r="46"/></clipPath>
-      </defs>
-      <rect x="0" y="0" width="900" height="620" rx="26" fill="#14161d"/>
-      <path d="M0 330H900V594a26 26 0 0 1-26 26H26A26 26 0 0 1 0 594Z" fill="url(#pitch)"/>
-      <path d="M0 330H900V594a26 26 0 0 1-26 26H26A26 26 0 0 1 0 594Z" fill="url(#mow)"/>
-      <path d="M40 520H860" stroke="#fff" stroke-opacity=".85" stroke-width="6"/>
-      <path d="M150 520L60 610M750 520L840 610" stroke="#fff" stroke-opacity=".55" stroke-width="5"/>
-      <!-- net: back panel, roof and sides -->
-      <path d="M230 170H670L700 470H200Z" fill="url(#net)"/>
-      <path d="M150 110H750L670 170H230Z" fill="url(#net)"/>
-      <path d="M150 110L230 170L200 470L150 520Z" fill="url(#net)"/>
-      <path d="M750 110L670 170L700 470L750 520Z" fill="url(#net)"/>
-      <path d="M230 170H670M230 170L200 470H700L670 170" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3"/>
-      <!-- frame -->
-      <path d="M150 522V110H750V522" fill="none" stroke="#0b0c10" stroke-opacity=".25" stroke-width="22" transform="translate(6 6)"/>
-      <path d="M150 522V110H750V522" fill="none" stroke="#fbfbf8" stroke-width="20" stroke-linejoin="round"/>
-      <!-- balls -->
-      <g transform="translate(345 438)">
-        <ellipse cx="4" cy="44" rx="40" ry="9" fill="#000" opacity=".3"/>
-        <circle r="46" fill="url(#ballg)"/>
-        <g fill="#17181c"><path d="M0-17L16-5 10 14H-10L-16-5Z"/><path d="M0-46L12-38 0-28-12-38Z" opacity=".9"/><path d="M42-16L46 2 34 6 30-10Z"/><path d="M-42-16L-30-10-34 6-46 2Z"/><path d="M-26 36L-14 30-6 42-14 46Z"/><path d="M26 36L14 46 6 42 14 30Z"/></g>
-        <text y="-58" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="34" fill="#fff">01</text>
-      </g>
-      <g transform="translate(548 408) rotate(18)">
-        <ellipse cx="4" cy="44" rx="40" ry="9" fill="#000" opacity=".3"/>
-        <circle r="46" fill="url(#ballg)"/>
-        <g fill="#17181c"><path d="M0-17L16-5 10 14H-10L-16-5Z"/><path d="M0-46L12-38 0-28-12-38Z" opacity=".9"/><path d="M42-16L46 2 34 6 30-10Z"/><path d="M-42-16L-30-10-34 6-46 2Z"/><path d="M-26 36L-14 30-6 42-14 46Z"/><path d="M26 36L14 46 6 42 14 30Z"/></g>
-        <text y="-58" text-anchor="middle" font-family="Inter,Arial" font-weight="900" font-size="34" fill="#fff" transform="rotate(-18 0 -58)">02</text>
-      </g>
-    </svg>
+    <div class="sf-hud" aria-label="Simulated futures">
+      <div class="sf-hud-top"><span>&#9656; Simulating futures</span><span class="sf-count">0 runs</span></div>
+      <ol class="sf-rows">
+        <li><em>2029</em><span>AI agents run the supply chain</span><b>Judgment required</b></li>
+        <li><em>2031</em><span>Robots staff every warehouse</span><b>Judgment required</b></li>
+        <li><em>2034</em><span>Half of today’s jobs are reinvented</span><b>Judgment required</b></li>
+        <li><em>20??</em><span>Something nobody predicted</span><b>Judgment required</b></li>
+      </ol>
+      <div class="sf-scan" aria-hidden="true"></div>
+    </div>
   </div>
-  <div class="footer"><span></span><span>04 / 15</span></div>
+  <div class="footer"><span>Why I picked tonight’s topic</span><span>04 / 15</span></div>
 </section>
 
 <!-- 5 · HOW -->
@@ -510,8 +538,8 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 </section>
 
 <!-- 6 · PART 1 -->
-<section class="slide light" aria-label="Part 1: Clarity of the problem">
-  <div class="content split" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
+<section class="slide light s7" aria-label="Part 1: Clarity of the problem">
+  <div class="content split" style="grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)">
     <div>
       <div class="eyebrow">Part 1 · Clarity of the problem</div>
       <h2>Serve every store well, at the <span class="red">lowest cost.</span></h2>
@@ -522,7 +550,28 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       </div>
       <div class="next-q"><b>What else do we know?</b><span>That’s your job. Open the control tower →</span></div>
     </div>
-    <img class="map-img" src="assets/us-network-map.svg" alt="Map of one Chicago DC shipping to 182 stores">
+    <div class="s7-right">
+      <img class="map-img" src="assets/us-network-map.svg" alt="Map of one Chicago DC shipping to 182 stores">
+      <div class="s7-pair">
+        <figure class="s7-card">
+          <figcaption>How freight flows</figcaption>
+          <svg id="flowTree" viewBox="0 0 600 340" role="img" aria-label="Suppliers ship into the Chicago DC faster than it can ship out to stores, so orders bunch up at the DC"></svg>
+        </figure>
+        <figure class="s7-card">
+          <figcaption>The trade-off</figcaption>
+          <svg viewBox="0 0 400 330" role="img" aria-label="Illustrative curve: cost rises slowly, then steeply, as service level increases">
+            <path d="M58 270H384M58 270V30" stroke="#ffffff55" stroke-width="2" fill="none"/>
+            <path d="M60 262C170 258 250 236 300 196S360 96 376 40" fill="none" stroke="#ff2d55" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="186" cy="249" r="10" fill="#fff" stroke="#ff2d55" stroke-width="4"/>
+            <text x="186" y="222" text-anchor="middle" class="t7b">Today</text>
+            <circle cx="300" cy="196" r="9" fill="none" stroke="#f0b632" stroke-width="3" stroke-dasharray="4 4"/>
+            <text x="282" y="166" text-anchor="end" class="t7y">Worth it?</text>
+            <text x="221" y="312" text-anchor="middle" class="t7">Service level →</text>
+            <text x="32" y="150" text-anchor="middle" class="t7" transform="rotate(-90 32 150)">Cost →</text>
+          </svg>
+        </figure>
+      </div>
+    </div>
   </div>
   <div class="footer"><span>Lab → Part 1</span><span>07 / 15</span></div>
 </section>
@@ -621,6 +670,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
         <div class="whatif"><b>−20%</b><span>Throughput declines</span></div>
         <div class="whatif"><b>−40%</b><span>Coastal demand doesn't materialize</span></div>
         <div class="whatif"><b>+100%</b><span>East Coast demand doubles</span></div>
+        <div class="whatif"><b>−75%</b><span>Southern supplier volume (rationalize)</span></div>
       </div>
       <div class="ask"><small>Your call</small>How many facilities, and where? Then tell me why.</div>
     </div>
@@ -807,6 +857,49 @@ document.querySelectorAll('.board').forEach(bd=>{
 document.querySelectorAll('.eda-rev').forEach(b=>b.addEventListener('click',()=>{const a=b.nextElementSibling,open=a.hidden;a.hidden=!open;b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide':'Reveal'}));
 const rb=document.getElementById('revealBtn'),ra=document.getElementById('rateAnswer');
 rb.addEventListener('click',()=>{const open=ra.hidden;ra.hidden=!open;rb.setAttribute('aria-expanded',String(open));rb.textContent=open?'Hide':'Reveal today’s rate';fit()});
+})();
+
+// 4 · Sci-fi slide: starfield + replay the "simulating futures" scan each time the slide is entered
+(function(){
+  const sl=document.querySelector('.slide.scifi');if(!sl)return;
+  const cv=sl.querySelector('.sf-stars'),ctx=cv.getContext('2d'),cnt=sl.querySelector('.sf-count');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W,H,stars=[],on=false,raf=0,t0=0;
+  function size(){W=cv.width=sl.clientWidth;H=cv.height=sl.clientHeight;stars=Array.from({length:260},()=>({x:(Math.random()-.5)*W,y:(Math.random()-.5)*H,z:Math.random()*W}))}
+  function frame(t){ctx.clearRect(0,0,W,H);const cx=W/2,cy=H*0.42;
+    stars.forEach(s=>{if(!still)s.z-=1.6;if(s.z<1){s.z=W;s.x=(Math.random()-.5)*W;s.y=(Math.random()-.5)*H}
+      const k=W*0.5/s.z,x=cx+s.x*k,y=cy+s.y*k,r=Math.max(.4,1.8-s.z/W*1.6);ctx.fillStyle='rgba(200,240,255,'+(1-s.z/W).toFixed(2)+')';ctx.fillRect(x,y,r,r)});
+    if(t0){const n=Math.min(4096,Math.round((t-t0)/3000*4096));cnt.textContent=n.toLocaleString()+' runs'}
+    if(on)raf=requestAnimationFrame(frame)}
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting&&e.intersectionRatio>.55){if(!on){on=true;size();sl.classList.remove('go');void sl.offsetWidth;sl.classList.add('go');t0=performance.now();raf=requestAnimationFrame(frame)}}
+    else if(!e.isIntersecting||e.intersectionRatio<.2){on=false;cancelAnimationFrame(raf);sl.classList.remove('go');t0=0;cnt.textContent='0 runs'}
+  }),{threshold:[0,.2,.55,1]}).observe(sl);
+  window.addEventListener('resize',()=>{if(on)size()});
+})();
+
+// 7 · Flow tree: suppliers -> Chicago DC -> stores. Inbound arrives in surges faster than outbound can leave, so orders bunch up at the DC.
+(function(){
+  const svg=document.getElementById('flowTree');if(!svg)return;const sl=svg.closest('.slide');const NS='http://www.w3.org/2000/svg';
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SUP=[60,100,140,180,220,260,300].map(y=>[40,y]),DC=[300,180],ST=[[560,60,'#4d9bff',1],[560,100,'#4d9bff',1],[560,140,'#4d9bff',1],[560,180,'#4d9bff',1],[560,220,'#ef7d2d',2.4],[560,260,'#ef7d2d',2.4],[560,300,'#1fb58f',2]];
+  let g='<g stroke="#ffffff22" stroke-width="1.5">'+SUP.map(p=>`<path d="M${p[0]} ${p[1]}L${DC[0]-46} ${DC[1]}"/>`).join('')+ST.map(p=>`<path d="M${DC[0]+46} ${DC[1]}L${p[0]} ${p[1]}"/>`).join('')+'</g>';
+  g+=SUP.map(p=>`<rect x="${p[0]-13}" y="${p[1]-13}" width="26" height="26" rx="4" fill="#9887ef"/>`).join('');
+  g+=ST.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="14" fill="${p[2]}"/>`).join('');
+  g+=`<rect x="${DC[0]-46}" y="${DC[1]-30}" width="92" height="60" rx="10" fill="#ff2d55"/><text x="${DC[0]}" y="${DC[1]+10}" text-anchor="middle" fill="#fff" font-size="28" font-weight="900">DC</text>`;
+  g+=`<text x="26" y="30" class="t7">Suppliers</text><text x="574" y="30" text-anchor="end" class="t7">Stores</text>`;
+  g+=`<g id="ftPile"></g><text id="ftLbl" x="${DC[0]}" y="${DC[1]+70}" text-anchor="middle" class="t7y">Orders bunch up here</text><g id="ftDots"></g>`;
+  svg.innerHTML=g;const pile=svg.querySelector('#ftPile'),dots=svg.querySelector('#ftDots'),lbl=svg.querySelector('#ftLbl');
+  let parts=[],queue=0,on=false,last=0,acc=0,accOut=0,raf=0,t0=0;
+  function drawPile(){let h='';const n=Math.min(queue,30);for(let i=0;i<n;i++){const c=i%10,r=Math.floor(i/10);h+=`<rect x="${DC[0]-60+c*12}" y="${DC[1]-48-r*13}" width="10" height="10" rx="2" fill="${queue>12?'#ff2d55':'#f0b632'}"/>`}pile.innerHTML=h;lbl.style.opacity=queue>6?1:.3}
+  function frame(t){const dt=Math.min(.05,(t-(last||t))/1000);last=t;const sec=(t-t0)/1000;
+    const inRate=4.2+4*Math.sin(sec*0.9),outRate=4.2;acc+=inRate*dt;accOut+=outRate*dt;
+    while(acc>=1){acc--;const s=SUP[Math.floor(Math.random()*SUP.length)];parts.push({a:s,b:[DC[0]-46,DC[1]],t:0,d:1.1,c:'#b9adff',inb:1})}
+    while(accOut>=1){accOut--;if(queue>0){queue--;const s=ST[Math.floor(Math.random()*ST.length)];parts.push({a:[DC[0]+46,DC[1]],b:[s[0],s[1]],t:0,d:1.0*s[3],c:s[2]})}}
+    let h='';parts=parts.filter(p=>{p.t+=dt/p.d;if(p.t>=1){if(p.inb)queue++;return false}const x=p.a[0]+(p.b[0]-p.a[0])*p.t,y=p.a[1]+(p.b[1]-p.a[1])*p.t;h+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="${p.c}"/>`;return true});
+    dots.innerHTML=h;drawPile();if(on)raf=requestAnimationFrame(frame)}
+  if(still){queue=22;drawPile();return}
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!on){on=true;last=0;t0=performance.now();queue=4;parts=[];raf=requestAnimationFrame(frame)}else if(!e.isIntersecting&&on){on=false;cancelAnimationFrame(raf)}}),{threshold:.3}).observe(sl);
 })();
 </script>
 </body>
