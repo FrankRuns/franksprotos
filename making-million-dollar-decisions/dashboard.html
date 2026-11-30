@@ -108,6 +108,7 @@ td .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 html.embed .actions .primary{display:none}
 html.embed body{overflow:hidden}
+.split{margin:2px 0 8px}.split .sb{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden}.split .sb i{display:block;height:100%}.split .sl{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:12.5px;color:var(--text-2)}.split .sl span{display:flex;align-items:center;gap:6px}.split .sl i{width:10px;height:10px;border-radius:3px;display:inline-block}.split .sl b{color:var(--text)}
 </style>
 </head>
 <body>
@@ -173,6 +174,7 @@ html.embed body{overflow:hidden}
   </section>
   <section class="p c4">
     <h2>Network cost today: <span id="netCost"></span> a year</h2><p class="note">Store deliveries plus supplier freight into Chicago, at today’s rates ($3.05/mi). Part 2 starts from this number.</p>
+    <div class="split" id="costSplit"></div>
     <svg id="spend" viewBox="0 0 460 220"></svg>
   </section>
 
@@ -351,6 +353,7 @@ function opens(){const ys=[];for(let y=1994;y<=2026;y++)ys.push(y);const ss=sel(
   barChart($('#opens'),rows,{stack:1,every:8,l:28,tip:r=>`<b>${r.y}</b><br>`+(r.parts.filter(p=>p.v).map(p=>`<span style="color:${p.c}">●</span> ${p.r}: ${p.v} store${p.v>1?'s':''}`).join('<br>')||'No openings')});
 }
 function spend(){const all=cost(STORES,RATE);$('#netCost').textContent='$'+((all.out+all.inb)/1e6).toFixed(2)+'M';const rows=REGS().map(r=>{const ss=STORES.filter(s=>s.region===r),c=cost(ss,RATE),p=sum(ss,s=>s.plan);return {label:r,r,v:c.out+c.inb,out:c.out,inb:c.inb,p,c:HEX[r]}});
+  {const o=sum(rows,r=>r.out),i=sum(rows,r=>r.inb),t=o+i;$('#costSplit').innerHTML=`<div class="sb"><i style="width:${(o/t*100).toFixed(1)}%;background:#4d9bff"></i><i style="width:${(i/t*100).toFixed(1)}%;background:var(--sup)"></i></div><div class="sl"><span><i style="background:#4d9bff"></i>Store deliveries <b>${money(o)}</b> · ${pct(o/t)}</span><span><i style="background:var(--sup)"></i>Supplier freight in <b>${money(i)}</b> · ${pct(i/t)}</span></div>`}
   barChart($('#spend'),rows,{l:44,fmt:v=>'$'+(v/1e6).toFixed(0)+'M',tip:r=>`<b>${r.r}</b><br>Store deliveries ${money(r.out)}<br>Supplier freight ${money(r.inb)}<br><span class="k">${money((r.out+r.inb)/r.p)} per load</span>`});
 }
 function states(){
