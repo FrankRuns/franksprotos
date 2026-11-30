@@ -301,6 +301,61 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 @keyframes drop{0%{transform:translateY(-40px);opacity:0}100%{transform:none;opacity:1}}
 .pin{animation:drop .35s cubic-bezier(.3,1.4,.5,1)}
 .cog{animation:drop .5s cubic-bezier(.3,1.4,.5,1)}
+/* Part 2 · three skills */
+.sk{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2.6vw;align-items:center}
+.sk h2,.sv-h{font-size:clamp(30px,3.1vw,80px)!important}
+.sk-lede{font-size:clamp(17px,1.4vw,36px);line-height:1.4;margin:1.4vh 0 0;color:#d6d8e0}
+.slide.light .sk-lede{color:#33353c}
+.sk-steps{list-style:none;padding:0;margin:2.2vh 0 0;display:grid;gap:1.1vh;counter-reset:k}
+.sk-steps li{counter-increment:k;display:grid;grid-template-columns:1.9em 1fr;gap:.55em;align-items:start;font-size:clamp(15px,1.2vw,31px);line-height:1.35;color:#c9cbd4}
+.sk-steps li:before{content:counter(k);width:1.6em;height:1.6em;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.82em}
+.sk-steps b{color:#fff}
+.slide.light .sk-steps li{color:#33353c}.slide.light .sk-steps b{color:var(--ink)}
+.sk-ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:2.4vh}
+.sk-ctl .reveal[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+.sk-iter{font-family:'JetBrains Mono',ui-monospace,monospace;color:var(--muted);font-size:clamp(14px,1.05vw,27px)}
+.sk-catch{margin-top:2.2vh;border-left:4px solid var(--red);padding:1.1vh 1.1vw;background:#ffffff0d;border-radius:0 12px 12px 0;font-size:clamp(15px,1.2vw,31px);line-height:1.4;color:#d6d8e0}
+.sk-catch b{display:block;font-size:.72em;letter-spacing:.16em;text-transform:uppercase;color:#ff8498;margin-bottom:.3vh}
+#kmMap{cursor:default}
+#kmMap .st{transition:fill .45s}
+#kmMap .ctr{transition:transform .7s cubic-bezier(.3,1,.4,1)}
+.sv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2vw;margin-top:2.6vh;align-items:stretch}
+.sv-cards{display:grid;gap:1.4vh}
+.sv-card{background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:1.6vh 1.3vw;display:flex;flex-direction:column;gap:.8vh}
+.sv-card.mip{background:var(--ink);border-color:var(--ink);color:#d6d8e0}
+.sv-tag{font-size:clamp(19px,1.7vw,44px);font-weight:900;letter-spacing:-.03em;color:var(--ink)}
+.sv-card.mip .sv-tag{color:#fff}
+.sv-card ol{margin:0;padding-left:1.2em;font-size:clamp(15px,1.15vw,30px);line-height:1.4;color:#33353c}
+.sv-card p{margin:0;font-size:clamp(15px,1.15vw,30px);line-height:1.4}
+.sv-eq{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(13px,1vw,26px);line-height:1.55;background:#ffffff10;border-radius:10px;padding:1vh .9vw;color:#e8e8ee}
+.sv-eq b{color:#ff8498;font-weight:700}
+.sv-pc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:auto;font-size:clamp(14px,1.05vw,27px);line-height:1.35}
+.sv-pc span{padding-left:1.3em;position:relative}
+.sv-pc .pro:before{content:'+';position:absolute;left:0;font-weight:900;color:#1a8a5c}
+.sv-pc .con:before{content:'−';position:absolute;left:0;font-weight:900;color:var(--red)}
+.sv-card.mip .pro:before{color:#5fd39a}.sv-card.mip .con:before{color:#ff8498}
+.sv-viz{background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:1.6vh 1.3vw;display:flex;flex-direction:column;justify-content:space-between;gap:1.2vh}
+.sv-viz h3,.wf-card h3{margin:0;font-size:clamp(14px,1.05vw,27px);letter-spacing:.14em;text-transform:uppercase;color:var(--red-ink);font-weight:800}
+.sv-viz svg{width:100%;height:auto;display:block}
+#land .ball{offset-path:path('M40 52 C 100 52, 125 178, 175 178');offset-distance:0%;offset-rotate:0deg}
+.slide.in #land .ball{offset-distance:100%;transition:offset-distance 1.6s cubic-bezier(.5,0,.4,1) .4s}
+#land .flag{opacity:0;transform:translateY(-14px);transition:opacity .5s ease 2.2s,transform .5s cubic-bezier(.3,1.4,.5,1) 2.2s}
+.slide.in #land .flag{opacity:1;transform:none}
+.sv-boom{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid #e2ded6;padding-top:1.2vh}
+.sv-boom div{font-size:clamp(13px,1vw,26px);color:#5d606a;line-height:1.3}
+.sv-boom b{display:block;font-size:clamp(22px,2vw,52px);font-weight:900;letter-spacing:-.04em;color:var(--ink);line-height:1}
+.sv-boom div:last-child b{color:var(--red)}
+.sv-take{margin:2.6vh 0 0!important;font-size:clamp(17px,1.4vw,36px);line-height:1.4;color:#33353c}
+.sv-take b{color:var(--ink)}
+.wf-card{background:#fff;border:1px solid #e2ded6;border-radius:16px;padding:2vh 1.5vw;display:flex;flex-direction:column;gap:1.2vh}
+.wf-sub{font-size:clamp(14px,1.05vw,27px)!important;color:#5d606a!important;margin:0!important}
+.wf-card svg{width:100%;height:auto;display:block}
+#wfBars .bar{transform:scaleX(0);transform-box:fill-box;transform-origin:left center}
+.slide.in #wfBars .bar{transform:none;transition:transform .9s cubic-bezier(.3,1,.4,1)}
+.slide.in #wfBars .bar.b2{transition-delay:.25s}.slide.in #wfBars .bar.b3{transition-delay:.5s}
+#wfBars .val{opacity:0}.slide.in #wfBars .val{opacity:1;transition:opacity .4s ease 1.2s}
+.wf-note{margin:0!important;font-size:clamp(14px,1.08vw,28px)!important;line-height:1.4;color:#33353c;border-left:4px solid var(--red);padding-left:.9vw}
+@media(max-width:800px){.sk,.sv{grid-template-columns:1fr}}
 /* Part 2 approach */
 .cog-row{display:grid;grid-template-columns:minmax(0,.8fr) auto minmax(0,2fr);gap:1.6vw;align-items:stretch;margin-top:3.5vh}
 .cog-simple{background:#fff;border:1px solid var(--line);border-radius:16px;padding:2vh 1.4vw;display:flex;flex-direction:column;gap:.6vh}
@@ -408,7 +463,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <p style="margin-top:24px">Three skills to make big decisions.</p>
     <div class="tag">A hands-on experience · 3 parts</div>
   </div></div>
-  <div class="footer"><span></span><span>01 / 15</span></div>
+  <div class="footer"><span></span><span>01 / 18</span></div>
 </section>
 
 <!-- 2 · ME -->
@@ -443,7 +498,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       </span></button>
     </div>
   </div>
-  <div class="footer"><span>Click a card to flip it</span><span>02 / 15</span></div>
+  <div class="footer"><span>Click a card to flip it</span><span>02 / 18</span></div>
 </section>
 
 <!-- 3 · YOU -->
@@ -460,7 +515,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     </div>
     <button class="reset" type="button" id="pollReset">Reset counts</button>
   </div>
-  <div class="footer"><span></span><span>03 / 15</span></div>
+  <div class="footer"><span></span><span>03 / 18</span></div>
 </section>
 
 <!-- 4 · WHY THIS TOPIC (sci-fi) -->
@@ -492,7 +547,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div class="sf-scan" aria-hidden="true"></div>
     </div>
   </div>
-  <div class="footer"><span>Why I picked tonight’s topic</span><span>04 / 15</span></div>
+  <div class="footer"><span>Why I picked tonight’s topic</span><span>04 / 18</span></div>
 </section>
 
 <!-- 5 · HOW -->
@@ -510,7 +565,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     </div>
     <div class="rhythm"><span>Overview</span><i>→</i><span>Activity</span><i>→</i><span>Discussion</span><i>in every part</i></div>
   </div>
-  <div class="footer"><span>Lab: franksprotos.com/making-million-dollar-decisions/activities.html</span><span>05 / 15</span></div>
+  <div class="footer"><span>Lab: franksprotos.com/making-million-dollar-decisions/activities.html</span><span>05 / 18</span></div>
 </section>
 
 <!-- 6 · PART 1 (thinkers) -->
@@ -537,7 +592,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       </figure>
     </div>
   </div>
-  <div class="footer"><span></span><span>06 / 15</span></div>
+  <div class="footer"><span></span><span>06 / 18</span></div>
 </section>
 
 <!-- 6 · PART 1 -->
@@ -576,7 +631,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       </div>
     </div>
   </div>
-  <div class="footer"><span>Lab → Part 1</span><span>07 / 15</span></div>
+  <div class="footer"><span>Lab → Part 1</span><span>07 / 18</span></div>
 </section>
 
 <!-- 7b · PART 1 (activity questions) -->
@@ -592,7 +647,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <li><b>5</b><div><p class="q">Before spending $30M, which number would you most want to be sure of? Why?</p><button class="eda-rev" type="button" aria-expanded="false">Reveal</button><p class="a" hidden><strong>No single right answer.</strong> But look back at question 1.</p></div></li>
     </ol>
   </div>
-  <div class="footer"><span>Lab → Part 1: the control tower</span><span>08 / 15</span></div>
+  <div class="footer"><span>Lab → Part 1: the control tower</span><span>08 / 18</span></div>
 </section>
 
 <!-- 8 · PART 1 (discussion) -->
@@ -611,7 +666,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div class="board-foot"><span class="board-count"></span><button type="button" class="board-clear">Clear all</button></div>
     </div>
   </div>
-  <div class="footer"><span>What surprised you? What would you want to know before spending $30M?</span><span>09 / 15</span></div>
+  <div class="footer"><span>What surprised you? What would you want to know before spending $30M?</span><span>09 / 18</span></div>
 </section>
 
 <!-- PART 2 (guess) -->
@@ -626,7 +681,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     </div>
     <div class="guess-map"><svg id="guessMap" viewBox="0 0 1200 720" role="img" aria-label="Map of stores and suppliers. Click to drop a pin."></svg></div>
   </div>
-  <div class="footer"><span>Click the map to drop a pin</span><span>10 / 15</span></div>
+  <div class="footer"><span>Click the map to drop a pin</span><span>10 / 18</span></div>
 </section>
 
 <!-- PART 2 (approach) -->
@@ -647,11 +702,122 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div class="steps3">
       <div><i>1</i><b>Cluster</b><span>Group stores by location and volume. Each cluster center becomes a candidate city.</span></div>
       <div><i>2</i><b>Solve</b><span>A MIP solver proves the cheapest network that respects every constraint. A heuristic gets close, instantly.</span></div>
-      <div><i>3</i><b>Stress-test</b><span>Rerun it under what-ifs. The best answer today isn’t always the best answer in year five.</span></div>
+      <div><i>3</i><b>What-if</b><span>Rerun it under what-ifs. The best answer today isn’t always the best answer in year five.</span></div>
     </div>
     <p class="box-line">“All models are wrong, but some are useful.” <span>George Box</span></p>
   </div>
-  <div class="footer"><span>Lab → Part 2: Build your network</span><span>11 / 15</span></div>
+  <div class="footer"><span>Lab → Part 2: Build your network</span><span>11 / 18</span></div>
+</section>
+
+<!-- PART 2 · SKILL 1: CLUSTER -->
+<section class="slide" aria-label="Part 2 skill 1: Clustering">
+  <div class="content sk">
+    <div>
+      <div class="eyebrow">Part 2 · Skill 1 of 3</div>
+      <h2>Cluster. <span class="red">Shrink the map to a shortlist.</span></h2>
+      <p class="sk-lede">k-means groups the stores by where they are and how much they ship. Each group’s center becomes a candidate city for a DC.</p>
+      <ol class="sk-steps">
+        <li><span><b>Drop k pins.</b> We start at the busiest store, then the store farthest from every pin.</span></li>
+        <li><span><b>Assign.</b> Every store joins its nearest pin.</span></li>
+        <li><span><b>Move.</b> Each pin slides to the volume-weighted middle of its stores.</span></li>
+        <li><span><b>Repeat</b> until nothing moves. Then snap each pin to a real city.</span></li>
+      </ol>
+      <div class="sk-ctl">
+        <button type="button" class="reveal" id="kmStep">Step</button>
+        <button type="button" class="reveal" id="kmRun">Run to the end</button>
+        <span class="sk-iter">k =</span>
+        <button type="button" class="reveal" data-k="3" aria-pressed="false">3</button>
+        <button type="button" class="reveal" data-k="8" aria-pressed="true">8</button>
+        <span class="sk-iter" id="kmIter" aria-live="polite">Round 0 · pins dropped</span>
+      </div>
+      <div class="sk-catch"><b>The catch</b>It sees where demand sits today. It knows nothing about freight rates, capacity, or growth. So it makes candidates, not answers.</div>
+    </div>
+    <div class="guess-map"><svg id="kmMap" viewBox="0 0 1200 720" role="img" aria-label="Map of the 182 stores. k-means groups them into clusters, step by step."></svg></div>
+  </div>
+  <div class="footer"><span>Lab → the “Candidate sites” slider is k</span><span>12 / 18</span></div>
+</section>
+
+<!-- PART 2 · SKILL 2: SOLVE -->
+<section class="slide light" aria-label="Part 2 skill 2: Solving">
+  <div class="content">
+    <div class="eyebrow">Part 2 · Skill 2 of 3</div>
+    <h2 class="sv-h">Solve. <span class="red">Fast guess, or proven best?</span></h2>
+    <div class="sv">
+      <div class="sv-cards">
+        <div class="sv-card">
+          <div class="sv-tag">⚡ Heuristic: greedy + swap</div>
+          <ol>
+            <li>Start with Chicago.</li>
+            <li>Add the one DC that cuts the most cost. Repeat until another one stops paying for itself.</li>
+            <li>Try swapping each new DC for a closed city. Keep any swap that saves money.</li>
+          </ol>
+          <div class="sv-pc"><span class="pro">Milliseconds. Easy to explain.</span><span class="con">No guarantee. It can settle for “good enough.”</span></div>
+        </div>
+        <div class="sv-card mip">
+          <div class="sv-tag">🐢 MIP: mixed-integer program</div>
+          <p>Every choice becomes a yes/no switch. Open this city? Serve this store from it? Then one statement of the problem:</p>
+          <div class="sv-eq">minimize <b>building + operating + freight</b><br>such that every store is served,<br>no DC ships over capacity,<br>and Chicago stays open</div>
+          <p>It doesn’t try every network. It rules out whole branches that can’t win, then proves nothing cheaper exists.</p>
+          <div class="sv-pc"><span class="pro">The proven best answer.</span><span class="con">Slow. Options explode as candidates grow.</span></div>
+        </div>
+      </div>
+      <div class="sv-viz">
+        <h3>Why the fast one can miss</h3>
+        <svg id="land" viewBox="0 0 600 300" role="img" aria-label="A cost landscape with two valleys. The heuristic rolls into the nearer, shallower valley. The MIP finds the deepest one.">
+          <text x="14" y="150" transform="rotate(-90 14 150)" text-anchor="middle" font-size="14" font-weight="700" fill="#5d606a">Annual cost (lower is better)</text>
+          <text x="310" y="292" text-anchor="middle" font-size="14" font-weight="700" fill="#5d606a">Every possible network</text>
+          <path d="M40 64 C 100 64, 125 190, 175 190 C 225 190, 250 108, 300 108 C 360 108, 385 252, 435 252 C 485 252, 515 80, 575 64" fill="none" stroke="#17181c" stroke-width="3"/>
+          <g class="flag"><line x1="435" y1="252" x2="435" y2="118" stroke="#c8102e" stroke-width="3"/><path d="M435 118 l34 10 l-34 10z" fill="#c8102e"/><text x="435" y="104" text-anchor="middle" font-size="15" font-weight="800" fill="#a30d26">MIP: proven cheapest</text></g>
+          <circle class="ball" r="12" fill="#f0b632" stroke="#17181c" stroke-width="2.5"/>
+          <text x="175" y="226" text-anchor="middle" font-size="15" font-weight="800" fill="#17181c">Heuristic stops here</text>
+          <text x="175" y="245" text-anchor="middle" font-size="13" fill="#5d606a">every small change costs more</text>
+        </svg>
+        <div class="sv-boom">
+          <div><b>256</b>possible networks from 8 candidates</div>
+          <div><b>32,768</b>from 15 candidates</div>
+          <div><b>1.1 trillion</b>from 40 candidates</div>
+        </div>
+      </div>
+    </div>
+    <p class="sv-take"><b>Explore with the heuristic. Decide with the MIP.</b> If they disagree, the heuristic got stuck, and the problem is harder than it looks.</p>
+  </div>
+  <div class="footer"><span>Lab → ⚡ Heuristic and 🐢 MIP solver buttons</span><span>13 / 18</span></div>
+</section>
+
+<!-- PART 2 · SKILL 3: WHAT-IFS -->
+<section class="slide light" aria-label="Part 2 skill 3: What-ifs">
+  <div class="content sk">
+    <div>
+      <div class="eyebrow">Part 2 · Skill 3 of 3</div>
+      <h2>What-ifs. <span class="red">Break it before the world does.</span></h2>
+      <p class="sk-lede">Every model is one guess about the future. A what-if changes one assumption, reruns, and asks: does my answer still hold?</p>
+      <ol class="sk-steps">
+        <li><span><b>Change one thing.</b> Rates jump. Demand doubles. Suppliers move.</span></li>
+        <li><span><b>Compare fairly.</b> Always against Chicago alone under the same what-if.</span></li>
+        <li><span><b>Stack them.</b> Two levers usually beat one.</span></li>
+        <li><span><b>Pick the survivor.</b> A network that’s fine in every future beats one that wins in only one.</span></li>
+      </ol>
+    </div>
+    <div class="wf-card">
+      <h3>Two levers beat one</h3>
+      <p class="wf-sub">Savings a year vs. Chicago alone ($63.07M, $2.45 per unit)</p>
+      <svg id="wfBars" viewBox="0 0 600 270" role="img" aria-label="Savings: Ontario DC alone $1.30M; supplier rationalization alone $5.07M; both $5.82M.">
+        <g font-size="16" fill="#17181c">
+          <text x="0" y="22" font-weight="800">Open an Ontario, CA DC</text>
+          <rect class="bar" x="0" y="32" width="88" height="40" rx="4" fill="#8e919b"><title>Ontario DC alone: saves $1.30M a year, $2.40 per unit</title></rect>
+          <text class="val" x="98" y="58" font-weight="800">$1.30M <tspan fill="#5d606a" font-weight="500">· $2.40 per unit</tspan></text>
+          <text x="0" y="112" font-weight="800">Rationalize southern suppliers</text>
+          <rect class="bar b2" x="0" y="122" width="343" height="40" rx="4" fill="#8e919b"><title>Supplier rationalization alone: saves $5.07M a year, $2.25 per unit</title></rect>
+          <text class="val" x="353" y="148" font-weight="800">$5.07M <tspan fill="#5d606a" font-weight="500">· $2.25 per unit</tspan></text>
+          <text x="0" y="202" font-weight="800">Both levers</text>
+          <rect class="bar b3" x="0" y="212" width="394" height="40" rx="4" fill="#c8102e"><title>Both: saves $5.82M a year, $2.22 per unit</title></rect>
+          <text class="val" x="404" y="238" font-weight="800">$5.82M <tspan fill="#5d606a" font-weight="500">· $2.22 per unit</tspan></text>
+        </g>
+      </svg>
+      <p class="wf-note">Why not $1.30M + $5.07M? Levers interact. Rationalizing moves supply toward Chicago, so a California DC’s supplier freight gets longer. Ontario still adds $0.75M on top.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Lab → What-ifs: one at a time, then stack them</span><span>14 / 18</span></div>
 </section>
 
 <!-- 8 · PART 2 (activity) -->
@@ -677,7 +843,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div class="ask"><small>Your call</small>How many facilities, and where? Then tell me why.</div>
     </div>
   </div>
-  <div class="footer"><span>Lab → Part 2: Build your network · There’s a hidden lever. Ask the Strategist.</span><span>12 / 15</span></div>
+  <div class="footer"><span>Lab → Part 2: Build your network · There’s a hidden lever. Ask the Strategist.</span><span>15 / 18</span></div>
 </section>
 
 <!-- 9 · PART 3 -->
@@ -695,7 +861,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     </div>
     <div class="activity"><b>Activity</b> Turn your results into a story. Three or four of you tell it in two minutes.</div>
   </div>
-  <div class="footer"><span>Pick a form. Two minutes. Make us care.</span><span>13 / 15</span></div>
+  <div class="footer"><span>Pick a form. Two minutes. Make us care.</span><span>16 / 18</span></div>
 </section>
 
 <!-- SUMMARY -->
@@ -711,7 +877,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div class="gen-uses"><span>Taking a job offer</span><span>Choosing a major</span><span>Hiring your first employee</span><span>Buying a house</span><span>Launching a product</span><span>Opening a $30M warehouse</span></div>
     <p class="gen-ai">The fundamentals are timeless. AI just makes us faster, sharper, and frees us from cleaning data all day.</p>
   </div>
-  <div class="footer"><span></span><span>14 / 15</span></div>
+  <div class="footer"><span></span><span>17 / 18</span></div>
 </section>
 
 <!-- 10 · OUTRO -->
@@ -725,7 +891,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div><b>Keep in touch</b><p>Find me on LinkedIn: <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Frank Corrigan</a></p></div>
     </div>
   </div>
-  <div class="footer"><span>Frame it · Optimize it · Challenge it · Tell the story</span><span>15 / 15</span></div>
+  <div class="footer"><span>Frame it · Optimize it · Challenge it · Tell the story</span><span>18 / 18</span></div>
 </section>
 
 </main>
@@ -902,6 +1068,41 @@ if(rb)rb.addEventListener('click',()=>{const open=ra.hidden;ra.hidden=!open;rb.s
     dots.innerHTML=h;drawPile();if(on)raf=requestAnimationFrame(frame)}
   if(still){queue=22;drawPile();return}
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!on){on=true;last=0;t0=performance.now();queue=4;parts=[];raf=requestAnimationFrame(frame)}else if(!e.isIntersecting&&on){on=false;cancelAnimationFrame(raf)}}),{threshold:.3}).observe(sl);
+})();
+// Part 2 skills: mark a slide "in" when it's on screen so its animation plays (replays on every visit)
+(function(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.5)e.target.classList.add('in');else if(!e.isIntersecting)e.target.classList.remove('in')}),{threshold:[0,.5]});
+  document.querySelectorAll('#land,#wfBars').forEach(e=>io.observe(e.closest('.slide')));
+})();
+
+// Skill 1: live weighted k-means on the real stores. Step shows assign, then move. Run plays it out.
+(function(){
+  const D=window.MMD_DATA,svg=document.getElementById('kmMap');if(!D||!svg)return;
+  const PAL=['#4d9bff','#e8692e','#13a386','#c95fc7','#5fa337','#9b74f0','#c9921a','#e8457a'];
+  const S=D.stores.map(s=>({x:s[11][0],y:s[11][1],w:s[7]}));
+  let g='<image class="land" href="assets/us-base.svg" x="0" y="0" width="1200" height="720"/>';
+  g+=S.map((s,i)=>`<circle class="st" id="km${i}" cx="${s.x}" cy="${s.y}" r="${(2.4+Math.sqrt(s.w)*.38).toFixed(1)}" fill="#6b6e78" stroke="#0b0c10" stroke-width="1"/>`).join('');
+  g+='<g id="kmC"></g>';svg.innerHTML=g;
+  const cg=svg.querySelector('#kmC'),lbl=document.getElementById('kmIter');
+  const d2=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
+  let k=8,C=[],lab=[],round=0,phase='assign',done=false,timer=0;
+  function seed(){let wi=0;S.forEach((s,i)=>{if(s.w>S[wi].w)wi=i});C=[{x:S[wi].x,y:S[wi].y}];
+    while(C.length<k){let best=-1,bi=0;S.forEach((s,i)=>{const v=Math.min(...C.map(c=>d2(s,c)))*s.w;if(v>best){best=v;bi=i}});C.push({x:S[bi].x,y:S[bi].y})}}
+  function drawC(){cg.innerHTML=C.map((c,i)=>`<g class="ctr" style="transform:translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px)"><circle r="17" fill="${PAL[i]}" stroke="#fff" stroke-width="3.5"/><text y="6" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="900" fill="#fff">${i+1}</text></g>`).join('')}
+  function moveC(){[...cg.children].forEach((el,i)=>el.style.transform=`translate(${C[i].x.toFixed(1)}px,${C[i].y.toFixed(1)}px)`)}
+  function reset(){clearInterval(timer);timer=0;seed();lab=[];round=0;phase='assign';done=false;S.forEach((s,i)=>document.getElementById('km'+i).setAttribute('fill','#6b6e78'));drawC();lbl.textContent='Round 0 · pins dropped'}
+  function step(){if(done)return false;
+    if(phase==='assign'){round++;lab=S.map(s=>{let m=Infinity,j=0;C.forEach((c,ci)=>{const v=d2(s,c);if(v<m){m=v;j=ci}});return j});
+      S.forEach((s,i)=>document.getElementById('km'+i).setAttribute('fill',PAL[lab[i]]));phase='move';lbl.textContent=`Round ${round} · each store joins its nearest pin`}
+    else{let shift=0;C=C.map((c,ci)=>{let sw=0,a=0,b=0;S.forEach((s,i)=>{if(lab[i]===ci){sw+=s.w;a+=s.w*s.x;b+=s.w*s.y}});const n=sw?{x:a/sw,y:b/sw}:c;shift=Math.max(shift,Math.sqrt(d2(n,c)));return n});
+      moveC();phase='assign';
+      if(shift<0.5){done=true;lbl.textContent=`Done in ${round} rounds · nothing moved. Snap to cities.`}else lbl.textContent=`Round ${round} · pins move to the weighted middle`}
+    return !done}
+  document.getElementById('kmStep').addEventListener('click',()=>{clearInterval(timer);timer=0;step()});
+  document.getElementById('kmRun').addEventListener('click',()=>{if(timer)return;if(done)reset();timer=setInterval(()=>{if(!step()){clearInterval(timer);timer=0}},650)});
+  const kb=[...document.querySelectorAll('.sk-ctl [data-k]')];
+  kb.forEach(b=>b.addEventListener('click',()=>{k=+b.dataset.k;kb.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));reset()}));
+  reset();
 })();
 </script>
 </body>
