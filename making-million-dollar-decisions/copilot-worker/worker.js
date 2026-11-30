@@ -11,14 +11,15 @@ const MODEL = 'claude-sonnet-5-5';
 const MAX_TOKENS = 600;          // keeps answers short and costs predictable
 const MAX_TURNS = 12;            // conversation history sent per request
 const MAX_CHARS = 2000;          // per student message
-const PER_MINUTE = 8;            // requests per IP per minute (best effort)
+const PER_MINUTE = 150;          // requests per IP per minute (best effort). A whole classroom shares one campus IP.
+const MAX_CONTEXT = 40000;       // characters of lab context (persona + rules + data brief)
 
 const SYSTEM = `You are the AI copilot inside a University of Hartford workshop called "Making Million-Dollar Decisions," taught by Frank Corrigan.
-Students are deciding whether a retailer should open a new $30M distribution center, and where. They work through three missions: know the network, build a network and face uncertain futures, and pitch the decision.
+Students are deciding whether a retailer should open a new $30M distribution center, and where. Part 1 explores the network on a dashboard; Part 2 builds one with an optimizer. The lab context below tells you which copilot you are (the Analyst or the Strategist), who the students are, and the rules for that part. Follow it.
 How to help:
 - Answer from the DATA and CONTEXT below. If something isn't in the data, say so plainly instead of inventing it.
 - Be a thinking partner, not an answer key. There is no single right network; push students to reason about trade-offs, uncertainty, and what would change their mind.
-- Keep replies short: under 150 words unless asked for more. Plain language, no jargon without a one-line explanation.
+- Keep replies short (the lab context sets the exact limit). Plain language, no jargon without a one-line explanation.
 - When a student is about to accept your answer, remind them to check it against the model.
 - Stay on the workshop topic. Politely decline anything unrelated.`;
 
@@ -58,7 +59,7 @@ export default {
       .map(m => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
     while (messages.length && messages[0].role !== 'user') messages.shift();
     if (!messages.length || messages[messages.length - 1].role !== 'user') return json({ error: 'Ask a question first.' }, 400, origin);
-    const context = typeof body.context === 'string' ? body.context.slice(0, 12000) : '';
+    const context = typeof body.context === 'string' ? body.context.slice(0, MAX_CONTEXT) : '';
 
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
