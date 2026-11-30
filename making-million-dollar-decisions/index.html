@@ -715,11 +715,11 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div>
       <div class="eyebrow">Part 2 · Skill 1 of 3</div>
       <h2>Cluster. <span class="red">Shrink the map to a shortlist.</span></h2>
-      <p class="sk-lede">k-means groups the stores by where they are and how much they ship. Each group’s center becomes a candidate city for a DC.</p>
+      <p class="sk-lede">k-means groups the stores by where they are and how much they ship. Each center becomes a candidate city. A shortlist, not an answer: it knows nothing about freight rates, capacity, or growth.</p>
       <ol class="sk-steps">
-        <li><span><b>Drop k pins.</b> We start at the busiest store, then the store farthest from every pin.</span></li>
+        <li><span><b>Lock Chicago.</b> It’s pin 0 and never moves. Drop k free pins, each at the store worst served by the pins so far.</span></li>
         <li><span><b>Assign.</b> Every store joins its nearest pin.</span></li>
-        <li><span><b>Move.</b> Each pin slides to the volume-weighted middle of its stores.</span></li>
+        <li><span><b>Move.</b> Each free pin slides to the volume-weighted middle of its stores. Chicago stays put.</span></li>
         <li><span><b>Repeat</b> until nothing moves. Then snap each pin to a real city.</span></li>
       </ol>
       <div class="sk-ctl">
@@ -730,9 +730,9 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
         <button type="button" class="reveal" data-k="8" aria-pressed="true">8</button>
         <span class="sk-iter" id="kmIter" aria-live="polite">Round 0 · pins dropped</span>
       </div>
-      <div class="sk-catch"><b>The catch</b>It sees where demand sits today. It knows nothing about freight rates, capacity, or growth. So it makes candidates, not answers.</div>
+      <div class="sk-catch"><b>Why lock Chicago</b>It already exists, so it keeps its nearby stores and the free pins go where it serves poorly. Unlocked, one pin lands on Chicago (Madison) and wastes a candidate.</div>
     </div>
-    <div class="guess-map"><svg id="kmMap" viewBox="0 0 1200 720" role="img" aria-label="Map of the 182 stores. k-means groups them into clusters, step by step."></svg></div>
+    <div class="guess-map"><svg id="kmMap" viewBox="0 0 1200 720" role="img" aria-label="Map of the 182 stores. k-means groups them into clusters around a locked Chicago, step by step."></svg></div>
   </div>
   <div class="footer"><span>Lab → the “Candidate sites” slider is k</span><span>12 / 18</span></div>
 </section>
@@ -801,20 +801,20 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div class="wf-card">
       <h3>Two levers beat one</h3>
       <p class="wf-sub">Savings a year vs. Chicago alone ($63.07M, $2.45 per unit)</p>
-      <svg id="wfBars" viewBox="0 0 600 270" role="img" aria-label="Savings: Ontario DC alone $1.30M; supplier rationalization alone $5.07M; both $5.82M.">
+      <svg id="wfBars" viewBox="0 0 600 270" role="img" aria-label="Savings: Stockton DC alone $1.46M; supplier rationalization alone $5.07M; both $6.08M.">
         <g font-size="16" fill="#17181c">
-          <text x="0" y="22" font-weight="800">Open an Ontario, CA DC</text>
-          <rect class="bar" x="0" y="32" width="88" height="40" rx="4" fill="#8e919b"><title>Ontario DC alone: saves $1.30M a year, $2.40 per unit</title></rect>
-          <text class="val" x="98" y="58" font-weight="800">$1.30M <tspan fill="#5d606a" font-weight="500">· $2.40 per unit</tspan></text>
+          <text x="0" y="22" font-weight="800">Open a Stockton, CA DC</text>
+          <rect class="bar" x="0" y="32" width="96" height="40" rx="4" fill="#8e919b"><title>Stockton DC alone: saves $1.46M a year, $2.39 per unit</title></rect>
+          <text class="val" x="106" y="58" font-weight="800">$1.46M <tspan fill="#5d606a" font-weight="500">· $2.39 per unit</tspan></text>
           <text x="0" y="112" font-weight="800">Rationalize southern suppliers</text>
-          <rect class="bar b2" x="0" y="122" width="343" height="40" rx="4" fill="#8e919b"><title>Supplier rationalization alone: saves $5.07M a year, $2.25 per unit</title></rect>
-          <text class="val" x="353" y="148" font-weight="800">$5.07M <tspan fill="#5d606a" font-weight="500">· $2.25 per unit</tspan></text>
+          <rect class="bar b2" x="0" y="122" width="334" height="40" rx="4" fill="#8e919b"><title>Supplier rationalization alone: saves $5.07M a year, $2.25 per unit</title></rect>
+          <text class="val" x="344" y="148" font-weight="800">$5.07M <tspan fill="#5d606a" font-weight="500">· $2.25 per unit</tspan></text>
           <text x="0" y="202" font-weight="800">Both levers</text>
-          <rect class="bar b3" x="0" y="212" width="394" height="40" rx="4" fill="#c8102e"><title>Both: saves $5.82M a year, $2.22 per unit</title></rect>
-          <text class="val" x="404" y="238" font-weight="800">$5.82M <tspan fill="#5d606a" font-weight="500">· $2.22 per unit</tspan></text>
+          <rect class="bar b3" x="0" y="212" width="400" height="40" rx="4" fill="#c8102e"><title>Both: saves $6.08M a year, $2.21 per unit</title></rect>
+          <text class="val" x="410" y="238" font-weight="800">$6.08M <tspan fill="#5d606a" font-weight="500">· $2.21 per unit</tspan></text>
         </g>
       </svg>
-      <p class="wf-note">Why not $1.30M + $5.07M? Levers interact. Rationalizing moves supply toward Chicago, so a California DC’s supplier freight gets longer. Ontario still adds $0.75M on top.</p>
+      <p class="wf-note">Why not $1.46M + $5.07M? Levers interact. Rationalizing moves supply toward Chicago, so a California DC’s supplier freight gets longer. Stockton still adds $1.0M on top. And if freight jumps 40%, the best single DC flips to Ontario.</p>
     </div>
   </div>
   <div class="footer"><span>Lab → What-ifs: one at a time, then stack them</span><span>14 / 18</span></div>
@@ -856,7 +856,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div class="short">
         <div class="short-head"><img src="assets/seven-stories-cover.jpg" alt="Seven Stories Every Salesperson Must Tell, by Mike Adams"><div><b>The short form: hooks</b><span>From Mike Adams, <i>Seven Stories Every Salesperson Must Tell</i></span></div></div>
         <div class="hook"><b>INSIGHT</b><p>“We thought a West Coast DC made sense. Geographic growth rates say otherwise.”</p></div>
-        <div class="hook"><b>PROOF</b><p>“One building in Ontario saves $1.3M a year. If freight jumps 40%, it saves $4.7M.”</p></div>
+        <div class="hook"><b>PROOF</b><p>“One building in Stockton saves $1.5M a year. If freight jumps 40%, the right building moves to Ontario, and it saves $4.7M.”</p></div>
       </div>
     </div>
     <div class="activity"><b>Activity</b> Turn your results into a story. Three or four of you tell it in two minutes.</div>
@@ -1086,15 +1086,17 @@ if(rb)rb.addEventListener('click',()=>{const open=ra.hidden;ra.hidden=!open;rb.s
   const cg=svg.querySelector('#kmC'),lbl=document.getElementById('kmIter');
   const d2=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2;
   let k=8,C=[],lab=[],round=0,phase='assign',done=false,timer=0;
-  function seed(){let wi=0;S.forEach((s,i)=>{if(s.w>S[wi].w)wi=i});C=[{x:S[wi].x,y:S[wi].y}];
-    while(C.length<k){let best=-1,bi=0;S.forEach((s,i)=>{const v=Math.min(...C.map(c=>d2(s,c)))*s.w;if(v>best){best=v;bi=i}});C.push({x:S[bi].x,y:S[bi].y})}}
-  function drawC(){cg.innerHTML=C.map((c,i)=>`<g class="ctr" style="transform:translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px)"><circle r="17" fill="${PAL[i]}" stroke="#fff" stroke-width="3.5"/><text y="6" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="900" fill="#fff">${i+1}</text></g>`).join('')}
+  const CHI={x:770.3,y:265.2,fixed:1};
+  function seed(){C=[CHI];
+    while(C.length<k+1){let best=-1,bi=0;S.forEach((s,i)=>{const v=Math.min(...C.map(c=>d2(s,c)))*s.w;if(v>best){best=v;bi=i}});C.push({x:S[bi].x,y:S[bi].y})}}
+  const col=i=>i===0?'#ff2d55':PAL[(i-1)%PAL.length];
+  function drawC(){cg.innerHTML=C.map((c,i)=>i===0?`<g class="ctr" style="transform:translate(${c.x}px,${c.y}px)"><rect x="-17" y="-17" width="34" height="34" rx="6" fill="#ff2d55" stroke="#fff" stroke-width="3.5"/><text y="6" text-anchor="middle" font-family="Inter,Arial" font-size="15" font-weight="900" fill="#fff">0</text><text y="-30" text-anchor="middle" font-family="Inter,Arial" font-size="20" font-weight="800" fill="#fff" stroke="#14161d" stroke-width="5" paint-order="stroke">Chicago · locked</text></g>`:`<g class="ctr" style="transform:translate(${c.x.toFixed(1)}px,${c.y.toFixed(1)}px)"><circle r="17" fill="${col(i)}" stroke="#fff" stroke-width="3.5"/><text y="6" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="900" fill="#fff">${i}</text></g>`).join('')}
   function moveC(){[...cg.children].forEach((el,i)=>el.style.transform=`translate(${C[i].x.toFixed(1)}px,${C[i].y.toFixed(1)}px)`)}
   function reset(){clearInterval(timer);timer=0;seed();lab=[];round=0;phase='assign';done=false;S.forEach((s,i)=>document.getElementById('km'+i).setAttribute('fill','#6b6e78'));drawC();lbl.textContent='Round 0 · pins dropped'}
   function step(){if(done)return false;
     if(phase==='assign'){round++;lab=S.map(s=>{let m=Infinity,j=0;C.forEach((c,ci)=>{const v=d2(s,c);if(v<m){m=v;j=ci}});return j});
-      S.forEach((s,i)=>document.getElementById('km'+i).setAttribute('fill',PAL[lab[i]]));phase='move';lbl.textContent=`Round ${round} · each store joins its nearest pin`}
-    else{let shift=0;C=C.map((c,ci)=>{let sw=0,a=0,b=0;S.forEach((s,i)=>{if(lab[i]===ci){sw+=s.w;a+=s.w*s.x;b+=s.w*s.y}});const n=sw?{x:a/sw,y:b/sw}:c;shift=Math.max(shift,Math.sqrt(d2(n,c)));return n});
+      S.forEach((s,i)=>document.getElementById('km'+i).setAttribute('fill',col(lab[i])));phase='move';lbl.textContent=`Round ${round} · each store joins its nearest pin`}
+    else{let shift=0;C=C.map((c,ci)=>{let sw=0,a=0,b=0;S.forEach((s,i)=>{if(lab[i]===ci){sw+=s.w;a+=s.w*s.x;b+=s.w*s.y}});if(c.fixed)return c;const n=sw?{x:a/sw,y:b/sw}:c;shift=Math.max(shift,Math.sqrt(d2(n,c)));return n});
       moveC();phase='assign';
       if(shift<0.5){done=true;lbl.textContent=`Done in ${round} rounds · nothing moved. Snap to cities.`}else lbl.textContent=`Round ${round} · pins move to the weighted middle`}
     return !done}
