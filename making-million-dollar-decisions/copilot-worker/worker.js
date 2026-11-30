@@ -8,7 +8,7 @@ const ALLOWED_ORIGINS = [
   'http://localhost:8765',
 ];
 const MODEL = 'claude-sonnet-5-5';
-const MAX_TOKENS = 600;          // keeps answers short and costs predictable
+const MAX_TOKENS = 4000;         // headroom so the model never runs out mid-answer (the prompt keeps replies short)
 const MAX_TURNS = 12;            // conversation history sent per request
 const MAX_CHARS = 2000;          // per student message
 const PER_MINUTE = 150;          // requests per IP per minute (best effort). A whole classroom shares one campus IP.
@@ -78,6 +78,7 @@ export default {
     if (!r.ok) return json({ error: 'The copilot is busy right now. Try again in a moment.' }, 502, origin);
     const data = await r.json();
     const text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('\n').trim();
-    return json({ text: text || 'I could not come up with an answer. Try rephrasing.' }, 200, origin);
+    if (!text) console.log('empty reply', data.stop_reason, JSON.stringify(data.usage || {}));
+    return json({ text: text || 'I could not come up with an answer. Try rephrasing.', stop: data.stop_reason }, 200, origin);
   },
 };
