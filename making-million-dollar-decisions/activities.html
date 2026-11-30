@@ -137,6 +137,8 @@ tr.best td{background:#4cd39414}
 .cp-head b{font-size:15px}.cp-head small{display:block;color:#ffffffa0;font-size:12px}
 .cp-head button{margin-left:auto;background:none;border:0;color:#fff;font-size:22px;width:40px;height:40px;border-radius:50%}
 .cp-head button:hover{background:#ffffff14}
+.cp-head .cp-new{width:auto;height:34px;border-radius:999px;font-size:13px;font-weight:700;padding:0 12px;border:1px solid #ffffff33;white-space:nowrap}
+.cp-head .cp-new+button{margin-left:0}
 .cp-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
 .msg{max-width:88%;padding:10px 13px;border-radius:14px;font-size:14.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .msg.u{align-self:flex-end;background:var(--cp,#8b6cff);color:#fff;border-bottom-right-radius:4px}
@@ -651,15 +653,15 @@ AUDIENCE: students who are beginners in network design and optimization. Teach a
 - Under 130 words. Short paragraphs or up to 3 bullets. Bold the one number that matters.
 - End with one short question that makes them run a specific next scenario or commit to a network and say WHY.
 GLOSSARY: Candidate sites = the shortlist of cities the solver may choose from; we make it with k-means clustering (group stores into k clusters by location and volume, then snap each cluster center to a real city; Chicago is a fixed center that never moves). Objective = the one number the solver minimizes: total annual cost. Fixed vs. variable cost = paid just for having a DC (build + operating) vs. grows with every mile shipped. Annualized build cost = the $30M spread over 20 years at 8% = $3.06M a year. Capacity constraint = no DC can ship more than its limit. Heuristic = a fast rule of thumb (add the best DC, try swaps); usually close, no guarantee. MIP (mixed-integer program) = checks every combination smartly and proves the best answer; slow because options explode (8 sites = 256 open/closed combinations, 40 sites = over a trillion). What-if / scenario = rerun the model with one assumption changed. Stress test = run your network through several what-ifs. One-way door = a decision that's expensive to undo, like a $30M building. Service radius = share of demand within 350 road miles of a DC, about a one-day truck run; cost and service often pull in opposite directions. Pool point = a consolidation hub where small supplier shipments combine into full trucks.`}};
-function copilotContext(){const t=S.tab==='build'?'build':'know';return PERSONA[t].rules+(t==='build'?part2Rules():part1Rules())+'\n\nTHE DATA:\n'+datasetText()}
+function copilotContext(){const t=S.tab==='build'?'build':'know';return PERSONA[t].rules+'\nFRESH NUMBERS: everything in this context is recomputed on every message and is the only source of truth. If something you said earlier in this chat disagrees with it, just use the current numbers. Never announce corrections, apologize for, or revisit earlier replies unless the student asks.'+(t==='build'?part2Rules():part1Rules())+'\n\nTHE DATA:\n'+datasetText()}
 
 // ---------------- live AI copilot ----------------
 // The browser never sees the API key. It talks to a small proxy (copilot-worker/) that holds the key.
 const COPILOT_URL='https://mmd-copilot.ticketwitness.workers.dev';
 const cp={logs:{know:[],build:[]},busy:false,get log(){return this.logs[S.tab==='build'?'build':'know']}};
-try{const L=JSON.parse(sessionStorage.getItem('mmd-copilot-v5')||'{}');if(L.know)cp.logs.know=L.know;if(L.build)cp.logs.build=L.build}catch(e){}
+try{const L=JSON.parse(sessionStorage.getItem('mmd-copilot-v6')||'{}');if(L.know)cp.logs.know=L.know;if(L.build)cp.logs.build=L.build}catch(e){}
 const CP_SUGG={know:['Summarize the problem we’re looking at','What are the real trade-offs here?','Invert it: where do we have no stores, or no suppliers? Why?','What’s hiding in this data that most people would miss?'],
-  build:['What’s the biggest risk in my network?','What am I trading off with this choice?','Which what-if breaks my network?','What am I missing?']};
+  build:['Which network holds up across my scenarios?','Which scenario flips my answer?','What scenario should I run next?','What am I missing?']};
 function cpMd(t){return esc(t).split(/\n{2,}/).map(b=>{const L=b.split('\n');if(L.every(l=>/^\s*([-*•]|\d+\.)\s+/.test(l)))return '<ul>'+L.map(l=>'<li>'+l.replace(/^\s*([-*•]|\d+\.)\s+/,'')+'</li>').join('')+'</ul>';return '<p>'+b.replace(/^#{1,6}\s*/gm,'').replace(/\n/g,'<br>')+'</p>'}).join('').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>')}
 function cpPersona(){const P=PERSONA[S.tab==='build'?'build':'know'];document.documentElement.style.setProperty('--cp',P.color);const f=$('#cpFabT');if(!f)return;f.textContent=P.fab;$('#cpName').textContent=P.name;$('#cpSub').textContent=P.sub+' · can be wrong, check it';$('#cpAv').textContent=P.name.split(' ')[1][0];$('#cpIn').placeholder=P.fab+'…'}
 function cpPaint(){
@@ -670,6 +672,7 @@ function cpPaint(){
   $$('#cpSugg button').forEach(b=>b.addEventListener('click',()=>cpSend(b.textContent)));
   $('#cpSend').disabled=cp.busy;
 }
+function cpSave(){try{sessionStorage.setItem('mmd-copilot-v6',JSON.stringify({know:cp.logs.know.slice(-30),build:cp.logs.build.slice(-30)}))}catch(e){}}
 function cpOpen(v){$('#cp').hidden=!v;$('#cpFab').hidden=v;$('#cpFab').setAttribute('aria-expanded',String(v));if(v){cpPaint();$('#cpIn').focus()}}
 async function cpSend(text,shown){
   text=(text||'').trim();if(!text||cp.busy)return;
@@ -685,13 +688,14 @@ async function cpSend(text,shown){
   cp.log.push({role:'assistant',content:reply});
   if(unlock){S.poolUnlocked=true;save();cp.log.push({role:'unlock',content:''});sync();}
   cp.busy=false;
-  try{sessionStorage.setItem('mmd-copilot-v5',JSON.stringify({know:cp.logs.know.slice(-30),build:cp.logs.build.slice(-30)}))}catch(e){}
+  cpSave();
   cpPaint();$('#cpIn').focus();
 }
 function initCopilot(){
   document.body.insertAdjacentHTML('beforeend',`<button class="cp-fab" id="cpFab" type="button" aria-controls="cp" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg><span id="cpFabT">Ask the copilot</span></button>
-  <section class="cp" id="cp" role="dialog" aria-label="AI copilot" hidden><div class="cp-head"><span class="cp-av" id="cpAv"></span><div><b id="cpName">AI copilot</b><small id="cpSub">Knows the data. Can be wrong. Check it.</small></div><button type="button" id="cpClose" aria-label="Close copilot">×</button></div><div class="cp-log" id="cpLog" aria-live="polite"></div><div class="cp-sugg" id="cpSugg"></div><form class="cp-form" id="cpForm"><label class="sr" for="cpIn">Message the copilot</label><input id="cpIn" type="text" autocomplete="off" placeholder="Ask the copilot…" maxlength="600"><button id="cpSend" type="submit">Send</button></form></section>`);
+  <section class="cp" id="cp" role="dialog" aria-label="AI copilot" hidden><div class="cp-head"><span class="cp-av" id="cpAv"></span><div><b id="cpName">AI copilot</b><small id="cpSub">Knows the data. Can be wrong. Check it.</small></div><button type="button" class="cp-new" id="cpNew" title="Clear this chat and start fresh">New chat</button><button type="button" id="cpClose" aria-label="Close copilot">×</button></div><div class="cp-log" id="cpLog" aria-live="polite"></div><div class="cp-sugg" id="cpSugg"></div><form class="cp-form" id="cpForm"><label class="sr" for="cpIn">Message the copilot</label><input id="cpIn" type="text" autocomplete="off" placeholder="Ask the copilot…" maxlength="600"><button id="cpSend" type="submit">Send</button></form></section>`);
   $('#cpFab').addEventListener('click',()=>cpOpen(true));$('#cpClose').addEventListener('click',()=>cpOpen(false));
+  $('#cpNew').addEventListener('click',()=>{if(cp.busy)return;cp.logs[S.tab==='build'?'build':'know']=[];cpSave();cpPaint();$('#cpIn').focus()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#cp').hidden)cpOpen(false)});
   $('#cpForm').addEventListener('submit',e=>{e.preventDefault();cpSend($('#cpIn').value)});
 }
