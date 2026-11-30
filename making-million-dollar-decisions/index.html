@@ -557,6 +557,27 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .pr-way span{font-size:clamp(15px,1.2vw,31px);color:#33353c;line-height:1.35}
 .pr-way em{font-style:normal;font-weight:800;font-size:clamp(15px,1.2vw,31px);color:var(--ink);margin-top:auto}
 @media(max-width:800px){.pr,.pr-row{grid-template-columns:minmax(0,1fr)}.pr-row>div.wide{grid-column:auto}}
+/* 13 · every possible network */
+.ng{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:2.4vw;align-items:center}
+.slide .ng h2{font-size:clamp(38px,3.9vw,100px);margin-bottom:2vh}
+.slide p.ng-lede{font-size:clamp(18px,1.6vw,41px);color:#33353c;margin:0 0 3vh}
+.ng-lede b{color:var(--ink)}
+.ng-btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ng-b{border:2px solid var(--ink);background:#fff;color:var(--ink);font:800 clamp(18px,1.5vw,38px) Inter,Arial,sans-serif;border-radius:12px;padding:.55em 1em;cursor:pointer;min-height:48px}
+.ng-b.dark{background:var(--ink);color:#fff}
+.ng-b:hover{border-color:var(--red)}
+.ng-reset{background:none;border:0;color:#5d606a;text-decoration:underline;font:700 clamp(15px,1.15vw,30px) Inter,Arial,sans-serif;cursor:pointer;padding:8px}
+.ng-out{margin-top:2.2vh;min-height:4.4em;font-size:clamp(17px,1.4vw,36px);line-height:1.4;color:#33353c}
+.ng-out b{color:var(--ink)}.ng-out em{font-style:normal;font-weight:800;color:var(--red-ink)}
+.ng-scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1vw;margin-top:2.6vh;padding-top:1.8vh;border-top:1px solid #0000001a;font-size:clamp(14px,1.1vw,28px);color:#5d606a}
+.ng-scale b{display:block;font-size:clamp(22px,2vw,52px);font-weight:900;letter-spacing:-.04em;color:var(--ink);line-height:1.05}
+.ng-scale div:last-child b{color:var(--red)}
+.ng-card{background:#fff;border:1px solid #e2ded6;border-radius:18px;padding:1.6vh 1.2vw}
+#ngGrid{width:100%;height:auto;display:block}
+#ngGrid .tl{transition:opacity .25s}
+#ngGrid .tl.ev{stroke:#f0b632;stroke-width:3}
+#ngGrid .tl.out{opacity:.12}
+@media(max-width:800px){.ng{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -849,20 +870,21 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 
 <!-- PART 2 · SKILL 2: SOLVE -->
 <section class="slide light" aria-label="Part 2 skill 2: Solving">
-  <div class="content">
-    <div class="eyebrow">Skill 2 of 3</div>
-    <h2 class="sv-h">Solve. <span class="red">What are we solving?</span></h2>
-    <div class="pr">
-      <div class="pr-card">
-        <div class="pr-row"><b>Decide</b><div><span>Which DCs do we open?</span><code>y<sub>i</sub> ∈ {0, 1}</code></div><div><span>Which DC serves each store?</span><code>x<sub>ij</sub> ∈ {0, 1}</code></div></div>
-        <div class="pr-row"><b>To minimize</b><div class="wide"><span>Build + run + freight</span><code>Σ f<sub>i</sub>y<sub>i</sub> + Σ c<sub>ij</sub>x<sub>ij</sub></code></div></div>
-        <div class="pr-row"><b>Subject to</b><div><span>Every store is served</span><code>Σ<sub>i</sub> x<sub>ij</sub> = 1</code></div><div><span>No DC ships over capacity</span><code>Σ<sub>j</sub> d<sub>j</sub>x<sub>ij</sub> ≤ K<sub>i</sub>y<sub>i</sub></code></div><div><span>Chicago stays open</span><code>y<sub>Chicago</sub> = 1</code></div></div>
+  <div class="content ng">
+    <div class="ng-side">
+      <div class="eyebrow">Skill 2 of 3</div>
+      <h2>Solve. <span class="red">Find the cheapest network.</span></h2>
+      <p class="ng-lede">8 candidate cities, Chicago always open: <b>256 possible networks.</b> Each tile is one.</p>
+      <div class="ng-btns">
+        <button type="button" class="ng-b" id="ngH">⚡ Heuristic</button>
+        <button type="button" class="ng-b dark" id="ngM">🐢 MIP</button>
+        <button type="button" class="ng-reset" id="ngR">Reset</button>
       </div>
-      <div class="pr-how">
-        <div class="pr-how-h">Two ways to solve it</div>
-        <div class="pr-way"><b>⚡ Heuristic</b><span>Follow steps: add the DC that saves most, repeat, then swap.</span><em>Instant. No guarantee.</em></div>
-        <div class="pr-way"><b>🐢 MIP</b><span>Hand the math to a solver.</span><em>Proven best. Slower.</em></div>
-      </div>
+      <div class="ng-out" id="ngOut" aria-live="polite"></div>
+      <div class="ng-scale"><div><b>256</b>8 sites</div><div><b>32,768</b>15 sites</div><div><b>1.1 trillion</b>40 sites</div></div>
+    </div>
+    <div class="ng-card">
+      <svg id="ngGrid" viewBox="0 0 900 520" role="img" aria-label="All 256 networks from 8 candidate sites, grouped by how many new DCs they open and shaded by annual cost. The cheapest is Chicago plus Stockton."></svg>
     </div>
   </div>
   <div class="footer"><span></span><span>13 / 18</span></div>
@@ -1198,6 +1220,48 @@ if(rb)rb.addEventListener('click',()=>{const open=ra.hidden;ra.hidden=!open;rb.s
       const b=B[+el.dataset.i];b.c=Math.max(2,Math.min(98,(q.x-X0)/(X1-X0)*100));el.setAttribute('transform',`translate(${xs(b.c)},${ys(b.v)})`)});
     const up=()=>{drag=null;el.style.cursor=''};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
   });
+})();
+
+// Skill 2: every possible network (256 from 8 candidates), real annual costs from the lab's model (today, $3.05/mi).
+// Heuristic replays its real greedy + swap path; MIP sweeps everything and proves the winner.
+(function(){
+  const svg=document.getElementById('ngGrid');if(!svg)return;
+  const G={"n":["Stockton","Newark","Fargo","Kansas City","Tacoma","Minneapolis","Columbus","Ontario CA"],"c":[63.07,61.61,67.72,66.26,65.82,66.2,70.47,70.85,62.96,63.79,67.61,68.44,67.51,68.62,72.15,73.27,65.14,67.81,69.79,72.46,69.73,72.4,74.38,77.05,67.26,69.99,71.91,74.64,72.09,74.82,76.74,79.47,65.7,65.58,70.34,70.23,70.56,70.95,75.21,75.6,67.3,68.26,71.95,72.91,72.51,73.63,77.16,78.27,69.11,71.78,73.76,76.43,74.48,77.15,79.13,81.8,71.73,74.46,76.38,79.11,77.1,79.83,81.75,84.48,66.59,65.13,72.37,70.92,69.34,69.72,75.13,75.51,66.48,67.31,72.27,73.1,71.02,72.14,76.81,77.93,68.66,71.33,74.45,77.12,73.25,75.92,79.04,81.71,70.78,73.51,76.57,79.3,75.61,78.34,81.4,84.13,69.21,69.1,75,74.89,74.08,74.47,79.87,80.25,70.82,71.78,76.61,77.57,76.03,77.14,81.82,82.93,72.63,75.3,78.42,81.09,78,80.67,83.79,86.46,75.25,77.98,81.04,83.77,80.62,83.35,86.41,89.14,61.76,67.51,66.41,72.16,66.36,72.11,71.01,76.76,63.94,69.69,68.59,74.34,68.78,74.53,73.43,79.18,67.72,73.71,72.37,78.36,72.31,78.31,76.96,82.96,69.9,75.9,74.55,80.55,74.73,80.73,79.38,85.38,65.73,71.48,70.38,76.13,71.1,76.85,75.75,81.5,68.41,74.16,73.06,78.81,73.78,79.53,78.43,84.18,71.69,77.69,76.34,82.34,77.05,83.05,81.7,87.7,74.37,80.36,79.01,85.01,79.73,85.73,84.38,90.38,65.28,71.03,71.07,76.82,69.88,75.63,75.67,81.42,67.46,73.21,73.25,79,72.3,78.05,78.09,83.83,71.23,77.23,77.02,83.02,75.83,81.83,81.62,87.62,73.42,79.42,79.21,85.2,78.25,84.25,84.04,90.04,69.25,75,75.04,80.79,74.62,80.37,80.41,86.16,71.93,77.68,77.72,83.47,77.3,83.05,83.09,88.84,75.21,81.2,80.99,86.99,80.57,86.57,86.36,92.36,77.88,83.88,83.67,89.67,83.25,89.25,89.04,95.04],"t":[{"e":[0],"p":0},{"e":[1,2,4,8,16,32,64,128],"p":1},{"e":[3,5,9,17,33,65,129],"p":1},{"e":[2,4,8,16,32,64,128],"p":1}]},out=document.getElementById('ngOut');
+  const cnt=m=>{let c=0;for(;m;m>>=1)c+=m&1;return c};
+  const lo=Math.min(...G.c),hi=Math.max(...G.c);
+  const A=[13,71,161],B=[228,233,240],col=v=>{const t=Math.pow((v-lo)/(hi-lo),.55);return `rgb(${A.map((a,i)=>Math.round(a+(B[i]-a)*t)).join(',')})`};
+  const T=20,GP=3,GW=4*T+3*GP,GG=10,X0=(900-(9*GW+8*GG))/2,YB=440;
+  const pos={},groups=[...Array(9)].map(()=>[]);for(let m=0;m<256;m++)groups[cnt(m)].push(m);
+  groups.forEach((ms,k)=>{const off=(4-Math.min(4,ms.length))*(T+GP)/2;ms.sort((a,b)=>G.c[a]-G.c[b]).forEach((m,i)=>{pos[m]=[X0+k*(GW+GG)+off+(i%4)*(T+GP),YB-T-Math.floor(i/4)*(T+GP)]})});
+  const name=m=>['Chicago',...G.n.filter((_,b)=>m>>b&1)].join(' + ');
+  let g='<g font-family="Inter,Arial">';
+  for(let m=0;m<256;m++){const [x,y]=pos[m];g+=`<rect class="tl" id="ng${m}" x="${x}" y="${y}" width="${T}" height="${T}" rx="4" fill="${col(G.c[m])}"><title>${name(m)}: $${G.c[m].toFixed(1)}M a year</title></rect>`}
+  g+=groups.map((_,k)=>`<text x="${X0+k*(GW+GG)+GW/2}" y="${YB+26}" text-anchor="middle" font-size="18" font-weight="800" fill="#17181c">${k}</text>`).join('');
+  g+=`<text x="450" y="${YB+54}" text-anchor="middle" font-size="16" font-weight="700" fill="#5d606a">New DCs opened (besides Chicago) →</text>`;
+  g+=`<defs><linearGradient id="ngRamp"><stop offset="0" stop-color="${col(lo)}"/><stop offset=".5" stop-color="${col(lo+(hi-lo)*.3)}"/><stop offset="1" stop-color="${col(hi)}"/></linearGradient></defs><g transform="translate(600 18)"><text x="0" y="14" font-size="14" font-weight="700" fill="#5d606a">Cheaper</text><rect x="64" y="2" width="150" height="14" rx="3" fill="url(#ngRamp)"/><text x="222" y="14" font-size="14" font-weight="700" fill="#5d606a">Pricier</text></g>`;
+  g+='<g id="ngMk"></g></g>';svg.innerHTML=g;
+  const mk=svg.querySelector('#ngMk'),tiles=[...svg.querySelectorAll('.tl')];
+  const best=G.c.indexOf(lo),fmt=v=>'$'+v.toFixed(1)+'M';
+  let timers=[],busy=false;
+  const later=(f,ms)=>timers.push(setTimeout(f,ms));
+  function reset(){timers.forEach(clearTimeout);timers=[];busy=false;tiles.forEach(t=>{t.classList.remove('ev','out');t.style.opacity=''});mk.innerHTML='';out.innerHTML='Pick a solver.'}
+  const ring=(m,c,w)=>{const [x,y]=pos[m];return `<rect x="${x-4}" y="${y-4}" width="${T+8}" height="${T+8}" rx="7" fill="none" stroke="${c}" stroke-width="${w}"/>`};
+  function heur(){reset();busy=true;let seen=new Set([0]),t=0,path=[0];
+    mk.innerHTML=ring(0,'#f0b632',4);out.innerHTML='<b>⚡ Heuristic</b> Start: Chicago only.';
+    G.t.slice(1).forEach((st,si)=>{
+      st.e.forEach((m,i)=>later(()=>{svg.getElementById('ng'+m).classList.add('ev');seen.add(m);out.innerHTML=`<b>⚡ Heuristic</b> Checked <b>${seen.size}</b> of 256…`},t+=90));
+      later(()=>{path.push(st.p);mk.innerHTML=path.map(m=>ring(m,'#f0b632',4)).join('')},t+=350);
+    });
+    later(()=>{out.innerHTML=`<b>⚡ Heuristic</b> Checked <b>${seen.size}</b> of 256. Stopped at <b>${name(best)}</b>, ${fmt(G.c[best])}. Is anything cheaper? <em>It can’t say.</em>`;busy=false},t+=300)}
+  function mip(){reset();busy=true;let t=0;const order=[...Array(256).keys()].sort((a,b)=>G.c[b]-G.c[a]);
+    out.innerHTML='<b>🐢 MIP</b> Ruling out networks…';
+    order.forEach((m,i)=>{if(m===best)return;later(()=>{svg.getElementById('ng'+m).classList.add('out');if(i%16===0)out.innerHTML=`<b>🐢 MIP</b> Ruled out <b>${i+1}</b> of 256…`},t+=12)});
+    later(()=>{const [x,y]=pos[best];mk.innerHTML=ring(best,'#c8102e',5)+`<text x="${x+T/2}" y="${y-14}" text-anchor="middle" font-size="22" fill="#c8102e">★</text>`;
+      out.innerHTML=`<b>🐢 MIP</b> Ruled out all 255 others. <b>${name(best)}</b>, ${fmt(G.c[best])}: <em>proven cheapest.</em>`;busy=false},t+=300)}
+  document.getElementById('ngH').addEventListener('click',heur);
+  document.getElementById('ngM').addEventListener('click',mip);
+  document.getElementById('ngR').addEventListener('click',reset);
+  reset();
 })();
 </script>
 </body>
