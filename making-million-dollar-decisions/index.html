@@ -357,6 +357,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .sf-answer{margin-top:3vh;border-left:4px solid var(--red);padding:1.2vh 1.4vw;background:linear-gradient(90deg,#c8102e2e,transparent);opacity:0;transform:translateY(14px);transition:opacity .8s ease 3.4s,transform .8s ease 3.4s}
 .sf-answer small{display:block;font-family:'JetBrains Mono',monospace;font-size:clamp(13px,1vw,26px);letter-spacing:.18em;text-transform:uppercase;color:#ff8498;margin-bottom:.6vh}
 .sf-answer b{font-size:clamp(28px,2.7vw,70px);font-weight:900;letter-spacing:-.035em;line-height:1.08}
+.sf-skills{display:flex;flex-wrap:wrap;gap:.6vw;margin-top:1.2vh}.sf-skills span{border:1px solid #5ef1ff88;background:#5ef1ff14;color:#e9fbff;border-radius:40px;padding:.6vh 1vw;font-size:clamp(16px,1.35vw,35px);font-weight:800;letter-spacing:-.01em;box-shadow:0 0 18px #5ef1ff33}
 .sf-mission{display:flex;gap:1vw;margin-top:3vh;flex-wrap:wrap;opacity:0;transition:opacity .8s ease 4.2s}
 .sf-mission div{flex:1 1 0;min-width:0;border:1px solid #5ef1ff55;border-radius:12px;padding:1.2vh 1vw;font-size:clamp(16px,1.3vw,34px);font-weight:750;line-height:1.25;background:#5ef1ff0d}
 .sf-mission i{display:block;font-style:normal;font-family:'JetBrains Mono',monospace;font-size:.7em;letter-spacing:.16em;text-transform:uppercase;color:#5ef1ff;margin-bottom:.4vh}
@@ -388,6 +389,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
 .s7-card svg{display:block;width:100%;height:auto}
 .s7-card text{font-family:Inter,Arial,sans-serif}
 .t7{fill:#c9ccd6;font-size:26px;font-weight:700}.t7b{fill:#fff;font-size:28px;font-weight:900}.t7y{fill:#f0b632;font-size:26px;font-weight:800}
+.slide.light.s7{background:radial-gradient(ellipse at 85% 0%,#ffe3e6 0%,transparent 55%),linear-gradient(160deg,#f7f5f1 0%,#efebe4 100%)}
 .s7 h2{font-size:clamp(44px,4.6vw,118px)}.s7 .why span{font-size:clamp(16px,1.3vw,33px)}
 </style>
 </head>
@@ -470,8 +472,9 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div class="eyebrow sf-eye">Why this topic</div>
       <h2>AI is rewriting the future. <span class="sf-glow">What survives it?</span></h2>
       <div class="sf-answer">
-        <small>Constant across every future</small>
-        <b>Someone still has to make the million-dollar call.</b>
+        <small>My bet for the next 10 years</small>
+        <b>Three skills that keep paying.</b>
+        <div class="sf-skills"><span>Analytical horsepower</span><span>Business intuition</span><span>Storytelling</span></div>
       </div>
       <div class="sf-mission">
         <div><i>Mission 01</i>How to approach high-stakes decisions</div>
@@ -481,10 +484,10 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div class="sf-hud" aria-label="Simulated futures">
       <div class="sf-hud-top"><span>&#9656; Simulating futures</span><span class="sf-count">0 runs</span></div>
       <ol class="sf-rows">
-        <li><em>2029</em><span>AI agents run the supply chain</span><b>Judgment required</b></li>
-        <li><em>2031</em><span>Robots staff every warehouse</span><b>Judgment required</b></li>
-        <li><em>2034</em><span>Half of today’s jobs are reinvented</span><b>Judgment required</b></li>
-        <li><em>20??</em><span>Something nobody predicted</span><b>Judgment required</b></li>
+        <li><em>2029</em><span>AI agents run the supply chain</span><b>Still pays: business intuition</b></li>
+        <li><em>2031</em><span>Robots staff every warehouse</span><b>Still pays: analytical horsepower</b></li>
+        <li><em>2034</em><span>Half of today’s jobs are reinvented</span><b>Still pays: storytelling</b></li>
+        <li><em>20??</em><span>Something nobody predicted</span><b>Still pays: all three</b></li>
       </ol>
       <div class="sf-scan" aria-hidden="true"></div>
     </div>
@@ -551,7 +554,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       <div class="next-q"><b>What else do we know?</b><span>That’s your job. Open the control tower →</span></div>
     </div>
     <div class="s7-right">
-      <img class="map-img" src="assets/us-network-map.svg" alt="Map of one Chicago DC shipping to 182 stores">
+      <img class="map-img" src="assets/us-network-map-flows.svg" alt="Map: 1,500 suppliers ship freight into one Chicago DC, which ships out to 182 stores">
       <div class="s7-pair">
         <figure class="s7-card">
           <figcaption>How freight flows</figcaption>
