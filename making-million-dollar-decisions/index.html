@@ -522,7 +522,7 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
       </div>
       <div class="next-q"><b>What else do we know?</b><span>That’s your job. Open the control tower →</span></div>
     </div>
-    <img class="map-img" src="assets/us-network-map.svg" alt="Map of one Chicago DC shipping to 182 stores, with candidate DC sites marked by question marks">
+    <img class="map-img" src="assets/us-network-map.svg" alt="Map of one Chicago DC shipping to 182 stores">
   </div>
   <div class="footer"><span>Lab → Part 1</span><span>07 / 15</span></div>
 </section>
@@ -568,9 +568,9 @@ main{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:
     <div class="guess-copy">
       <div class="eyebrow">Part 2 · Data &amp; optimization</div>
       <h2>Where would you put the <span class="red">warehouse?</span></h2>
-      <p>No options. No clusters. Just your gut. Call out a spot and I’ll pin it.</p>
-      <div class="guess-btns"><button type="button" class="reveal" id="cogBtn" aria-expanded="false">Reveal the center of gravity</button><button type="button" class="reveal ghost" id="pinClear">Clear pins</button></div>
-      <div class="answer" id="cogAnswer" hidden><strong>Western Illinois, near Galesburg.</strong> Average every store’s location, weighted by volume, and you land about 180 miles from the DC we already have. So why isn’t that the answer?</div>
+      <p>No options. Just your gut. Call out a spot and I’ll pin it.</p>
+      <div class="guess-btns"><button type="button" class="reveal" id="cogBtn" aria-expanded="false">Reveal k-means (k = 3)</button><button type="button" class="reveal ghost" id="pinClear">Clear pins</button></div>
+      <div class="answer" id="cogAnswer" hidden><strong>Central California, eastern Iowa, central Ohio.</strong> Three clusters, weighted by volume. Iowa is basically Chicago, and the East Coast gets pulled into Ohio. The math sees where demand is today, not where it’s growing. So why isn’t that the answer?</div>
     </div>
     <div class="guess-map"><svg id="guessMap" viewBox="0 0 1200 720" role="img" aria-label="Map of stores and suppliers. Click to drop a pin."></svg></div>
   </div>
@@ -765,8 +765,9 @@ paint();
     pins.insertAdjacentHTML('beforeend',`<g class="pin" style="transform-origin:${q.x}px ${q.y}px"><path d="M${q.x} ${q.y}c-14-18-20-28-20-38a20 20 0 0 1 40 0c0 10-6 20-20 38z" fill="#f0b632" stroke="#0b0c10" stroke-width="2"/><text x="${q.x}" y="${q.y-32}" text-anchor="middle" font-family="Inter,Arial" font-size="17" font-weight="900" fill="#0b0c10">${n}</text></g>`)});
   document.getElementById('pinClear').addEventListener('click',()=>{pins.innerHTML='';n=0});
   const btn=document.getElementById('cogBtn'),ans=document.getElementById('cogAnswer');
-  btn.addEventListener('click',()=>{const open=ans.hidden;ans.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'Hide the center of gravity':'Reveal the center of gravity';
-    svg.querySelector('#cogG').innerHTML=open?'<g class="cog" style="transform-origin:707px 281px"><circle cx="707.1" cy="281.2" r="34" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><circle cx="707.1" cy="281.2" r="9" fill="#fff"/><text x="707.1" y="335" text-anchor="middle" font-family="Inter,Arial" font-size="18" font-weight="800" fill="#fff" stroke="#14161d" stroke-width="4" paint-order="stroke">Center of gravity</text></g>':'';fit()});
+  btn.addEventListener('click',()=>{const open=ans.hidden;ans.hidden=!open;btn.setAttribute('aria-expanded',String(open));btn.textContent=open?'Hide the clusters':'Reveal k-means (k = 3)';
+    const K=[[132.7,332.2,'Central California',1],[688.1,268.7,'Eastern Iowa',1],[875.2,285.4,'Central Ohio',1]];
+    svg.querySelector('#cogG').innerHTML=open?K.map(([x,y,l,below],i)=>`<g class="cog" style="transform-origin:${x}px ${y}px;animation-delay:${i*.15}s;animation-fill-mode:both"><circle cx="${x}" cy="${y}" r="34" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="6 6"/><circle cx="${x}" cy="${y}" r="9" fill="#fff"/><text x="${x}" y="${below?y+58:y-46}" text-anchor="middle" font-family="Inter,Arial" font-size="18" font-weight="800" fill="#fff" stroke="#14161d" stroke-width="4" paint-order="stroke">${l}</text></g>`).join(''):'';fit()});
 })();
 // Discovery boards: record what the room learned (saved on this computer)
 const TAGC={'Trade-off':'#c8102e','Think in reverse':'#6d4bb8','Surprise':'#d4860b','Open question':'#2f6fba'};

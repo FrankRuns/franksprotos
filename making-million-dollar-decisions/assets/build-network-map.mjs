@@ -20,12 +20,13 @@ let o=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">
 <rect width="${W}" height="${H}" fill="#0d0f14"/><rect width="${W}" height="${H}" fill="url(#g)"/>
 <path d="${path(nation)}" fill="#171a22" stroke="#3a3f4c" stroke-width="1.5"/>
 <path d="${borders}" fill="none" stroke="#2a2e38" stroke-width="1"/>`;
-// candidate-to-store web (the "what if" network)
+// (candidate sites removed from the slide map)
+if(false)// candidate-to-store web (the "what if" network)
 for(const s of sites){const a=P(s[1],s[2]);for(const t of stores){const b=P(t[1],t[2]);const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d<260&&d>4)o+=`<path d="${arc(a,b,.12)}" fill="none" stroke="#f0b632" stroke-opacity=".09" stroke-width="1" stroke-dasharray="3 4"/>`}}
 // Chicago flows today
 for(const t of stores){const b=P(t[1],t[2]);if(Math.hypot(chi[0]-b[0],chi[1]-b[1])<5)continue;const w=(0.35+t[3]/45).toFixed(2);o+=`<path d="${arc(chi,b)}" fill="none" stroke="#c8102e" stroke-opacity=".7" stroke-width="${w}"/>`}
 for(const t of stores){const b=P(t[1],t[2]);const r=(2.2+Math.sqrt(t[3])*0.95).toFixed(1);o+=`<circle cx="${b[0].toFixed(1)}" cy="${b[1].toFixed(1)}" r="${r}" fill="#3478c9" fill-opacity=".9" stroke="#0d0f14" stroke-width="2"/>`}
-for(const s of sites){const a=P(s[1],s[2]);const x=a[0].toFixed(1),y=a[1].toFixed(1);o+=`<circle cx="${x}" cy="${y}" r="13" fill="#0d0f14" stroke="#f0b632" stroke-width="2.5"/><text x="${x}" y="${(a[1]+6.5).toFixed(1)}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="900" fill="#f0b632">?</text>`}
+if(false)for(const s of sites){const a=P(s[1],s[2]);const x=a[0].toFixed(1),y=a[1].toFixed(1);o+=`<circle cx="${x}" cy="${y}" r="13" fill="#0d0f14" stroke="#f0b632" stroke-width="2.5"/><text x="${x}" y="${(a[1]+6.5).toFixed(1)}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="19" font-weight="900" fill="#f0b632">?</text>`}
 o+=`<circle cx="${chi[0]}" cy="${chi[1]}" r="26" fill="#c8102e" filter="url(#glow)" opacity=".8"/><circle cx="${chi[0]}" cy="${chi[1]}" r="14" fill="#c8102e" stroke="#fff" stroke-width="3"/>`;
 {const lx=chi[0]+150,ly=chi[1]-112;o+=`<path d="M${chi[0]+12} ${chi[1]-10}L${lx-40} ${ly+15}" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.5" fill="none"/><rect x="${lx-62}" y="${ly}" width="124" height="30" rx="15" fill="#0d0f14" stroke="#c8102e" stroke-width="1.5"/><text x="${lx}" y="${ly+20.5}" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="15" font-weight="800" fill="#fff" letter-spacing="1.5">CHICAGO DC</text>`;}
 o+=`</svg>`;
