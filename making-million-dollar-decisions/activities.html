@@ -191,6 +191,7 @@ tr.best td{background:#4cd39414}
       <div class="lever">
         <div class="t">New DCs to open</div>
         <div class="seg" id="count"><button type="button" data-v="auto">Solver picks</button><button type="button" data-v="0">0</button><button type="button" data-v="1">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div>
+        <small>Two rules the solver never breaks: Chicago stays open, and every store’s demand is served within each DC’s capacity.</small>
       </div>
       <div class="lever">
         <div class="t">Freight rate, per truckload mile <output>$3.05</output></div>
@@ -579,6 +580,7 @@ function part2Rules(){
   const have=CUR&&CUR.key===curKey(),s=have?CUR.sum:null;
   let t=`
 WHERE THE STUDENT IS: Part 2, "Build your network", a facility location optimizer.
+RULES THE SOLVER NEVER BREAKS: (1) Chicago stays open; the solver only adds DCs, never closes Chicago (its building cost is sunk, so it isn't in the totals). (2) All demand is served: every store is assigned to exactly one DC and no DC ships more than its capacity. Networks that can't cover all demand are infeasible. With 'solver picks', it adds DCs until demand is covered, then keeps adding only while total cost falls. If a 'vs. Chicago' cell says n/a, Chicago alone can't cover that scenario's demand.
 COST MODEL (explain any part of it when asked; it is a deliberately simple model):
 - Store deliveries (outbound): each store is served by exactly one DC (the cheapest one with room). Cost = truckloads × road miles (straight line × 1.17) × rate per mile × lane factor (Midwest 1.0, West Coast 1.10, East Coast 1.12; coastal lanes cost more).
 - Supplier freight (inbound): every DC buys the same product mix from ALL suppliers, in proportion to the store volume it serves. So yes, a California supplier ships to both Chicago and a West DC, and a West DC also pulls its share from Midwest, Southeast and import-port suppliers. Inbound cost per DC = its volume × 0.45 inbound loads per store load × weighted supplier miles to that DC × rate × 1.3 LTL premium (suppliers ship partial loads). A West DC sits closer to the West ports suppliers but farther from Midwest/East suppliers, so its inbound cost can rise; check the "Supplier freight in" bar.
