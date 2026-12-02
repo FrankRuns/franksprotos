@@ -727,7 +727,10 @@ function initCopilot(){
 }
 
 
-ensureBaseline();sync();drawMap();results();renderRuns();initCopilot();cpPersona();
+// AI copilot switch. Off while the API key is expired. To bring it back: set COPILOT_ON=true,
+// put a fresh key on the worker (copilot-worker/README), and redeploy. Everything else is still wired up.
+const COPILOT_ON=false;
+ensureBaseline();sync();drawMap();results();renderRuns();if(COPILOT_ON){initCopilot();cpPersona()}
 show(location.hash?location.hash.slice(1):S.tab);
 })();
 </script>

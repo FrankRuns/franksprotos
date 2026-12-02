@@ -8,6 +8,8 @@ University of Hartford workshop, December 1, 2026.
 
 All data is synthetic and illustrative. The MIP solver loads glpk.js from jsdelivr, so it needs an internet connection; the heuristic runs offline.
 
+**The copilot is switched off** (`const COPILOT_ON=false` near the bottom of `activities.html`) because the API key expired. To turn it back on: put a fresh key on the worker, redeploy it, and set `COPILOT_ON=true`. While it's off, the hidden pool-points lever can't unlock.
+
 The lab has a live AI copilot. It talks to the small proxy in `copilot-worker/`, which keeps the Anthropic API key off the website. See `copilot-worker/README.md` to deploy it, then set `COPILOT_URL` in `activities.html`.
 
 ## Part 1 dashboard and data
