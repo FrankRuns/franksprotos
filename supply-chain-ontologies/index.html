@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supply chain ontologies: a timeline</title>
+<meta name="description" content="Three decades of supply chain ontologies, with sources.">
+<style>
+:root{--bg:#fff;--ink:#111827;--mut:#5b6472;--line:#d9dde3;--hot:#c2521f}
+@media(prefers-color-scheme:dark){:root{--bg:#0f131a;--ink:#eef1f5;--mut:#a5adba;--line:#2b323d;--hot:#f08a5d}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif}
+main{max-width:680px;margin:0 auto;padding:48px 20px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 8px}
+.sub,p,.res span{color:var(--mut)}
+ol{list-style:none;margin:40px 0;padding:0;border-left:2px solid var(--line)}
+ol li{position:relative;padding:0 0 28px 24px}
+ol li:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+ol li.key:before{background:var(--hot);box-shadow:0 0 0 5px color-mix(in srgb,var(--hot) 25%,transparent)}
+.y{font-weight:800} .key .y{color:var(--hot)}
+h2{font-size:1.1rem;margin:2px 0} p{margin:4px 0}
+a{color:inherit;text-underline-offset:3px}
+.res li{margin-bottom:10px}
+</style>
+</head>
+<body><main>
+<h1>Supply chain ontologies: a timeline</h1>
+<p class="sub">The idea is old. The consumer is what keeps changing. A selective history, not a complete one; titles link to sources.</p>
+<ol><li class=""><span class="y">1992</span><h2><a href="https://eil.mie.utoronto.ca/projects/tove-project/">TOVE: a common-sense model of the enterprise</a></h2><p>Mark Fox&#x27;s Toronto Virtual Enterprise project sets out to give a business a shared, computable vocabulary.</p></li><li class="key"><span class="y">1993</span><h2><a href="https://scispace.com/pdf/the-integrated-supply-chain-management-system-hwf6hv11io.pdf">Six supply chain agents, one shared model</a></h2><p>Fox, Chionglo and Barbuceanu describe the Integrated Supply Chain Management System: agents for order acquisition, logistics, transportation, scheduling, resources and dispatching, built on a common enterprise model.</p></li><li class=""><span class="y">1996</span><h2><a href="https://scor.ascm.org/api/files/25">SCOR arrives</a></h2><p>The Supply Chain Council introduces the SCOR reference model. Not an ontology, but the vocabulary many later ontologies formalize.</p></li><li class=""><span class="y">2000</span><h2><a href="https://ideas.repec.org/a/spr/comaot/v6y2000i4d10.1023_a1009610430261.html">Ontologies for process integration</a></h2><p>Soares et al. publish a supply chain ontology later catalogued by reviewers. Grüninger, Atefi and Fox formalize enterprise ontologies for process integration.</p></li><li class=""><span class="y">2001</span><h2><a href="https://econpapers.repec.org/RePEc:wly:syseng:v:4:y:2001:i:1:p:35-48">IDEON</a></h2><p>Madni, Lin and Madni publish an extensible ontology for collaborative, distributed enterprises.</p></li><li class=""><span class="y">2004</span><h2><a href="http://aisel.aisnet.org/amcis2004/536">Ontology engineering meets supply chain modeling</a></h2><p>Chandra and Tumanyan apply ontology engineering to supply chain system analysis.</p></li><li class=""><span class="y">2008</span><h2><a href="https://www.scitepress.org/Papers/2008/17180/">SCOntology</a></h2><p>Böhm, Leone and Henning extend SCOR-style process structure with an ontology focused on performance evaluation.</p></li><li class=""><span class="y">2010</span><h2><a href="https://www.sciencedirect.com/science/article/abs/pii/S0166361510000552">First stock-take</a></h2><p>Grubic and Fan review the field, identify six supply chain ontology models and map the research gaps.</p></li><li class=""><span class="y">2011</span><h2><a href="https://hal.archives-ouvertes.fr/hal-00499668">SCOR in OWL</a></h2><p>Zdravković and colleagues formalize SCOR in the Web Ontology Language.</p></li><li class=""><span class="y">2014</span><h2><a href="https://www.sciencedirect.com/science/article/abs/pii/S0166361514000438">Sixteen ontologies, uneven engineering</a></h2><p>Scheuermann and Leukel review 16 supply chain management ontologies and find rigorous engineering methods still relatively rare.</p></li><li class=""><span class="y">2019</span><h2><a href="https://www.nist.gov/node/1578796">Toward a reference ontology</a></h2><p>Ameri and Kulvatunyou propose a supply chain reference ontology built on a top-level ontology.</p></li><li class=""><span class="y">2022</span><h2><a href="https://spec.industrialontologies.org/portal/release/202601/supplychain.html">IOF Supply Chain Reference Ontology</a></h2><p>The Industrial Ontology Foundry releases version 1 beta of an open, shared reference ontology.</p></li><li class="key"><span class="y">2023</span><h2><a href="https://www.palantir.com/docs/foundry/architecture-center/aip-architecture">Ontology meets the LLM agent</a></h2><p>Palantir launches AIP, connecting large language models to the operational ontology in its platform.</p></li></ol>
+<h2>Resources</h2>
+<ul class="res"><li><a href="https://spec.industrialontologies.org/portal/release/202603/supplychain.html">IOF Supply Chain Reference Ontology</a> <span>Open specification with glossary and example RDF data.</span></li><li><a href="https://eil.mie.utoronto.ca/theory/enterprise-modelling/tove/">Enterprise Integration Lab: TOVE</a> <span>Where much of the early thinking lives.</span></li><li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0166361510000552">Supply chain ontology: review, analysis and synthesis</a> <span>Grubic and Fan, 2010.</span></li><li><a href="/supply-chain-context-graph/">Supply Chain Context Graph</a> <span>A prototype on this site.</span></li></ul>
+<p class="sub">Compiled by Frank Corrigan. Last updated December 2026.</p>
+</main></body></html>
